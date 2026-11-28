@@ -21,6 +21,12 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-241 · Qwen topka (k047): okna kopii do 64 wierszy w lookupie zamiast 16 (wzór YASAKANI v0.4.0)
+- data: 2026-11-28 ([[yasakani]]: przejście 64 wierszy kosztuje 2,3× przejścia 16 na 5090, edycja 1850–2008 tok/s)
+- test: (1) koszt weryfikacji M=16/32/64 na XTX (idziemy dalej, jeśli t64/t16 ≤ 1,8); (2) md5 T=0 4 prompty × 300 przy wymuszonych M=16 vs M=64 — muszą być identyczne; (3) copy_bench mvs/short z W64 vs W16; ≤10 min XTX
+- zysk: kopia/edycja +25–45% (435 → ok. 550–630 t/s) [szacunek], wall 0–3%
+- priorytet: średni
+
 ### K-236 · XTX: szczyt VRAM przy pełnym kontekście dla topek bez pomiaru (Qwen UD-Q4_K_XL 204 800, Inkling IQ3_S 1M, Nib 262 848)
 - data: 2026-11-28 (decyzja JARO: każda topka podaje szczyt VRAM przy pełnym kontekście; [[TOPKI]] ma tu `brak pomiaru`)
 - test: dla każdego wiersza prompt ~95% kontekstu + odpowiedź na komendzie z [[TOPKI]], próbkowanie VRAM w trakcie, szczyt / 23,98 GiB; Qwen UD-Q4_K_XL `qwen.sh` przy 204 800, Inkling `inkling-1m.sh` przy ~1M (dotąd tylko 512k: 23,71 GiB), Nib `-c 262848`

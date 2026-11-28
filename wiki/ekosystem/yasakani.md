@@ -14,6 +14,12 @@ status: do-sprawdzenia
 - Format 12.4 GB przy KLD 0.021 to klasa trellis; zmiana kwantu wag jest dla nas wykluczona ([[2026-11-05-tylko-bezstratne]]).
 - Do zrobienia: watch konta i repo po publikacji; ich zestaw zadań (fixture NInfer) uruchomić na XTX jako wspólny punkt.
 
+## v0.4.0 (2026-11-28, tag 758d77c, kod `src/` na Apache-2.0)
+- Drzewo ω (gałęzie przy łańcuchu draftu, weryfikacja w jednym przejściu): bench 12 promptów 355,5 → 382,9 tok/s (+7,7%), proza +10–14%, dowód +0,8%; złoty A/B 6 × 320 tok.: +3,5%, 0 różnic. Bezstratne dla greedy z konstrukcji (zatwierdzane tylko tokeny = argmax).
+- Niezmienność szerokości: 13 szerokości 2–64 vs 16, 2206 pozycji, 0 różnic argmax — uwaga ze stałymi kafelkami 32 kluczy i stałą kolejnością sum, KV INT8 ze skalą na wiersz (u nas KV q4_0).
+- Kopia: przejścia 32/48/64 wierszy (koszt 64 = 2,3× 16 na 5090) plus reguły edycji z 1–2 zmiennymi slotami; edycja 1850–2008 tok/s.
+- Dla nas: szerokie okna kopii (W64) w lookupie topki Qwena → K-241; drzewo ω na MTP odłożone (wymaga weryfikacji drzewa i maski przodków na gfx1100; K-198 −3,3% dotyczył T>0).
+
 ## Powiązane
 - [[ninfer]]
 - [[zestaw-copy-mvs]]
