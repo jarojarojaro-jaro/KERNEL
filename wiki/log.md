@@ -902,3 +902,5 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-28] research | infra provider uncensored (DS-V4.1-Flash, GLM-5.3-Flash): legalnie da się, uncensored to towar, tani $/token na MI300X/MI355X; K-235 test ok. 100 $; Maya 1.1.83–84 delta
 
 ## [2026-11-28] update | TOPKI: kolumna szczyt VRAM przy pełnym kontekście (39 zmierzone, reszta brak pomiaru → K-236..K-240); decyzja JARO
+
+## [2026-11-28] research | CompilerKV (arXiv 2602.08686): stratne wyrzucanie KV, poza regułą; YASAKANI v0.4.0 → K-241
