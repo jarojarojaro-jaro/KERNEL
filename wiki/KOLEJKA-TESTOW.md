@@ -22,6 +22,12 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 ## Czeka
 
 
+### K-235 · Infra provider: GLM-5.3-Flash uncensored na 4×MI300X vs 4×H200 (współbieżność, $/1M tokenów)
+- data: 2026-11-28 (panel JARO: „chcę na testa wynająć, zoptymalizować, zobaczyć concurrency”); plan i budżet: [[infra-provider-uncensored]]
+- test: RunPod 4×MI300X Secure (9,56 $/h) i 4×H200 Community (14,36 $/h), po 3 h; SGLang, checkpoint dealignai FP8; współbieżność 1/8/32/64/128, ShareGPT + 32k; MTP, KV FP8, chunked prefill, DP/EP; $/1M z pomiaru
+- koszt: ok. 100 $ (z DeepSeek-V4.1-Flash na obu ok. 190 $); wymaga zgody JARO na budżet i podniesienia limitu RunPod
+- priorytet: czeka na decyzję
+
 ### K-213 · Qwen3.8-27B UD-Q4_K_XL na XTX: pełny kontekst 262 144 z KV FA q4_0 bez kopii (K-022, −977 MiB)
 - data: 2026-11-28 (reguła JARO „zawsze pełny kontekst”; UD przy 262 144 miał zapas tylko 336 MiB, `REKORDY.md:167`; K-022 oszczędza 977 MiB bezstratnie, `KOLEJKA-TESTOW.md:618`)
 - test: fill 255k + soak na `qwen.sh` z `CTX=262144` na buildzie z K-022, szczyt VRAM, md5, dekod 255k; ≤10 min XTX, 0 $

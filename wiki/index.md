@@ -68,7 +68,7 @@ Audyt liczb: [[AUDYT]].
 - [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (139)
 - [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (96)
 - [[ekosystem/_hub|ekosystem]] — Cudze silniki i repozytoria, konkurencja, firmy i ludzie: jedna notatka na podmiot (116)
-- [[produkt/_hub|produkt]] — Enigma: plan produktu, strona, aplikacja, przepisy per klasa VRAM (29)
+- [[produkt/_hub|produkt]] — Enigma: plan produktu, strona, aplikacja, przepisy per klasa VRAM (30)
 - [[narzedzia/_hub|narzedzia]] — Nasze skrypty i narzędzia: pomiar, bramki, kolejka GPU, chmura, wiki (36)
 - [[archiwum/_hub|archiwum]] — Notatki scalone i wycofane (status nieaktualne, pole zastapiona_przez); poza przypomnieniem (47)
 
@@ -81,6 +81,7 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-28 [[linki-2026-11-28-wieczor|Linki 2026-11-28 wieczór: Bonsai na CPU 19,7 t/s, Gemma 4 K=V, Cortheon, V100 OC, „matematyka LLM”]]
 - 2026-11-28 [[linki-2026-11-28-noc|Linki 2026-11-28 noc: Strata 0.2.23, flyx, AMD kernels na HF, skill deep-research, Kumo, DFly2]]
 - 2026-11-28 [[linki-2026-11-28-gdn-spekulacja|Linki 2026-11-28: spekulacja z drafterem na hybrydzie GDN ×0,41–0,60 (llama.cpp #32776) i DFly2 (delta)]]
+- 2026-11-28 [[infra-provider-uncensored|Infra provider „uncensored” DeepSeek-V4.1-Flash i GLM-5.3-Flash: czy to się opłaca i jak przetestować]]
 - 2026-11-28 [[final-recipes-nvidia|Finalne przepisy NVIDIA per klasa VRAM (na stronę)]]
 - 2026-11-28 [[rodzaje-modeli|Rodzaje modeli: kolejność pracy i nasze dowody]]
 - 2026-11-28 [[procedura-znany-model-nowa-karta|Procedura: znany model na nowej karcie]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-28 [[nvidia-hopper-sm90|NVIDIA Hopper sm_90 (H100, H200): playbook topki]]
 - 2026-11-28 [[nvidia-blackwell-sm120|NVIDIA Blackwell sm_120 (RTX 5060 Ti, 5070, 5080, 5090): playbook topki]]
 - 2026-11-28 [[nvidia-blackwell-sm100|NVIDIA Blackwell sm_100 (B200, GB200): playbook topki]]
-- 2026-11-28 [[nvidia-ampere-sm86|NVIDIA Ampere sm_86 (RTX 3060, 3070, 3080, 3090): playbook topki]]
 
-Razem 888 notatek. Wygenerowano 2026-11-28 przez `tools/wiki.py index`.
+Razem 889 notatek. Wygenerowano 2026-11-28 przez `tools/wiki.py index`.
 <!-- AUTO:END -->

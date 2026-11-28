@@ -63,6 +63,12 @@ LoRA AtomicChat (rank 1, 44 MB) to w praktyce rzut y ← y − r(r·y) na wyjśc
 - Stock XTX według README: 109,1 t/s (`--bench`, 1.1.74); nasze Q1 T=0 128,6 na innym prompcie.
 - Pełne porównanie i źródła: `product/research/watch/2026-11-24.md`, [[ZRODLA]] sekcja „Zwiad 2026-11-24”.
 
+## Maya v1.1.79–1.1.84 (2026-11-26..28): delta
+- +54% / +78% / +49% na 8 / 12 / 16 GB (v1.1.83) zmierzone na V100 udającym mniejsze karty, przy 32k i KV FP8 (24,1 → 37,0; 28,8 → 51,2; 41,0 → 60,9 t/s); warstwy pętli najpierw w VRAM. Na XTX (wszystko w VRAM) bez zysku.
+- Do przeniesienia na XTX: sumy przez DPP (#1164, już znane), `IK2_BATCH_PREFILL=1` (#1144, prompty ok. 5%, te same tokeny), `MAYA_PREFILL_FAST_DEQUANT` (#1225, do sprawdzenia); `IK2_ATTN_RDNA=1` (#1283) zmienia odpowiedzi.
+- `IK2_SESSION_CACHE_GB` (#1130): wznowienie rozmowy 0,4–0,8 s zamiast 5–12 s (3090, Windows), opt-in, RAM.
+- v1.1.79: oficjalna ablacja (`--ablation on`, kierunek w GGUF): odmowy 49 → 5 na 50, koszt ok. 3%; nasza `IK2_ABLATE`: 0/5, KL na poziomie szumu.
+
 ## Powiązane
 - [[inkling-2-mini]]
 - [[project-maya]]
