@@ -22,7 +22,7 @@ status: aktualne
 10. **Odmowy, jeśli model jest bez cenzury.** 5 promptów: oczekiwane 0/5 ([[2026-11-28-k207-ablacja-zamiast-lora]]). Ablacja wpieczona albo `--ablate-lora` zamiast LoRA w locie (+41%).
 11. **Optymalizacje po kolei według zysku** z [[rodzaje-modeli]]. Każda zmiana: ABBA ×2, md5, przełącznik env (wyłącznik). KILL zapisz z powodem w [[wyniki-negatywne]].
 12. **Pomiar wall i prefill.** `wall.py` (4 prompty × 300 tokenów: kod, tech, pl, json; mediana T=0 i T=0,7), dekod przy 32k/90k/maks., prefill 2k/32k/maks., a dla porównania z zewnątrz format LocalMaxxing (K-208: 157,4 z drafterem, 111,3 bez).
-13. **Wpis w [[TOPKI]] w tej samej turze co pomiar.** Skrypt `~/qwen-opt/topki/<karta>/<model>.sh`, wiersz w tabeli [[topki]]: build, env, kontekst, liczba.
+13. **Wpis w [[TOPKI]] w tej samej turze co pomiar.** Skrypt `~/qwen-opt/topki/<karta>/<model>.sh`, wiersz w tabeli [[topki]]: build, env, kontekst, szczyt VRAM przy pełnym kontekście (prompt ~95% + odpowiedź, szczyt / karta), liczba.
 14. **Wpis w [[REKORDY]]** z datą, ścieżką logu i kolumną „w produkcji”.
 15. **Wdrożenie.** `ACTIVE` + `topka-restart.sh`, smoke md5 wdrożenia = pomiar, keeper żyje. Zmiana modelu czatu wymaga decyzji JARO.
 

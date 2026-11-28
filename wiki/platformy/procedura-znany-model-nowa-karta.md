@@ -22,7 +22,7 @@ status: aktualne
 10. **Odmowy (model bez cenzury):** 0/5. Porównaj ablację z LoRA, bo LoRA w locie kosztowała 17–33% dekodu ([[2026-11-27-k204-enigma-16gb-inkling]]).
 11. **Strojenie karty.** Najpierw przełączniki runtime, potem kernele. Offload MoE: `-ncmoe` sweep (5060 Ti `-ncmoe 3` 60,0 t/s, pula ekspertów −55%, [[2026-11-27-nvq5]]). Dźwignie kernelowe stroimy od nowa na każdą architekturę ([[skill-io-dzwignie]]).
 12. **Pomiar wall i prefill.** `wall.py` (mediana 4 promptów × 300 tokenów, T=0 i T=0,7), dekod przy 64k/128k/maks., prefill 32k przy trzech `-ub` i prefill maks. Moc, zegar pamięci i CPU hosta zapisz w warunkach.
-13. **Wpis w [[TOPKI]] w tej samej turze co pomiar.** Wiersz karta × model w [[topki]] i przepis w [[final-recipes-nvidia]] (status: kandydat, dopóki JARO nie zdecyduje).
+13. **Wpis w [[TOPKI]] w tej samej turze co pomiar.** Wiersz karta × model w [[topki]] ze szczytem VRAM przy pełnym kontekście (prompt ~95% + odpowiedź, szczyt / karta) i przepis w [[final-recipes-nvidia]] (status: kandydat, dopóki JARO nie zdecyduje).
 14. **Wpis w [[REKORDY]]** z hostem, datą, logiem i statusem produkcji.
 15. **Sprzątanie i wdrożenie.** Instancje zniszczone, `STOP` ustawiony. Uwaga na reaper: zniszczył pracującą 5060 Ti po jednym odczycie „offline”. Zmiana modelu w Enigmie tylko decyzją JARO (2026-11-28: Inkling dla 16 GB).
 

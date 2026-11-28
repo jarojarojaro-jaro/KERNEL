@@ -21,6 +21,32 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-236 · XTX: szczyt VRAM przy pełnym kontekście dla topek bez pomiaru (Qwen UD-Q4_K_XL 204 800, Inkling IQ3_S 1M, Nib 262 848)
+- data: 2026-11-28 (decyzja JARO: każda topka podaje szczyt VRAM przy pełnym kontekście; [[TOPKI]] ma tu `brak pomiaru`)
+- test: dla każdego wiersza prompt ~95% kontekstu + odpowiedź na komendzie z [[TOPKI]], próbkowanie VRAM w trakcie, szczyt / 23,98 GiB; Qwen UD-Q4_K_XL `qwen.sh` przy 204 800, Inkling `inkling-1m.sh` przy ~1M (dotąd tylko 512k: 23,71 GiB), Nib `-c 262848`
+- zysk: kolumna VRAM w [[TOPKI]] pełna dla XTX
+- priorytet: średni
+
+### K-237 · RTX 5090: szczyt VRAM Qwen3.6-35B-A3B Q5_K_XL przy 262 144 (MTP n2)
+- data: 2026-11-28 (decyzja JARO o szczycie VRAM w [[TOPKI]]; fill z 2026-11-07 bez zapisanego szczytu, `REKORDY.md:178`)
+- test: fill ~249k + odpowiedź na komendzie z [[TOPKI]], szczyt z `nvidia-smi` / 32 607 MiB; przy okazji następnego wynajmu 5090
+- priorytet: niski
+
+### K-238 · RTX 3090: szczyt VRAM OrcaCyber-Nano-1.0 przy 262 144 (MTP n2 + kvq-mma)
+- data: 2026-11-28 (decyzja JARO o szczycie VRAM w [[TOPKI]]; jest tylko start 23 332 MiB i 23,6 GiB przy 29k, `raport-56-orca-3090.md:13,36`)
+- test: prompt ~249k + odpowiedź, szczyt z `nvidia-smi` / 24 576 MiB; przy okazji następnego wynajmu 3090
+- priorytet: niski
+
+### K-239 · RTX 4070: szczyt VRAM Bonsai 2 27B Q2_0 (produkcja) przy 196 608
+- data: 2026-11-28 (decyzja JARO o szczycie VRAM w [[TOPKI]]; fill PASS z 67c bez szczytu, `final-recipes-nvidia.md` ma „–”)
+- test: fill ~187k + odpowiedź na komendzie z [[TOPKI]], szczyt z `nvidia-smi` / karta
+- priorytet: średni (wiersz produkcyjny)
+
+### K-240 · RTX 3060: szczyt VRAM Bonsai 2 27B Q2_0 (produkcja) przy 196 608
+- data: 2026-11-28 (decyzja JARO o szczycie VRAM w [[TOPKI]]; fill z 67c bez szczytu)
+- test: fill ~187k + odpowiedź na komendzie z [[TOPKI]], szczyt z `nvidia-smi` / 12 288 MiB
+- priorytet: średni (wiersz produkcyjny)
+
 
 ### K-235 · Infra provider: GLM-5.3-Flash uncensored na 4×MI300X vs 4×H200 (współbieżność, $/1M tokenów)
 - data: 2026-11-28 (panel JARO: „chcę na testa wynająć, zoptymalizować, zobaczyć concurrency”); plan i budżet: [[infra-provider-uncensored]]
