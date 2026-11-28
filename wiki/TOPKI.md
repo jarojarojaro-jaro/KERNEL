@@ -52,6 +52,7 @@ Bez spekulacji (tylko porównawczo, nie topka): Qwen Uncensored tg128 42,4 vs up
 **Pomiary pełnego stosu 2026-11-28 wieczór (K-212..K-218, XTX, wyniki `~/qwen-opt/topki/k21x/res/summary-k21N.txt` na jaroserverai):**
 - Inkling AD-Q4_K (Maya, produkcyjna konfiguracja przy 557 056): wall 148,1–152,0 / 148,2–148,9; igła 5/5 przy 128k, prefill 128k 2074 t/s, dekod przy 128k 119,8 (odpowiedź) / 88,2 (dalej) (K-216).
 - Inkling IQ3_S 1M (Maya): igła 5/5 przy 128k i **512k**; prefill 128k 921 t/s, 512k 612 t/s (836 s); dekod przy 512k 63,1; kopia 90,6 t/s (okna sufiksowe nie działają w tej konfiguracji: bez draftera 89,5) (K-217).
+- **Bonsai 2.5 nowa topka (2026-11-29): `bonsai.sh` → `~/llama-topka-gemb` + `GGML_HIP_Q2_MULTI=1`: wall 167,9 / 169,8 t/s (było 146,4 / 147,8, +14,6%), md5 T=0 = poprzednia topka, kontekst 262 144, szczyt VRAM jak poprzednio (14 329 MiB przy 249k) ([[2026-11-28-gemini-trzy-modele]]).**
 - Bonsai 2.5 (`bonsai.sh` dokładnie): wall 147,3 / 148,8, kopia mvs 447,6, edycja 405,0; igła 5/5 przy 249k, prefill 249k 479 t/s (519 s), dekod 89,7 (K-218).
 - Qwen Uncensored (k047): kopia mvs 436,0, edycja 432,9; wypełnienie 255k 491,0 t/s (519 s), dekod przy 255k 82,3 (K-214). LocalMaxxing reasoning-v1: MTP n4 145,8, n5 164,8 (różne md5, więc n5 nie jest bezstratnym zamiennikiem) (K-215).
 - Qwen UD-Q4_K_XL na silniku k047: wall 109,3–119,2 / 114,8–122,5, kopia 393–405 (duży rozrzut między biegami); n3 i n5 zmieniają md5 i nie są szybsze (K-212).
