@@ -906,3 +906,5 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-28] research | CompilerKV (arXiv 2602.08686): stratne wyrzucanie KV, poza regułą; YASAKANI v0.4.0 → K-241
 
 ## [2026-11-28] test | Gemini x3: Bonsai Q2_MULTI +14,6% bezstratnie (wdrożone w bonsai.sh), Qwen wszystko odrzucone, Inkling EXP +3,3% do potwierdzenia
+
+## [2026-11-29] research | Inkblot (Local RSI): RLVR skraca myślenie, trafność ukończonych bez zmian; K-242 łatka na AD w toku; Gemini Inkling: RMOE64 +5,6% prefill bitowo, VRAM +20% kontekstu → finalizacja

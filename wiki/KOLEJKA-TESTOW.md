@@ -21,6 +21,12 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-242 · Inkblot-2-mini (RL krótszego myślenia) jako łatka 327 tensorów na AD-Q4_K: matematyka przy 2048 i 32 768, odmowy, KLD, wall
+- data: 2026-11-29 (JARO: „weźmy to w obroty”; [[inkblot-rse-looper]])
+- test: CPU: odczyt 327 tensorów (1,06 GB), mapowanie HF→GGUF z kontrolą zerową (sha = AD), łatka z ponownym rzutem ablacji; XTX ok. 2 h: smoke, KLD vs produkcja, odmowy 0/5, wall ABBA, 64 zadania MATH-500 poziom 5 przy 2048 i 32 768 (ukończone, trafność ukończonych, tokeny)
+- zysk: do −24% tokenów myślenia przy tej samej trafności [z pomiaru autorów przy 2048]; decyzja o produkcji tylko JARO
+- priorytet: wysoki (w toku)
+
 ### K-241 · Qwen topka (k047): okna kopii do 64 wierszy w lookupie zamiast 16 (wzór YASAKANI v0.4.0)
 - data: 2026-11-28 ([[yasakani]]: przejście 64 wierszy kosztuje 2,3× przejścia 16 na 5090, edycja 1850–2008 tok/s)
 - test: (1) koszt weryfikacji M=16/32/64 na XTX (idziemy dalej, jeśli t64/t16 ≤ 1,8); (2) md5 T=0 4 prompty × 300 przy wymuszonych M=16 vs M=64 — muszą być identyczne; (3) copy_bench mvs/short z W64 vs W16; ≤10 min XTX

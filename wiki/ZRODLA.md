@@ -651,3 +651,4 @@ Link od właściciela trafia tu sam (skrzynka, przed turą). Po analizie zamień
 | https://x.com/yasakani_dev/status/2126570257062244602 (panel 2026-11-28) — YASAKANI v0.4.0 | tag 758d77c, 2026-11-28 | [[yasakani]] | drzewo ω +7,7% bezstratnie (greedy), kopia W64 1850–2008 tok/s; dla nas W64 w lookupie | K-241 | czy drzewo ω daje coś na MTP n4 |
 
 | https://x.com/YuvrajInfer/status/2126737577722126591 (panel 2026-11-28) CompilerKV arXiv 2602.08686 | 2026-11-28 | – | stratne (1,56% KV prefillu, LongBench 42,31 vs 42,14); baza 11,65 t/s to wolna implementacja; poza regułą bezstratności | – | wraca tylko przy serwowaniu wielu użytkowników, gdzie JARO zgodzi się na stratę |
+| https://x.com/Ex0byt/status/2126127328921034777 (panel 2026-11-28) Inkblot-2-mini, repo eelbaz/Recursive-Self-Improving-Loopers | 765453d | [[inkblot-rse-looper]] | RL skraca myślenie (−24% tokenów), trafność ukończonych bez zmian; nie RSI | K-242 | wynik przy 32k |
