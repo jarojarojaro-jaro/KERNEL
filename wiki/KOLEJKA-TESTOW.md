@@ -48,10 +48,10 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - priorytet: średni (wiersz produkcyjny)
 
 
-### K-235 · Infra provider: GLM-5.3-Flash uncensored na 4×MI300X vs 4×H200 (współbieżność, $/1M tokenów)
+### K-235 · Infra provider: DeepSeek-V4.1-Flash i GLM-5.3-Flash uncensored na MI355X (współbieżność, $/1M tokenów)
 - data: 2026-11-28 (panel JARO: „chcę na testa wynająć, zoptymalizować, zobaczyć concurrency”); plan i budżet: [[infra-provider-uncensored]]
 - test: RunPod 4×MI300X Secure (9,56 $/h) i 4×H200 Community (14,36 $/h), po 3 h; SGLang, checkpoint dealignai FP8; współbieżność 1/8/32/64/128, ShareGPT + 32k; MTP, KV FP8, chunked prefill, DP/EP; $/1M z pomiaru
-- koszt: ok. 100 $ (z DeepSeek-V4.1-Flash na obu ok. 190 $); wymaga zgody JARO na budżet i podniesienia limitu RunPod
+- wariant z 28.11 23:50: Daytona 4× MI355X spot 2 h ok. 42 $ (DS TP2 + GLM TP4, MXFP4/FP8); alternatywa RunPod MI300X/H200 ok. 100 $; wymaga konta Daytona i zgody JARO na budżet
 - priorytet: czeka na decyzję
 
 ### K-213 · Qwen3.8-27B UD-Q4_K_XL na XTX: pełny kontekst 262 144 z KV FA q4_0 bez kopii (K-022, −977 MiB)

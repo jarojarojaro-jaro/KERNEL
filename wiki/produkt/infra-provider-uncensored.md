@@ -43,6 +43,13 @@ Uwaga: wcześniejszy wpis „DeepSeek-V4.1-Flash 284B” w [[ZRODLA]] dotyczył 
 - GLM-5.3-Flash uncensored (gotowy checkpoint dealignai FP8, ten sam przepis) na RunPod 4×MI300X Secure (9,56 $/h) i dla porównania 4×H200 Community (14,36 $/h): 3 h każdy, SGLang, przegląd współbieżności 1/8/32/64/128 (`sglang.bench_serving`, ShareGPT + 32k), TTFT/ITL p50/p99, $/1M z pomiaru; dźwignie: MTP, KV FP8, chunked prefill, DP/EP, grafy. Budżet ok. 38 $ + 57 $ ≈ 100 $; z DeepSeekiem na obu ok. 190 $.
 - Warunki: podniesienie limitu RunPod (był 6 $), vast-reaper ma limit 100 min (przestawić dla sesji 3 h), pobieranie 328 GB z bramką ≥100 MB/s.
 
+## MI355X na godziny (research 2026-11-28 23:50)
+- Pojedyncze i 2× MI355X: tylko Daytona (spot 3,56 $/GPU-h, na żądanie 6,20, rozliczenie co sekundę; spot od poziomu konta 2 = karta + 25 $) i OpenRelay (6,30, stan nieznany). DigitalOcean 8× spot 4,50 (Memphis), Vultr 8× 2,59 (brak na stanie), TensorWave 2,95 tylko przez sprzedaż, Crusoe/Oracle przez wniosek.
+- MXFP4 to odpowiednik NVFP4 na AMD (ten sam element E2M1; skala E8M0 na 32 wartości zamiast E4M3 na 16); MI355X liczy go sprzętowo (10,1 PF). Gotowe: `amd/DeepSeek-V4.1-Flash-Quark-MXFP4` (TP2, GSM8K 92,04 vs 92,49), `amd/GLM-5.3-Flash-Quark-MXFP4` (182 GiB, TP4).
+- Minimum: DeepSeek-V4.1-Flash 2× MI355X (TP2, Engram w RAM hosta), GLM-5.3-Flash 4× (TP4). Opublikowane: GLM MXFP4 na 4× 262 → 2356 tok/s wyjścia przy współbieżności 1 → 48 (OneNexus).
+- Uncensored dla AMD: dealignai FP8 (DS w natywnym formacie, GLM FP8); MXFP4 uncensored DS od Infatoshi (HarmBench 287/300 zgodnych). Przekwantowanie wersji uncensored może przywrócić odmowy.
+- Test: Daytona 4× MI355X spot, 2 h, ok. 42 $ (twardy limit 2,5 h = 53 $): DS na TP2 i GLM na TP4, SGLang `sglang-rocm:v0.5.23-rocm10-mi35x`, współbieżność 1…256, `bench_serving`, GSM8K jako kontrola. Właściciel: konto Daytona + karta + doładowanie ok. 60 $.
+
 ## Na później
 - Własna ablacja na dużym MoE: rzut rank-1 w czasie działania (wzór K-207) w vLLM/SGLang; mHC×4 wymaga rzutu na 4 strumieniach; kierunek: 4–10 h węzła 8×H200.
 
