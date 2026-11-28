@@ -314,3 +314,4 @@ FUSE3 po poprawce r8: KLD 0,0022 (przed poprawką 4,68), tg64 48,7 → 61,6 t/s.
 | 5070 / Inkling IQ2_S | j.w. | **130,97 / 127,42 t/s** przy 155 648 | 2026-11-28 | j.w. | j.w. | nie |
 | 3080 / Qwen3.5-9B Q6_K MTP n2 + ngram | wall | **134,11 / 132,28 t/s** przy 114 688 | 2026-11-28 | j.w. | j.w. | nie |
 | 2080 Ti / Qwen3.5-9B Q6_K MTP n2 | wall | **92,27 / 89,69 t/s** przy 204 800 | 2026-11-28 | j.w. (sm_75) | j.w. | nie |
+| XTX / Bonsai 2.5 27B Uncensored Q2_0-mtp | wall 4 prompty × 300, MTP n2 | **167,9 / 169,8 t/s** (było 146,4 / 147,8; +14,6%), md5 T=0 = | 2026-11-28 | `~/llama-topka-gemb` (gem-bonsai 07cb3d8, `GGML_HIP_Q2_MULTI=1`) | [[2026-11-28-gemini-trzy-modele]] | topka `bonsai.sh` |

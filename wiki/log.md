@@ -904,3 +904,5 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-28] update | TOPKI: kolumna szczyt VRAM przy pełnym kontekście (39 zmierzone, reszta brak pomiaru → K-236..K-240); decyzja JARO
 
 ## [2026-11-28] research | CompilerKV (arXiv 2602.08686): stratne wyrzucanie KV, poza regułą; YASAKANI v0.4.0 → K-241
+
+## [2026-11-28] test | Gemini x3: Bonsai Q2_MULTI +14,6% bezstratnie (wdrożone w bonsai.sh), Qwen wszystko odrzucone, Inkling EXP +3,3% do potwierdzenia
