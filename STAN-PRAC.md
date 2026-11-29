@@ -1,21 +1,13 @@
-# Stan prac Kernela (2026-11-29 ok. 16:45, przed limitem konta)
+# Stan prac Kernela (2026-11-29 ok. 23:50)
 
-JARO 29.11 14:58: „tak, rób testy - wszystkie co można zrobić na 7900 XTX”. Kolejka idzie sama na jaroserverai.
+## W toku
+- Gemini 4 Neon high, runda 4 (unit `gem-inkling-r4`, `~/praca/gem-inkling`): tańsze okno weryfikacji Mai —
+  `IK2_GEM4_VATT8` (uwaga okna 6–8 jednym przebiegiem) i `IK2_GEM4_COLS` (gęste iloczyny okna). Po „KONIEC RUNDY”:
+  `zbuduj.sh inkling`, kopia binarki do `~/k134/bin-gem4`, pomiar jak `~/k134/gem3/gem3.sh` (bench P=2048 części +
+  verify(1..8), smoke okien, wall ABBA vs prod bin-gem2). Bramka: md5 T=0 = prod, okna bit w bit, wall ≥ +3%.
 
-## Na GPU (kolejka, `kol stan`)
-- K-248 ZROBIONE: df2 +1,0% T=0, +1,4% T=0,7, json −9,9% → odrzucone.
-- gem2b PASS i WDROŻONE 2026-11-29 (bin-gem2, ctx 669 696).
-  - Jeśli PASS (md5 T=0 = prod, igła 5/5, pl ≥ −2%): wdrożyć w `~/k134/maya-atomic.json` (exe bin-gem2, env jw., `--max-context` = max-vram), backup `maya-atomic.prev-k207.json`, restart przez kolejkę, TOPKI/REKORDY.
+## Produkcja (29.11)
+- :8080 = llama-swap v277 (5 modeli), ACTIVE=swap; rollback w `wiki/stos/llama-swap-8080.md`.
+- Maya: bin-gem2, kontekst 696 969, `IK2_DRAFT_CTX=65536`; backupy `~/k134/maya-atomic.prev-*.json`.
 
-## Podagent (ginie z procesem)
-- K-243 odrzucone (−9% tylko przy 24–64 kolumnach, wolniej ≤16).
-
-## Gemini 4 Neon high
-- `~/praca/gem-inkling`, runda 3 (unit `gem-inkling-r3`): CERT_HEAD (`IK2_GEM3_CERT_HEAD`) i uwaga długiego kontekstu (`IK2_GEM3_ATTN_LONG`). Po KONIEC RUNDY: RACE.md „DO POMIARU (runda 3)”, build bin przez zbuduj.sh, pomiar jak gem2.sh.
-
-## Wyniki dziś (zapisane w wiki 665b9e1 + ten commit)
-- K-245, K-256 zamknięte (kod); K-259 census; K-258 split ≤1% (odrzucone); K-250 bf16 +2,3% (poniżej progu); K-260 ngram-mod −20% T=0,7, 0 przy T=0; deck: E vs upstream D0 ×3,3 wall, ×11,3 copy; vs strojony T=0,7 ×1,35, T=0 ×0,58.
-- Gemini r2: g1 +3,4%/+2,5% (pl −0,7%), Q8P −6%, ROUTE −7%, FUSE_MICRO pl −3,6%, DET_SAMPLE determinizm T=0,7 OK.
-
-## Raport dla JARO po wznowieniu
-k248, gem2b (wdrożenie Mai), K-243, Gemini r3; hash commita.
+## Wyniki dnia: wiki/log.md 29.11 (K-245..K-262, deck, Gemini r1–r3, lekcja ngram-mod).
