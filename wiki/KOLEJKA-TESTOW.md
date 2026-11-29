@@ -63,14 +63,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - GPU: 8 min
 - priorytet: wysoki
 
-### K-248 · Maya: ponowny test DFlash2 (K-164) na dzisiejszej produkcji (K-185 + K-158s + K-200), z kierowaniem per zapytanie
-- data: 2026-11-29 ([[amd-lekcje-2026-11-29]]; Ciru gfx1151: akceptacja 2,88 → 4,0, +32,6% T=0)
-- tło: K-164 (25.11) DFlash2 T=0 3,73 vs DSpark 3,09 tok./okno, L2k +13,9%, polski −4,5% → nie wdrożone; od tego czasu weryfikacja tańsza (K-185, K-200), drafter Q8 2,54 ms (u Ciru W6 4,48 ms)
-- test: gałąź k164 przeniesiona na bin-k200p; ramiona: produkcja, df2-gate, df2 tylko dla kodu/json/tech (DSpark dla pl); wall.py T=0 i T=0,7 + L2k; bramka pl −2%
-- zysk: +5–15% na kodzie/json/tech [przypuszczam]; plik DFlash2 jest już na jaroserverai (K-164)
-- GPU: 10 min
-- priorytet: wysoki
-
 ### K-247 · Maya: szerokość okna weryfikacji przez DP (Frankengine EXP-049) + okno 5 vs 7 i sufit po porażce (ZINC)
 - data: 2026-11-29 ([[frankengine]]: GB10 +3%, kod +9,5%; [[zinc]]: okno 5 +6% na jednym prompcie)
 - test: SpecCtl z Dinkelbachem na kosztach okien c[m] z K-158b; ramiona: produkcja, n-max 5, sufit 3 po akceptacji ≤55%, DP; wall T=0 i T=0,7
@@ -233,6 +225,15 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-248 · Maya: ponowny test DFlash2 (K-164) na dzisiejszej produkcji (K-185 + K-158s + K-200), z kierowaniem per zapytanie
+- data: 2026-11-29 ([[amd-lekcje-2026-11-29]]; Ciru gfx1151: akceptacja 2,88 → 4,0, +32,6% T=0)
+- tło: K-164 (25.11) DFlash2 T=0 3,73 vs DSpark 3,09 tok./okno, L2k +13,9%, polski −4,5% → nie wdrożone; od tego czasu weryfikacja tańsza (K-185, K-200), drafter Q8 2,54 ms (u Ciru W6 4,48 ms)
+- test: gałąź k164 przeniesiona na bin-k200p; ramiona: produkcja, df2-gate, df2 tylko dla kodu/json/tech (DSpark dla pl); wall.py T=0 i T=0,7 + L2k; bramka pl −2%
+- zysk: +5–15% na kodzie/json/tech [przypuszczam]; plik DFlash2 jest już na jaroserverai (K-164)
+- GPU: 10 min
+- priorytet: wysoki
+- **wynik 2026-11-29 (bin-k248 = k207 + K-164d, 2e347add; `~/k134/k248/summary.txt`):** testy 432 ok + dflash2 PASS, okna dokładne (188/188), k248 bez DFlash2 = prod bitowo (md5 T=0 i T=0,7). Wall ABBA T=0: prod 151,9 → df2 153,5 (+1,0%; code +2,4%, json −9,9%, pl −1,1%); T=0,7: 148,8 → 150,8 (+1,4%); df2pol T=0,7 −28,8%. Poniżej progu 3% → nie wdrażamy; DFlash2 przestał się opłacać, bo MTP + K-185/K-200 już tani.
 
 ### K-260 · Qwen topka: długie drafty n-gramowe przy T=0 (upstream DFlash2 n7 + ngram-mod n_max 48: wall 210,9 vs nasza 122,0)
 - data: 2026-11-29 (talia deck-4, `~/qwen-opt/deck/res/summary-4.txt`: ud TB = FH7+B 210,9 / 88,4 t/s T=0 / T=0,7, E 122,0 / 125,5; sam FH7 97,4; teksty T=0 normalne, rep6 ≤ 0,04)
