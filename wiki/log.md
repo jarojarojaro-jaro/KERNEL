@@ -913,3 +913,5 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 
 ## [2026-11-29] research | rdna-boosts: 19 łatek RDNA, expert offload (nas nie dotyczy), K-244; SGLang RSI hot-reload (WIP, nie kernel)
 - [2026-11-29] decyzja | jeden podagent naraz, linki czytam sam (JARO) | [[2026-11-29-jeden-podagent]]
+## [2026-11-29] research | 8 linków JARO: rdna-boosts (pełny przegląd), ZINC, Ciru (HF jcbtc), Frankengine, Shifter, SGLang RSI, Cortheon; K-245..K-257
+- nikt nie jest szybszy od Mai ani od topki Qwena w przeliczeniu na GB/s; 13 bezstratnych testów do kolejki; notatki [[zinc]], [[frankengine]], [[ciru-ai]], [[linki-2026-11-29]], [[rdna-boosts]]

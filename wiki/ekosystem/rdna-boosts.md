@@ -1,59 +1,45 @@
 ---
 typ: ekosystem
-tags: [ekosystem, llama.cpp, rdna, amd, hip, moe, flash-attention, expert-cache]
+tags: [ekosystem, llama.cpp, rdna, amd, hip, gdn, flash-attention, mtp]
 aktualizacja: 2026-11-29
-zrodlo: github stew675/llama-cpp-rdna-boosts (r381, fork point 919794500 = 2026-11-20)
+zrodlo: github stew675/llama-cpp-rdna-boosts r382 (fork point 919794500 = upstream 2026-11-20), patches/README.md, archive/docs/patch-notes-history.md, optional/*/README.md
 status: aktualne
 ---
 # stew675/llama-cpp-rdna-boosts: 19 łatek RDNA dla llama.cpp
 
-**Zbiór 19 łatek (18 oficjalnych + tymczasowa 0300) na świeży upstream (2026-11-20), cel: gfx1100 (RDNA3), gfx1150/51 (RDNA3.5), gfx1200/01 (RDNA4), RDNA2 jako best-effort.**
+**18 oficjalnych bloków + tymczasowy 0300 + opcjonalne 0100/0101 na upstream z 2026-11-20. Zestaw celuje głównie w RDNA4 (R9700), w MoE z ekspertami w RAM i w kilka kart naraz. Dla jednej XTX z Qwenem w VRAM liczą się 4 mechanizmy, każdy bezstratny albo z KLD w podłodze (K-249..K-253, K-254 dla Mai).**
 
-## Co daje
-- **MoE expert cache** z VRAM arena + host pool (bounded pinned) — dla modeli większych niż VRAM
-- **Movable-boundary slab** — jedna alokacja VRAM dzielona dynamicznie między compute buffer i arena
-- **BF16 KV cache** + WMMA flash-attention
-- **Fused MoE decode**, k-quant VDR boosts, chunked GDN prefill
-- **MTP decode** (spekulacja)
-- **Hybrid all-reduce** dla multi-GPU
-- **qwen4exp support** (Qwen3.8-Flash-Next)
-- **TQ1_0/TQ2_0** (ternary) weights na GPU (block 17)
-- Server prompt admission tuning
+## Bloki ważne dla XTX (gfx1100)
+Oznaczenie R:N to linia N w `patches/README.md`.
 
-## Wyniki (COMMUNITY-CONFIG.md)
-| model | karta | kontekst | prefill | decode |
-|---|---|---|---|---|
-| Qwen3.6-35B-A3B Q8_0 (37.8 GB) | R9700 32 GB, `-ncmoe 20` | 128k q8_0 | 884 t/s | 57.1 t/s |
-| Qwen3.8-Flash-Next IQ4_NL (100 GB) | R9700, `-ncmoe 48` | 8k | 1018 t/s | 40.3 t/s |
+| blok | mechanizm | liczba autora | u nas |
+|---|---|---|---|
+| 08/10 | pasmo weryfikacji MTP: fuzje norm/add/GLU→q8_1, 2 wiersze na blok Q5_K/IQ4_XS dla szerokości 2..8, predykat `RDNA4 \|\| RDNA3_0` | gfx1100, 27B Q4_K_M + MTP: **+3,4%** (R:3872-3874) | częściowo (producenci q8_1); K-249 |
+| 03 | chunked GDN prefill (port libr4d, osobny plik gfx11) | gfx1100 27B Q4_K_M: fp32 **+4,3%**, bf16 kolejne +4% przy KLD 5e-5 (patch-notes-history:6147-6175) | brak; K-250 |
+| 05 | prefill FA dla głowy 256 z Q w LDS (upstream #31746) | gfx1100 27B: **+6,3% przy 32k, +11,3% przy 82k**, KLD 5e-5 (R:1325-1332) | do sprawdzenia; K-251 |
+| 10 | fuzje dekodu: FA_COMBINE_Q8 2,5%, QK_ROTATE z ROPE_QK_PAIR 3,7–5,9%, GDN 27B dense +1,7% (R:4063-4134, 4368-4371) | szacunek łącznie +1,5–4% [przypuszczam] | ATTN_PREP_MT mamy; reszta nieznana; K-252 |
+| 00 | GLU in-place w alokatorze | compute buffer 625→475 MiB (R:825-829) | VRAM na kontekst; K-253 |
+| 10 (MoE) | 4 wiersze na blok w GEMV ekspertów (`MOE_RPB_WIDE`, gfx1100 30B 24,1→19,2 µs), router + top-k w jednym kernelu (+3,1%), GLU publikuje q8_1 dla down (+2,1%) | bitowo zgodne | pomysł dla Mai; K-254 |
 
-## Bloki (najważniejsze)
-| blok | co robi |
-|---|---|
-| 05 | WMMA flash-attention, BF16 KV, RDNA2 caps usunięte |
-| 06 | Movable-boundary slab (compute + arena) |
-| 10 | FA RDNA, fused MoE, k-quant decode, GDN chunked prefill, expert cache |
-| 11 | qwen4exp HC mixer (Q8_0, +7.1% decode) |
-| 12 | Multi-GPU all-reduce, scheduler staging |
-| 17 | TQ1_0/TQ2_0 ternary weights na GPU |
+## Bloki, które nas nie dotyczą
+- 01, 09, 0100, 0300: kilka GPU albo eksperci w RAM.
+- 02: adaptacyjna głębia MTP daje zysk dopiero przy 2–4 slotach. U nas jest już adaptacja wyceniająca koszt (0039).
+- 04: KV bf16 to większe KV niż nasze q4.
+- 06: MMB zmienia rodzinę kerneli, KLD 0,007.
+- 07: Q5_K VDR-4 daje −33…−40% czasu kernela, ale tylko **+0,85% tg**, bo pojedynczy token jest ograniczony pasmem.
+- 11: qwen4exp.
+- 14: KV strumieniowane do RAM.
+- 15: APU.
+- 17: TQ ternary.
+- 0101: mieszane KV jest wolniejsze od q8/q8.
+- 13 (słownik draftu) i 16 (dopuszczanie promptów, ITL 334→79 ms) zostają na serwer wielu klientów.
 
-## Dla nas
-- **Mamy pełny VRAM** (XTX 24 GB) → expert offload (`-ncmoe`) nas nie dotyczy
-- **Jedną kartę** → multi-GPU all-reduce nas nie dotyczy
-- **BF16 KV, WMMA FA** — warto porównać z naszymi kernelami (K-244)
-- **K-quant decode, fused MoE** — porównanie z naszą serią amd-opt (70 commitów na starszym forku e60eff95f)
-- **TQ ternary** — dla BitNet, nie dla Inklinga ani Qwena
-- **Fork point świeższy** (2026-11-20 vs nasz 2026-10-09) — trzeba sprawdzić, co upstream dodał
-
-## Porównanie z naszą serią amd-opt
-| | rdna-boosts | amd-opt |
-|---|---|---|
-| fork point | 919794500 (2026-11-20) | e60eff95f (2026-10-09) |
-| łatki | 19 bloków | 70 commitów |
-| cel | MoE offload, multi-GPU, RDNA4 | decode speed, RDNA3 |
-| modele | qwen4exp, qwen35moe | Qwen, Inkling, Bonsai |
+## Lekcja
+- Kernel bf16 chunked GDN autora miał błąd: przy n_seqs>1 nakładały się kroki chunku i sekwencji, co dało KLD 0,62 na gfx1100, a po poprawce 5e-5. Każdy port GDN przechodzi bramkę KLD przy kilku sekwencjach.
 
 ## Na później
-- K-244: porównanie WMMA FA i k-quant decode rdna-boosts vs amd-opt na XTX (10 min)
+- Blok 16 (prompt admission, fair share) przy serwerze Enigmy dla wielu klientów.
+- Beta: serwer z rozdzielonym prefillem i dekodem (ITL −7…−57%).
 
 ## Test u nas
-K-244: build rdna-boosts na XTX, pomiar Qwena i Inklinga vs nasza produkcja (około 15 min).
+K-249 (pasmo weryfikacji), K-250 (chunked GDN), K-251 (FA głowy 256 w LDS), K-252 (fuzje dekodu), K-253 (GLU in-place), K-254 (GEMV ekspertów w Mai). K-244 zastąpione nimi.

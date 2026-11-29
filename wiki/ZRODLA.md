@@ -574,14 +574,14 @@ Link od właściciela trafia tu sam (skrzynka, przed turą). Po analizie zamień
 | https://x.com/crazymlguy/status/2126094563924459993?a=yTRLzFjIF-K7evEq2i8&s=46 (panel 2026-11-28) | 2026-11-28 | [[linki-2026-11-28-noc]] | flyx: tylko NVIDIA, KV FP8 i StrataFlux stratne | – | – |
 | https://x.com/yuvrajinfer/status/2126228610142880132?a=QBRvBHGxDe2gHnCas6I&s=46 (panel 2026-11-28) | 2026-11-28 | [[linki-2026-11-28-noc]] | DFly2 bez delty (rzadka uwaga z indekserem) | – | – |
 | https://x.com/peasantsmith/status/2126247453665988711?a=QEd6dcxiz5W5pu_BN30&s=46 (panel 2026-11-28) | 2026-11-28 | [[maya-ik2-inkling]] | Maya 1.1.83–1.1.84: +49–78% na 8–16 GB to V100 udający małe karty; dla XTX: DPP, batch prefill (~5%), session cache | – | – |
-| https://github.com/stew675/llama-cpp-rdna-boosts (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
-| https://x.com/bebuu_ai/status/2126944305940250767?a=pSWg3c65N8kyLtQZl_A&s=46 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
-| https://x.com/crazymlguy/status/2126822345767784864?a=ZA24C_eX0ArNxEk_UfY&s=46 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
-| https://x.com/crazymlguy/status/2126825028222374048?a=wOIuCYHE5LTSRBDXLBQ&s=46 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
-| https://x.com/cobrax91310/status/2126793184504385918?a=DWLZEHLqny5wASsJ83E&s=46 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
-| https://x.com/ciruai/status/2126781591208841256?a=AMuEVYDGBhnW2M14y-8&s=46 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
-| https://x.com/ciruai/status/2126780833969078554 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
-| https://x.com/ashxhart/status/2126819139658350732 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
+| https://github.com/stew675/llama-cpp-rdna-boosts (panel 2026-11-29) | r382, fork 919794500 | [[rdna-boosts]] | Dla XTX 4 z 19 bloków: pasmo weryfikacji, chunked GDN, FA h256 LDS | +3,4% MTP, +4% / +6–11% prefill (gfx1100) | K-249..K-254 |
+| https://x.com/bebuu_ai/status/2126944305940250767?a=pSWg3c65N8kyLtQZl_A&s=46 (panel 2026-11-29) | SGLang PR #53817 WIP | [[linki-2026-11-29]] | Hot-reload forward dla agentów kerneli; narzędzie, nie przyspieszenie | – | hot-reload w Mai, gdy iteracji dużo |
+| https://x.com/crazymlguy/status/2126822345767784864?a=ZA24C_eX0ArNxEk_UfY&s=46 (panel 2026-11-29) | arXiv 2611.33080 | [[linki-2026-11-29]] | Shifter: rekwantyzacja tylko NVIDIA, dla produkcji odpada | prefill 2,7–3,8× vs Q2_K (5090) | port AMD? |
+| https://x.com/crazymlguy/status/2126825028222374048?a=wOIuCYHE5LTSRBDXLBQ&s=46 (panel 2026-11-29) | zinc @71feb12 | [[zinc]] | ZINC wolniejszy od Mai na GB/s; nie rusza na gfx1100 | 0,10 vs 0,136 t/s na GB/s | K-247; gfx1100 w ZINC |
+| https://x.com/cobrax91310/status/2126793184504385918?a=DWLZEHLqny5wASsJ83E&s=46 (panel 2026-11-29) | X 2026-11-28 | [[frankengine]] | Pytanie; Frankengine i Basalt tylko Blackwell | – | – |
+| https://x.com/ciruai/status/2126781591208841256?a=AMuEVYDGBhnW2M14y-8&s=46 (panel 2026-11-29) | HF jcbtc, 39 repo | [[ciru-ai]] | Formaty Ciru stratne; bierzemy DFlash2, łatki GDN, iu4 split | DFlash2 +32,6% T=0 (Strix) | K-248, K-252, K-255, K-256 |
+| https://x.com/ciruai/status/2126780833969078554 (panel 2026-11-29) | llm.ciru.ai Blackwell | [[ciru-ai]] | „5× vs Strata” to C64 vs C32; solo 1,23×, stratne | 406,8 vs 330,8 t/s c1 T=0 | – |
+| https://x.com/ashxhart/status/2126819139658350732 (panel 2026-11-29) | Cortheon v2.5.0 | [[linki-2026-11-29]] | Pętla RL na zweryfikowanych śladach, jakość nie prędkość | AIME 0/30 → 3/30 (7B) | bramka McNemara w porównaniach |
 
 ## Zwiad 2026-11-23 (raport product/research/watch/2026-11-23.md)
 

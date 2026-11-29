@@ -21,11 +21,97 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
-### K-244 · rdna-boosts vs amd-opt: porównanie na XTX (Qwen, Inkling)
-- data: 2026-11-29 (JARO: „przejrzyj dokładnie")
-- test: build rdna-boosts r381 na XTX, pomiar Qwena i Inklinga vs produkcja (llama-topka-k047, maya-ik2)
-- zysk: rdna-boosts ma świeższy fork point (2026-11-20) i techniki (BF16 KV, WMMA FA, fused MoE) których może brakować w naszej serii; zysk nieznany
+### K-257 · spark-bench lite na produkcyjnej Mai: punkt odniesienia z Frankengine/Strata
+- data: 2026-11-29 ([[frankengine]])
+- test: knapcio/speedbench e95a638 (mały klon git): 73 prompty × 256 tok., igły 128K i 240K, guard 30 pytań na Mai :18796; prędkość przeliczona na GB/s (GB10 231, XTX ok. 960)
+- zysk: 0 dla prędkości; wspólna miara z Frankengine (GB10 exact 77,1 t/s) i Stratą
+- GPU: ok. 10 min
+- priorytet: niski
+
+### K-256 · Qwen k047: czy wejścia MTP przy głębi >1 są chronione przed recyklingiem (łatka Ciru h121)
+- data: 2026-11-29 ([[ciru-ai]])
+- test: przegląd kodu k047 (`ggml_set_output` na `inp->tokens` i `inp->h` w grafie MTP); jeśli brak, łatka i md5 przy MTP n4
+- zysk: poprawność (bez zmiany t/s)
+- GPU: 0–3 min
+- priorytet: średni (tani)
+
+### K-255 · Dokładny W4A8 przez dwa `wmma_iu4` (low + 16·high) dla kafla Q4_K prefillu na gfx1100
+- data: 2026-11-29 ([[ciru-ai]], `e3-qr05.cu:435-449`)
+- test: mikrobench kafla: obecna ścieżka vs 2× iu4 bez rozpakowania wag, porównanie int32 bit w bit, potem pp2048
+- zysk: 0–15% GEMM prefillu [przypuszczam]; odcięcie poniżej 5%
+- GPU: 10 min
+- priorytet: niski
+
+### K-254 · Maya: 4 wiersze na blok w GEMV ekspertów + router z top-k w jednym kernelu + GLU publikuje q8 dla down (wzór rdna-boosts blok 10)
+- data: 2026-11-29 ([[rdna-boosts]]: gfx1100 30B 24,1 → 19,2 µs, router +3,1%, GLU→q8 +2,1%)
+- test: ktime kerneli ekspertów, potem wall 4×300 T=0 ABBA, md5 11/11
+- zysk: +2–4% wall [przypuszczam]
+- GPU: 10 min
 - priorytet: średni
+
+### K-253 · Qwen k047: GLU in-place w alokatorze (rdna-boosts blok 00)
+- data: 2026-11-29 ([[rdna-boosts]]: compute buffer 625 → 475 MiB)
+- test: compute buffer i szczyt VRAM przy 262k, md5
+- zysk: ok. −150 MiB VRAM (zapas na kontekst albo drafter), t/s bez zmian
+- GPU: 5 min
+- priorytet: niski
+
+### K-252 · Qwen k047: fuzje dekodu z rdna-boosts blok 10 (FA_COMBINE_Q8, QK_ROTATE+ROPE_QK_PAIR, snapshot conv GDN) + łatki GDN z Bonsai Ciru (PR #23940, #25793, ROCm #52)
+- data: 2026-11-29 ([[rdna-boosts]], [[ciru-ai]]: Bonsai dispatch 2156 → 1660, TG +9,4%, wynik identyczny)
+- test: CPU: które z nich brakuje bazie e60eff95f i k047; census launchy na krok; A/B wall i dekod 2k, md5
+- zysk: +1,5–4% dekodu [przypuszczam]; odcięcie poniżej 2%
+- GPU: 10 min
+- priorytet: średni
+
+### K-251 · Qwen k047: prefill FA dla głowy 256 z Q w LDS (upstream #31746, rdna-boosts blok 05)
+- data: 2026-11-29 ([[rdna-boosts]]: gfx1100 27B Q4_K_M +6,3% przy 32k, +11,3% przy 82k, KLD 5e-5)
+- test: sprawdzić, czy k047 ma #31746; jeśli nie, port; pp przy głębokości 32k i 82k, KLD 40×512
+- zysk: +6–11% prefillu długiego kontekstu
+- GPU: 8 min
+- priorytet: wysoki
+
+### K-250 · Qwen k047: chunked GDN prefill fp32 (rdna-boosts blok 03, osobny plik gfx11)
+- data: 2026-11-29 ([[rdna-boosts]]: gfx1100 27B fp32 +4,3%; bf16 kolejne +4% przy KLD 5e-5)
+- test: port `gated_delta_net_chunked.cu` (fp32), pp2048/pp4096, KLD 40×512 przy n_seqs 1 i 2 (autor miał błąd KLD 0,62 przy n_seqs>1)
+- zysk: +4% prefill (fp32); wariant bf16 tylko po bramce KLD
+- GPU: 10 min
+- priorytet: średni
+
+### K-249 · Qwen k047: pasmo weryfikacji MTP na RDNA3 (rdna-boosts bloki 08/10: fuzje norm/add/GLU→q8_1, 2 wiersze na blok dla W=2..8)
+- data: 2026-11-29 ([[rdna-boosts]]: gfx1100 27B Q4_K_M + MTP +3,4%)
+- test: CPU: co z tego k047 już ma; port predykatu `verify_band_arch` i dwóch kerneli; wall 4×300 ABBA, md5
+- zysk: +2–3,4% wall
+- GPU: 8 min
+- priorytet: wysoki
+
+### K-248 · Maya: drafter DFlash2 (incoai) dla Inklinga, najpierw sama akceptacja
+- data: 2026-11-29 ([[frankengine]], [[ciru-ai]]: akceptacja 2,88 → 4,0 przy K=7, Strix +32,6% T=0; GB10 Chat +32%, ale DSpark wygrywa przy 2K i 32K)
+- test: krok 1 (10 min): zrzut cech z wizyt 5/23/41/48 z Mai dla 4 promptów × 300, drafter w PyTorch ROCm, akceptacja vs nasz MTP i DSpark; krok 2 tylko przy wyraźnej przewadze: port HIP (2–4 dni), kierowanie kontekstu ≤ 6k, bramka per zapytanie, polski najwyżej −2%
+- pobranie: GGUF Q8_0 538 MB albo BF16 990 MB (poniżej progu 2 GB)
+- zysk: +15–30% wall na kodzie, json i tech [przypuszczam]; polski zagrożony
+- GPU: 10 min (krok 1)
+- priorytet: wysoki
+
+### K-247 · Maya: szerokość okna weryfikacji przez DP (Frankengine EXP-049) + okno 5 vs 7 i sufit po porażce (ZINC)
+- data: 2026-11-29 ([[frankengine]]: GB10 +3%, kod +9,5%; [[zinc]]: okno 5 +6% na jednym prompcie)
+- test: SpecCtl z Dinkelbachem na kosztach okien c[m] z K-158b; ramiona: produkcja, n-max 5, sufit 3 po akceptacji ≤55%, DP; wall T=0 i T=0,7
+- zysk: +1–4% wall [przypuszczam]
+- GPU: 8 min
+- priorytet: średni
+
+### K-246 · Maya: certyfikowana głowica (CERT_HEAD z Frankengine) dla T=0 i okien weryfikacji
+- data: 2026-11-29 ([[frankengine]]: −2,3…2,5 ms/krok na GB10, argmax bit w bit)
+- test: głowica-proxy Q4 (ok. 250 MB) + normy błędu per wiersz liczone przy ładowaniu, dokładne liczenie tylko kandydatów naszym kernelem; parity 11/11, md5 T=0, wall ABBA; drugie ramię na IQ3_S (K-203, głowica + gęste 4,33 ms)
+- zysk: +2–4% wall T=0 na AD-Q4_K, więcej na IQ3_S [przypuszczam]; VRAM +250 MB (sprawdzić przy 425 984 kontekstu)
+- GPU: 8 min
+- priorytet: wysoki
+
+### K-245 · Maya: audyt losowania draftów K-158s pod błąd Gumbela (u=1 → klucz +inf, Frankengine EXP-032)
+- data: 2026-11-29 ([[frankengine]]: 1,19% obcych tokenów przy T>0)
+- test: przegląd kodu gałęzi K-158s/K-200p (baza 1.1.73 losuje na CPU `uniform_real_distribution<double>` w [0, z), `ik2_main.cu:3126-3131`, więc błędu nie ma); jeśli GPU-owe losowanie draftu używa floatu z 24 bitów, test 10^6 losowań na +inf
+- zysk: poprawność
+- GPU: 0–1 min
+- priorytet: wysoki (tani)
 
 ### K-243 · llama.cpp few-row MMQ tune dla gfx1100 (#32224): spekulacja ub 8 szybsza?
 - data: 2026-11-29 (zwiad; PR merged dla RDNA3.5)
@@ -1592,6 +1678,13 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 
 ## Odrzucone
+
+### K-244 · rdna-boosts vs amd-opt: porównanie na XTX (Qwen, Inkling)
+- data: 2026-11-29 (JARO: „przejrzyj dokładnie")
+- test: build rdna-boosts r381 na XTX, pomiar Qwena i Inklinga vs produkcja (llama-topka-k047, maya-ik2)
+- zysk: rdna-boosts ma świeższy fork point (2026-11-20) i techniki (BF16 KV, WMMA FA, fused MoE) których może brakować w naszej serii; zysk nieznany
+- priorytet: średni
+- wynik 2026-11-29: zastąpione przez K-249..K-254 po przeglądzie wszystkich bloków ([[rdna-boosts]]); budowanie całego zestawu nie ma sensu, bo większość bloków dotyczy RDNA4, kilku kart i ekspertów w RAM.
 
 ### K-209 · Qwen topka na XTX: wagi w MMVQ czytane nietemporalnie (`__builtin_nontemporal_load`), wzór G2GFAST `ld.global.cs` i Mai `IK2_HIP_NT`
 - data: 2026-11-28 ([[zwiad-2026-11-28]]: G2GFAST krok GEMV −3,7…−7,5% bitowo na 5090; Maya runda 3 na XTX: wagi nietemporalne nie wypychają z cache wektorów wejścia)
