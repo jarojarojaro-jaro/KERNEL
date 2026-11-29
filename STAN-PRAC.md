@@ -4,11 +4,11 @@ JARO 29.11 14:58: „tak, rób testy - wszystkie co można zrobić na 7900 XTX�
 
 ## Na GPU (kolejka, `kol stan`)
 - K-248 ZROBIONE: df2 +1,0% T=0, +1,4% T=0,7, json −9,9% → odrzucone.
-- `~/k134/gem2b.jobs` — kandydat do wdrożenia Mai „pg” = bin-gem2 + `IK2_GEM_EXP_LDS=2 IK2_GEM_VOPT=1 IK2_GEM_RMOE64=1 IK2_GEM_VRAM=1 IK2_GEM2_LG_FUSE=1 IK2_GEM2_DET_SAMPLE=1`: fit (max kontekst z drafterem → `~/k134/gem2/max-vram`), wall ABBA prod/pg, deep (igła na ~98% max). Wyniki `~/k134/gem2/{fit.txt,wall.txt,res.jsonl}`.
+- gem2b PASS i WDROŻONE 2026-11-29 (bin-gem2, ctx 669 696).
   - Jeśli PASS (md5 T=0 = prod, igła 5/5, pl ≥ −2%): wdrożyć w `~/k134/maya-atomic.json` (exe bin-gem2, env jw., `--max-context` = max-vram), backup `maya-atomic.prev-k207.json`, restart przez kolejkę, TOPKI/REKORDY.
 
 ## Podagent (ginie z procesem)
-- K-243: port gotowy (wt-k243 23eb6fe7b, `GGML_HIP_K243=1`, Q4_K 2–64 i Q6_K 5–64 kolumn, bez spilli); `~/k134/k243.jobs` w kolejce. Wynik `cat ~/k134/k243/summary.txt` (gate, ms na batch 1–64, KLD). PASS (t32 ≤ 1,3×t16, t64 ≤ 1,8×t16, KLD w szumie) → wdrożenie w topce Qwena + ponowny test szerszego lookupu (K-241 W64, wt-k241).
+- K-243 odrzucone (−9% tylko przy 24–64 kolumnach, wolniej ≤16).
 
 ## Gemini 4 Neon high
 - `~/praca/gem-inkling`, runda 3 (unit `gem-inkling-r3`): CERT_HEAD (`IK2_GEM3_CERT_HEAD`) i uwaga długiego kontekstu (`IK2_GEM3_ATTN_LONG`). Po KONIEC RUNDY: RACE.md „DO POMIARU (runda 3)”, build bin przez zbuduj.sh, pomiar jak gem2.sh.

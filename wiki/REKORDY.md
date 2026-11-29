@@ -315,3 +315,6 @@ FUSE3 po poprawce r8: KLD 0,0022 (przed poprawką 4,68), tg64 48,7 → 61,6 t/s.
 | 3080 / Qwen3.5-9B Q6_K MTP n2 + ngram | wall | **134,11 / 132,28 t/s** przy 114 688 | 2026-11-28 | j.w. | j.w. | nie |
 | 2080 Ti / Qwen3.5-9B Q6_K MTP n2 | wall | **92,27 / 89,69 t/s** przy 204 800 | 2026-11-28 | j.w. (sm_75) | j.w. | nie |
 | XTX / Bonsai 2.5 27B Uncensored Q2_0-mtp | wall 4 prompty × 300, MTP n2 | **167,9 / 169,8 t/s** (było 146,4 / 147,8; +14,6%), md5 T=0 = | 2026-11-28 | `~/llama-topka-gemb` (gem-bonsai 07cb3d8, `GGML_HIP_Q2_MULTI=1`) | [[2026-11-28-gemini-trzy-modele]] | topka `bonsai.sh` |
+
+## Nowe rekordy 2026-11-29
+- Inkling 2 Mini AD-Q4_K, Maya bin-gem2 (k207 + Gemini rundy 1–2, `IK2_GEM_EXP_LDS=2`, LG_FUSE, DET_SAMPLE), XTX: **wall T=0 151,9 → 158,5 t/s (+4,3%), T=0,7 148,9 → 154,3 (+3,6%)**, pl −1,0%, md5 T=0 identyczne; kontekst z drafterem **557 056 → 669 696 (+20%)**, igła 603k 5/5, szczyt 23,71 GiB; `~/k134/gem2/{wall.txt,fit.txt,res.jsonl}`; **w produkcji** (`~/k134/maya-atomic.json`, backup `maya-atomic.prev-k207.json`).

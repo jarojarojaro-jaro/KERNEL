@@ -77,13 +77,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - GPU: 8 min
 - priorytet: wysoki
 
-### K-243 · llama.cpp few-row MMQ tune dla gfx1100 (#32224): spekulacja ub 8 szybsza?
-- data: 2026-11-29 (zwiad; PR merged dla RDNA3.5)
-- test: fork #32224, tune gfx1100 (kolumny, bramka), llama-bench ub 4..16 na Qwenie i Inklingu
-- zysk: spekulacja verify pass (ub 8) może być 25–80% szybsza (IMbackK: llama 8B Q4_K_M 424 → 779 t/s na XTX z tune RDNA3.5)
-- uwaga: kernel jest dla RDNA3.5, na gfx1100 wymaga tune; test dopiero po pracy na CPU
-- priorytet: średni
-
 ### K-242 · Inkblot-2-mini (RL krótszego myślenia) jako łatka 327 tensorów na AD-Q4_K: matematyka przy 2048 i 32 768, odmowy, KLD, wall
 - data: 2026-11-29 (JARO: „weźmy to w obroty”; [[inkblot-rse-looper]])
 - test: CPU: odczyt 327 tensorów (1,06 GB), mapowanie HF→GGUF z kontrolą zerową (sha = AD), łatka z ponownym rzutem ablacji; XTX ok. 2 h: smoke, KLD vs produkcja, odmowy 0/5, wall ABBA, 64 zadania MATH-500 poziom 5 przy 2048 i 32 768 (ukończone, trafność ukończonych, tokeny)
@@ -225,6 +218,14 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-243 · llama.cpp few-row MMQ tune dla gfx1100 (#32224): spekulacja ub 8 szybsza?
+- data: 2026-11-29 (zwiad; PR merged dla RDNA3.5)
+- test: fork #32224, tune gfx1100 (kolumny, bramka), llama-bench ub 4..16 na Qwenie i Inklingu
+- zysk: spekulacja verify pass (ub 8) może być 25–80% szybsza (IMbackK: llama 8B Q4_K_M 424 → 779 t/s na XTX z tune RDNA3.5)
+- uwaga: kernel jest dla RDNA3.5, na gfx1100 wymaga tune; test dopiero po pracy na CPU
+- priorytet: średni
+- **wynik 2026-11-29 16:00–16:15 (wt-k243 23eb6fe7b, `~/k134/k243/summary.txt`):** gate 568/568; ms na batch przy d2048 (off → K243): N 2–16 **+29…+50% wolniej** (MMVQ lepsze), N 24 70,5 → 63,9 (−9%), 32 72,1 → 65,6 (−9%), 48 88,6 → 80,4 (−9%, w8), 64 107,1 → 101,1 (−6%); t64/t16 nadal 3,0; KLD 0,0049 (szum, off-64 0,0047), PPL +0,4%. Cel (t32 ≤ 1,3×t16) daleko → odrzucone; szersze okna (K-241) dalej drogie.
 
 ### K-248 · Maya: ponowny test DFlash2 (K-164) na dzisiejszej produkcji (K-185 + K-158s + K-200), z kierowaniem per zapytanie
 - data: 2026-11-29 ([[amd-lekcje-2026-11-29]]; Ciru gfx1151: akceptacja 2,88 → 4,0, +32,6% T=0)
