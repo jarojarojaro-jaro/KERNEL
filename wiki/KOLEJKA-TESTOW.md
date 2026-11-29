@@ -245,6 +245,7 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - priorytet: wysoki
 - **wynik 2026-11-29 15:25–15:29 (`~/qwen-opt/k260/wall.txt`):** ngram-mod dołożony do topki (MTP n4 + lookup): T=0 120,2 → 120,6 (0%), T=0,7 131,4 → 105,5 (−20%); bez lookupu tak samo; wariant A 120,7 / 114,6. Odrzucone. Przewaga upstreamu przy T=0 to DFlash2 + ngram razem; u nas próg kosztu weryfikacji > 16 tokenów (K-241: 16 tok. 34,2 ms, 24 tok. 70,6, 64 tok. 107,2) → K-243.
 
+- **korekta 2026-11-29 22:40 ([[lekcja-ngram-mod-powtorka-benchmarku]]):** 210,9 t/s upstreamu to artefakt kolejności w talii (md5 przed wall, ngram-mod pamięta odpowiedzi). Świeży serwer FH7+B: wall T=0 92,4 / T=0,7 87,1 t/s; nasza topka 122,0 / 125,5 jest szybsza 1,32× / 1,44×.
 ### K-250 · Qwen k047: chunked GDN prefill fp32 (rdna-boosts blok 03, osobny plik gfx11)
 - data: 2026-11-29 ([[rdna-boosts]]: gfx1100 27B fp32 +4,3%; bf16 kolejne +4% przy KLD 5e-5)
 - test: port `gated_delta_net_chunked.cu` (fp32), pp2048/pp4096, KLD 40×512 przy n_seqs 1 i 2 (autor miał błąd KLD 0,62 przy n_seqs>1)

@@ -65,7 +65,7 @@ Audyt liczb: [[AUDYT]].
 - [[optymalizacje/_hub|optymalizacje]] — Jedna notatka na technikę, kernel albo łatkę: werdykt (przyjete, odrzucone, w-toku), zysk, dowód (99)
 - [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (136)
 - [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (31)
-- [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (139)
+- [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (140)
 - [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (99)
 - [[ekosystem/_hub|ekosystem]] — Cudze silniki i repozytoria, konkurencja, firmy i ludzie: jedna notatka na podmiot (120)
 - [[produkt/_hub|produkt]] — Enigma: plan produktu, strona, aplikacja, przepisy per klasa VRAM (30)
@@ -81,6 +81,7 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[amd-lekcje-2026-11-29|Co z roboty AMD (Ciru, rdna-boosts, ZINC) da się odtworzyć u nas: tok myślenia, liczby, plan]]
 - 2026-11-29 [[czeka-na-tak|Plan „czeka na tak”: kilku podagentów naraz tylko po zgodzie JARO]]
 - 2026-11-29 [[inkblot-rse-looper|Inkblot-2-mini („Local RSI”): RL skraca myślenie Inklinga, nie poprawia rozumowania]]
+- 2026-11-29 [[lekcja-ngram-mod-powtorka-benchmarku|Lekcja: ngram-mod pamięta poprzednie odpowiedzi serwera, więc ten sam prompt drugi raz zawyża wall]]
 - 2026-11-29 [[zinc|ZINC (zolotukhin): silnik w Zig dla Inklinga 2 Mini na RDNA4]]
 - 2026-11-29 [[rdna-boosts|stew675/llama-cpp-rdna-boosts: 19 łatek RDNA dla llama.cpp]]
 - 2026-11-29 [[frankengine|Frankengine: silnik CUDA dla Inklinga 2 Mini na Blackwellu]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[2026-11-29-jeden-podagent|2026-11-29: łatwe rzeczy sam, jeden podagent do długiej pracy, kilku tylko po „tak”]]
 - 2026-11-28 [[2026-11-28-k207-ablacja-zamiast-lora|2026-11-28 K-207: ablacja kierunku zamiast LoRA w llama.cpp (Inkling 2 Mini, 5060 Ti)]]
 - 2026-11-28 [[2026-11-28-gemini-trzy-modele|2026-11-28: trzy sesje Gemini 4 Neon High na trzech modelach (Qwen, Bonsai, Inkling), pomiar na XTX]]
-- 2026-11-28 [[2026-11-27-k204-enigma-16gb-inkling|2026-11-27 K-204: Enigma 16 GB z Inklingiem IQ3_S bez cenzury i pełnym kontekstem (5060 Ti, 4060 Ti)]]
 
-Razem 902 notatek. Wygenerowano 2026-11-29 przez `tools/wiki.py index`.
+Razem 903 notatek. Wygenerowano 2026-11-29 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
