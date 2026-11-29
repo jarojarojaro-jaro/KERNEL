@@ -19,7 +19,7 @@ Każda optymalizacja przechodzi bramkę poprawności, zanim liczy się jej zysk.
 Wróć: [[index|Strona główna]]. Lista niżej jest generowana przez `python3 tools/wiki.py index`; nie edytuj jej ręcznie.
 
 <!-- AUTO:START -->
-## Notatki (30)
+## Notatki (31)
 
 - [[ablacja|Ablacja zamiast zgadywania]] — Wyłączamy kolejne części kernela w specjalnym buildzie i patrzymy, ile czasu znika; to pokazuje, co naprawdę ogranicza kernel.
 - [[analiza-platformy|Analiza platformy (obowiązkowy krok)]] — Każda łatka, profil i ustawienie dostaje rubrykę „gdzie działa i co się zmienia” na Linux / Windows / macOS; bez niej nie trafia do produktu (decyzja z 2026-10-15).
@@ -33,6 +33,7 @@ Wróć: [[index|Strona główna]]. Lista niżej jest generowana przez `python3 t
 - [[metoda-nib-level-up|Metoda Nib i co zmieniamy u siebie („level wyżej”)]] — Nib nie ma jednej magicznej techniki: wygrywa dyscypliną procesu, czyli jeden silnik na jeden model, build w 30 s, każdy wariant za przełącznikiem w runtime, tabela µs na token w nagłówku przy każdej decyzji i poprawność wbudowana w ten sam plik binarny. U nas wiedza o kernelach jest porównywalna, przegrywamy kosztem przejścia od pomysłu do zweryfikowanej liczby.
 - [[najpierw-baza-kb|Najpierw baza: `kb search` / `kb facts` przed pytaniem i pomiarem]] — Zasada od 2026-10-19 (`AGENTS.md`, wiersz 8, i `~/AGENTS.md`): zanim agent zapyta albo zacznie mierzyć, szuka w bazie – `kb search <pytanie>` albo `kb facts <pytanie> [--max|--min]` – i odpowiada liczbą z `plik:linia`; `wiki.py search` deleguje do `kb` (`KB_NO_DELEGATE=1` przywraca stare).
 - [[physics-floor-check|Physics-floor check: czas kernela ≥ bajty / pasmo]] — Każdy zmierzony czas kernela porównać z fizyczną podłogą (bajty do przeczytania / szczytowe pasmo); wynik szybszy niż podłoga to błąd pomiaru, nie rekord – u nas tak wyszedł raport „1075 GB/s, 112% peaku”, który przy MTP był ~400 GB/s (propozycja raportu 21b #8, wzorem KernelGuard i SOL-ExecBench, 2026-10-19).
+- [[czeka-na-tak|Plan „czeka na tak”: kilku podagentów naraz tylko po zgodzie JARO]] — Gdy praca wymaga dwóch lub więcej podagentów naraz, najpierw w odpowiedzi do JARO wypisuję plan z dopiskiem „czeka na tak”, a uruchamiam ich dopiero po jego „tak”.
 - [[playbook-optymalizacji|Playbook optymalizacji]] — Każda optymalizacja przechodzi tę samą pętlę: sufit → profil → hipoteza z budżetem → łatka z wyłącznikiem → bramka poprawności → przeplatane A/B → wpis w NOTES.
 - [[podrecznik-gpu|Podręcznik optymalizacji GPU (wejście dla nowego agenta)]] — Decode przy batch 1 to strumień bajtów: Qwen3.8-27B plain czyta 16.82 GB/krok przy 75.7% pasma XTX, LFM2.5 1.777 GB/token przy 54%; vendorzy i konkurenci nie mają lepszej pętli GEMV niż nasza wielokolumnowa, najsłabsza gorąca ścieżka to MMVQ n=1, a największą dźwignią na XTX jest bezpieczne PM4 (raport 23f, synteza raportów RE, 2026-10-19).
 - [[dowod-offline|Praca offline przed oknem GPU]] — Gdy GPU jest zajęte albo zakazane, przygotowujemy zmiany do końca bez niego (kompilacja, ISA, emulacja, dry-run) i zostawiamy gotowe komendy na okno GPU.

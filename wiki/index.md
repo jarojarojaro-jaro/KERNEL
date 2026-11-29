@@ -64,7 +64,7 @@ Audyt liczb: [[AUDYT]].
 - [[platformy/_hub|platformy]] — Playbook na dzień, w którym dostajemy sprzęt: build, sufit pasma, kolejność optymalizacji, testy, pułapki (14)
 - [[optymalizacje/_hub|optymalizacje]] — Jedna notatka na technikę, kernel albo łatkę: werdykt (przyjete, odrzucone, w-toku), zysk, dowód (99)
 - [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (135)
-- [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (30)
+- [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (31)
 - [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (139)
 - [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (98)
 - [[ekosystem/_hub|ekosystem]] — Cudze silniki i repozytoria, konkurencja, firmy i ludzie: jedna notatka na podmiot (120)
@@ -76,19 +76,19 @@ Audyt liczb: [[AUDYT]].
 
 - 2026-11-29 [[2026-11-29-wnioski|Zwiad 2026-11-29: wnioski]]
 - 2026-11-29 [[linki-2026-11-29|Linki JARO 2026-11-29: rdna-boosts, ZINC, Ciru, Frankengine, Shifter, SGLang RSI, Cortheon]]
+- 2026-11-29 [[czeka-na-tak|Plan „czeka na tak”: kilku podagentów naraz tylko po zgodzie JARO]]
 - 2026-11-29 [[inkblot-rse-looper|Inkblot-2-mini („Local RSI”): RL skraca myślenie Inklinga, nie poprawia rozumowania]]
 - 2026-11-29 [[zinc|ZINC (zolotukhin): silnik w Zig dla Inklinga 2 Mini na RDNA4]]
 - 2026-11-29 [[rdna-boosts|stew675/llama-cpp-rdna-boosts: 19 łatek RDNA dla llama.cpp]]
 - 2026-11-29 [[frankengine|Frankengine: silnik CUDA dla Inklinga 2 Mini na Blackwellu]]
 - 2026-11-29 [[ciru-ai|Ciru.ai (HF jcbtc): wydania AMD (Strix Halo, 7900 XTX) i Blackwell]]
-- 2026-11-29 [[2026-11-29-jeden-podagent|2026-11-29: najwyżej jeden podagent naraz, linki czytam sam]]
+- 2026-11-29 [[2026-11-29-jeden-podagent|2026-11-29: łatwe rzeczy sam, jeden podagent do długiej pracy, kilku tylko po „tak”]]
 - 2026-11-28 [[2026-11-28-k207-ablacja-zamiast-lora|2026-11-28 K-207: ablacja kierunku zamiast LoRA w llama.cpp (Inkling 2 Mini, 5060 Ti)]]
 - 2026-11-28 [[2026-11-28-gemini-trzy-modele|2026-11-28: trzy sesje Gemini 4 Neon High na trzech modelach (Qwen, Bonsai, Inkling), pomiar na XTX]]
 - 2026-11-28 [[2026-11-27-k204-enigma-16gb-inkling|2026-11-27 K-204: Enigma 16 GB z Inklingiem IQ3_S bez cenzury i pełnym kontekstem (5060 Ti, 4060 Ti)]]
 - 2026-11-28 [[topki|Topki: najlepszy zmierzony wariant każdego modelu na każdej karcie]]
 - 2026-11-28 [[zwiad-2026-11-28|Zwiad 2026-11-28: G2GFAST 687,5 t/s (+3,6%), Maya na 3090 210 t/s to inne obciążenie, nib na RDNA4 przy 50% przepustowości]]
 - 2026-11-28 [[linki-2026-11-28-wieczor|Linki 2026-11-28 wieczór: Bonsai na CPU 19,7 t/s, Gemma 4 K=V, Cortheon, V100 OC, „matematyka LLM”]]
-- 2026-11-28 [[linki-2026-11-28-noc|Linki 2026-11-28 noc: Strata 0.2.23, flyx, AMD kernels na HF, skill deep-research, Kumo, DFly2]]
 
-Razem 898 notatek. Wygenerowano 2026-11-29 przez `tools/wiki.py index`.
+Razem 899 notatek. Wygenerowano 2026-11-29 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
