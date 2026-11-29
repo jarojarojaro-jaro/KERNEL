@@ -21,6 +21,13 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-243 · llama.cpp few-row MMQ tune dla gfx1100 (#32224): spekulacja ub 8 szybsza?
+- data: 2026-11-29 (zwiad; PR merged dla RDNA3.5)
+- test: fork #32224, tune gfx1100 (kolumny, bramka), llama-bench ub 4..16 na Qwenie i Inklingu
+- zysk: spekulacja verify pass (ub 8) może być 25–80% szybsza (IMbackK: llama 8B Q4_K_M 424 → 779 t/s na XTX z tune RDNA3.5)
+- uwaga: kernel jest dla RDNA3.5, na gfx1100 wymaga tune; test dopiero po pracy na CPU
+- priorytet: średni
+
 ### K-242 · Inkblot-2-mini (RL krótszego myślenia) jako łatka 327 tensorów na AD-Q4_K: matematyka przy 2048 i 32 768, odmowy, KLD, wall
 - data: 2026-11-29 (JARO: „weźmy to w obroty”; [[inkblot-rse-looper]])
 - test: CPU: odczyt 327 tensorów (1,06 GB), mapowanie HF→GGUF z kontrolą zerową (sha = AD), łatka z ponownym rzutem ablacji; XTX ok. 2 h: smoke, KLD vs produkcja, odmowy 0/5, wall ABBA, 64 zadania MATH-500 poziom 5 przy 2048 i 32 768 (ukończone, trafność ukończonych, tokeny)
