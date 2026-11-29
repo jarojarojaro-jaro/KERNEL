@@ -21,6 +21,21 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-259 · Census launchy na token (Maya i Qwen k047) metodą rdna-boosts, potem lista fuzji
+- data: 2026-11-29 ([[amd-lekcje-2026-11-29]]; rdna-boosts: 726 → 510 launchy, fold zapisu KV q4_0 +12% tg na gfx1100)
+- test: rocprofv3 (albo licznik w IK2_PROF) przy wyłączonych grafach, 1 token przy 2k: liczba launchy, czas per rodzaj, suma „małych” kerneli; dla Qwena porównanie z tym, co zwija ATTN_PREP_MT
+- zysk: sam pomiar; wskaże fuzje (przy 2k ok. połowa czasu tokenu to małe kernele, księga K-158b)
+- GPU: 5 min
+- priorytet: wysoki
+
+### K-258 · Maya: pasmo uwagi dekodu przy długim kontekście (kernel K-200) do ≥80% szczytu, wzór Ciru (split-KV BN=32, pakowanie 32 zapytań, combine)
+- data: 2026-11-29 ([[amd-lekcje-2026-11-29]]; Ciru: 227,7 GB/s przy 128K na Strix = ok. 90% szczytu)
+- u nas: nachylenie dekodu 20,9–21,4 ns na token kontekstu (2k → 90k → 384k, REKORDY:278, K-202) = ok. 440 GB/s na KV q4 celu (46%)
+- test: krok 1 (5 min): IK2_PROF przy 2k/32k/128k/384k → czas uwagi na wizytę, bajty, % pasma, liczba podziałów i zajętość CU; krok 2: strojenie podziału/pakowania na CPU, test kernela vs referencja, potem dekod 90k i 384k + igły + KL w podłodze
+- zysk: +9% przy 90k, ok. +27% przy 384k, więcej przy 1M IQ3_S [przypuszczam]
+- GPU: 10 min
+- priorytet: wysoki
+
 ### K-257 · spark-bench lite na produkcyjnej Mai: punkt odniesienia z Frankengine/Strata
 - data: 2026-11-29 ([[frankengine]])
 - test: knapcio/speedbench e95a638 (mały klon git): 73 prompty × 256 tok., igły 128K i 240K, guard 30 pytań na Mai :18796; prędkość przeliczona na GB/s (GB10 231, XTX ok. 960)
@@ -63,13 +78,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - GPU: 10 min
 - priorytet: średni
 
-### K-251 · Qwen k047: prefill FA dla głowy 256 z Q w LDS (upstream #31746, rdna-boosts blok 05)
-- data: 2026-11-29 ([[rdna-boosts]]: gfx1100 27B Q4_K_M +6,3% przy 32k, +11,3% przy 82k, KLD 5e-5)
-- test: sprawdzić, czy k047 ma #31746; jeśli nie, port; pp przy głębokości 32k i 82k, KLD 40×512
-- zysk: +6–11% prefillu długiego kontekstu
-- GPU: 8 min
-- priorytet: wysoki
-
 ### K-250 · Qwen k047: chunked GDN prefill fp32 (rdna-boosts blok 03, osobny plik gfx11)
 - data: 2026-11-29 ([[rdna-boosts]]: gfx1100 27B fp32 +4,3%; bf16 kolejne +4% przy KLD 5e-5)
 - test: port `gated_delta_net_chunked.cu` (fp32), pp2048/pp4096, KLD 40×512 przy n_seqs 1 i 2 (autor miał błąd KLD 0,62 przy n_seqs>1)
@@ -84,12 +92,12 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - GPU: 8 min
 - priorytet: wysoki
 
-### K-248 · Maya: drafter DFlash2 (incoai) dla Inklinga, najpierw sama akceptacja
-- data: 2026-11-29 ([[frankengine]], [[ciru-ai]]: akceptacja 2,88 → 4,0 przy K=7, Strix +32,6% T=0; GB10 Chat +32%, ale DSpark wygrywa przy 2K i 32K)
-- test: krok 1 (10 min): zrzut cech z wizyt 5/23/41/48 z Mai dla 4 promptów × 300, drafter w PyTorch ROCm, akceptacja vs nasz MTP i DSpark; krok 2 tylko przy wyraźnej przewadze: port HIP (2–4 dni), kierowanie kontekstu ≤ 6k, bramka per zapytanie, polski najwyżej −2%
-- pobranie: GGUF Q8_0 538 MB albo BF16 990 MB (poniżej progu 2 GB)
-- zysk: +15–30% wall na kodzie, json i tech [przypuszczam]; polski zagrożony
-- GPU: 10 min (krok 1)
+### K-248 · Maya: ponowny test DFlash2 (K-164) na dzisiejszej produkcji (K-185 + K-158s + K-200), z kierowaniem per zapytanie
+- data: 2026-11-29 ([[amd-lekcje-2026-11-29]]; Ciru gfx1151: akceptacja 2,88 → 4,0, +32,6% T=0)
+- tło: K-164 (25.11) DFlash2 T=0 3,73 vs DSpark 3,09 tok./okno, L2k +13,9%, polski −4,5% → nie wdrożone; od tego czasu weryfikacja tańsza (K-185, K-200), drafter Q8 2,54 ms (u Ciru W6 4,48 ms)
+- test: gałąź k164 przeniesiona na bin-k200p; ramiona: produkcja, df2-gate, df2 tylko dla kodu/json/tech (DSpark dla pl); wall.py T=0 i T=0,7 + L2k; bramka pl −2%
+- zysk: +5–15% na kodzie/json/tech [przypuszczam]; plik DFlash2 jest już na jaroserverai (K-164)
+- GPU: 10 min
 - priorytet: wysoki
 
 ### K-247 · Maya: szerokość okna weryfikacji przez DP (Frankengine EXP-049) + okno 5 vs 7 i sufit po porażce (ZINC)
@@ -1678,6 +1686,14 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 
 ## Odrzucone
+
+### K-251 · Qwen k047: prefill FA dla głowy 256 z Q w LDS (upstream #31746, rdna-boosts blok 05)
+- data: 2026-11-29 ([[rdna-boosts]]: gfx1100 27B Q4_K_M +6,3% przy 32k, +11,3% przy 82k, KLD 5e-5)
+- test: sprawdzić, czy k047 ma #31746; jeśli nie, port; pp przy głębokości 32k i 82k, KLD 40×512
+- zysk: +6–11% prefillu długiego kontekstu
+- GPU: 8 min
+- priorytet: wysoki
+- wynik 2026-11-29: duplikat; to samo zrobione jako `GGML_HIP_FA_D256_VAR=83` (+5,8% przy 128k, bitowo =, wdrożone 2026-11-09, [[2026-11-08-fa-d256-prefill]]); przy włączonym jaroserverai sprawdzić tylko, czy k047 ma VAR 83 w env.
 
 ### K-244 · rdna-boosts vs amd-opt: porównanie na XTX (Qwen, Inkling)
 - data: 2026-11-29 (JARO: „przejrzyj dokładnie")

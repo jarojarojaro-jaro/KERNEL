@@ -7,7 +7,7 @@ status: aktualne
 ---
 # Ciru.ai (HF jcbtc): wydania AMD (Strix Halo, 7900 XTX) i Blackwell
 
-**Wszystkie formaty Ciru to rekwantyzacje ze stratą: IU4/C1 (KL 0,050 vs BF16), ROCmFP4/6/FPX, W4A4 Kairic. Do produkcji nie bierzemy żadnego. Bezstratnie da się przenieść trzy rzeczy: drafter DFlash2 dla Inklinga (+32,6% przy T=0 na Strix, K-248), fuzje GDN i norm z łatek Bonsai (+9,4% TG, identyczny wynik, K-252) i dokładny trik W4A8 z dwoma `wmma_iu4` (K-255).**
+**Wszystkie formaty Ciru to rekwantyzacje ze stratą: IU4/C1 (KL 0,050 vs BF16), ROCmFP4/6/FPX, W4A4 Kairic. Do produkcji nie bierzemy żadnego. Bezstratnie da się przenieść: pasmo uwagi przy długim kontekście (ok. 90% szczytu, K-258), drafter DFlash2 dla Inklinga (+32,6% przy T=0 na Strix; u nas już K-164, retest K-248), fuzje GDN i norm z łatek Bonsai (+9,4% TG, identyczny wynik, K-252) i dokładny trik W4A8 z dwoma `wmma_iu4` (K-255).**
 
 ## Repo
 | repo | format, silnik | karta | liczby autora | nowe dla nas |

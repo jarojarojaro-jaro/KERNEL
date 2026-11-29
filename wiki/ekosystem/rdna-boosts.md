@@ -16,7 +16,7 @@ Oznaczenie R:N to linia N w `patches/README.md`.
 |---|---|---|---|
 | 08/10 | pasmo weryfikacji MTP: fuzje norm/add/GLU→q8_1, 2 wiersze na blok Q5_K/IQ4_XS dla szerokości 2..8, predykat `RDNA4 \|\| RDNA3_0` | gfx1100, 27B Q4_K_M + MTP: **+3,4%** (R:3872-3874) | częściowo (producenci q8_1); K-249 |
 | 03 | chunked GDN prefill (port libr4d, osobny plik gfx11) | gfx1100 27B Q4_K_M: fp32 **+4,3%**, bf16 kolejne +4% przy KLD 5e-5 (patch-notes-history:6147-6175) | brak; K-250 |
-| 05 | prefill FA dla głowy 256 z Q w LDS (upstream #31746) | gfx1100 27B: **+6,3% przy 32k, +11,3% przy 82k**, KLD 5e-5 (R:1325-1332) | do sprawdzenia; K-251 |
+| 05 | prefill FA dla głowy 256 z Q w LDS (upstream #31746) | gfx1100 27B: **+6,3% przy 32k, +11,3% przy 82k**, KLD 5e-5 (R:1325-1332) | **mamy od 9.11** (VAR 83, +5,8% przy 128k) |
 | 10 | fuzje dekodu: FA_COMBINE_Q8 2,5%, QK_ROTATE z ROPE_QK_PAIR 3,7–5,9%, GDN 27B dense +1,7% (R:4063-4134, 4368-4371) | szacunek łącznie +1,5–4% [przypuszczam] | ATTN_PREP_MT mamy; reszta nieznana; K-252 |
 | 00 | GLU in-place w alokatorze | compute buffer 625→475 MiB (R:825-829) | VRAM na kontekst; K-253 |
 | 10 (MoE) | 4 wiersze na blok w GEMV ekspertów (`MOE_RPB_WIDE`, gfx1100 30B 24,1→19,2 µs), router + top-k w jednym kernelu (+3,1%), GLU publikuje q8_1 dla down (+2,1%) | bitowo zgodne | pomysł dla Mai; K-254 |
@@ -42,7 +42,7 @@ Oznaczenie R:N to linia N w `patches/README.md`.
 - Beta: serwer z rozdzielonym prefillem i dekodem (ITL −7…−57%).
 
 ## Test u nas
-K-249 (pasmo weryfikacji), K-250 (chunked GDN), K-251 (FA głowy 256 w LDS), K-252 (fuzje dekodu), K-253 (GLU in-place), K-254 (GEMV ekspertów w Mai). K-244 zastąpione nimi.
+K-249 (pasmo weryfikacji), K-250 (chunked GDN), K-251 okazało się duplikatem (VAR 83 z 9.11), K-252 (fuzje dekodu), K-253 (GLU in-place), K-254 (GEMV ekspertów w Mai). K-244 zastąpione nimi.
 
 ## Powiązane
 - [[linki-2026-11-29]]
