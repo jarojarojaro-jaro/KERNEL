@@ -21,6 +21,14 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-260 · Qwen topka: długie drafty n-gramowe przy T=0 (upstream DFlash2 n7 + ngram-mod n_max 48: wall 210,9 vs nasza 122,0)
+- data: 2026-11-29 (talia deck-4, `~/qwen-opt/deck/res/summary-4.txt`: ud TB = FH7+B 210,9 / 88,4 t/s T=0 / T=0,7, E 122,0 / 125,5; sam FH7 97,4; teksty T=0 normalne, rep6 ≤ 0,04)
+- mechanizm: `--spec-type ngram-mod --spec-ngram-mod-n-match 16 --spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 48` dokłada do 48 tokenów z n-gramów kontekstu do draftu DFlash2; przy T=0 wygrywa ×2,2 nad samym DFlash2
+- test: (1) K-241 (koszt weryfikacji 16–64 wierszy na k047); (2) upstream FH7+B vs E na pliku unc (deck-5) i na naszych 4 promptach + copy; (3) port ngram-mod albo lookup W48 do k047 tylko dla T=0 (MTP zostaje), wall T=0 / T=0,7, md5 T=0 = produkcja, szczyt VRAM przy 262 144
+- zysk: wall T=0 do +70% [z pomiaru upstream; u nas zależy od kosztu weryfikacji i stanów GDN]
+- GPU: 10–15 min
+- priorytet: wysoki
+
 ### K-257 · spark-bench lite na produkcyjnej Mai: punkt odniesienia z Frankengine/Strata
 - data: 2026-11-29 ([[frankengine]])
 - test: knapcio/speedbench e95a638 (mały klon git): 73 prompty × 256 tok., igły 128K i 240K, guard 30 pytań na Mai :18796; prędkość przeliczona na GB/s (GB10 231, XTX ok. 960)
