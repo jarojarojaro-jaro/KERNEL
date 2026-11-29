@@ -43,3 +43,8 @@ Oznaczenie R:N to linia N w `patches/README.md`.
 
 ## Test u nas
 K-249 (pasmo weryfikacji), K-250 (chunked GDN), K-251 (FA głowy 256 w LDS), K-252 (fuzje dekodu), K-253 (GLU in-place), K-254 (GEMV ekspertów w Mai). K-244 zastąpione nimi.
+
+## Powiązane
+- [[linki-2026-11-29]]
+- [[maya-ik2-inkling]]
+- [[KOLEJKA-TESTOW]]

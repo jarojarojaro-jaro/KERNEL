@@ -37,3 +37,8 @@ Nie bez zmian.
 
 ## Test u nas
 K-247 (okno 5 vs 7 i sufit po porażce w SpecCtl Mai).
+
+## Powiązane
+- [[linki-2026-11-29]]
+- [[maya-ik2-inkling]]
+- [[KOLEJKA-TESTOW]]

@@ -31,3 +31,8 @@ status: aktualne
 
 ## Test u nas
 K-248 (DFlash2), K-252 (fuzje GDN z Bonsai), K-255 (iu4 split), K-256 (wejścia MTP h121).
+
+## Powiązane
+- [[linki-2026-11-29]]
+- [[maya-ik2-inkling]]
+- [[KOLEJKA-TESTOW]]

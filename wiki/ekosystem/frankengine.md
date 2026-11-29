@@ -35,3 +35,8 @@ status: aktualne
 
 ## Test u nas
 K-245 (audyt losowania), K-246 (CERT_HEAD), K-247 (szerokość okna), K-248 (DFlash2), K-257 (spark-bench lite).
+
+## Powiązane
+- [[linki-2026-11-29]]
+- [[maya-ik2-inkling]]
+- [[KOLEJKA-TESTOW]]
