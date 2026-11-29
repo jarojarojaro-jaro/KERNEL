@@ -21,6 +21,12 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-244 · rdna-boosts vs amd-opt: porównanie na XTX (Qwen, Inkling)
+- data: 2026-11-29 (JARO: „przejrzyj dokładnie")
+- test: build rdna-boosts r381 na XTX, pomiar Qwena i Inklinga vs produkcja (llama-topka-k047, maya-ik2)
+- zysk: rdna-boosts ma świeższy fork point (2026-11-20) i techniki (BF16 KV, WMMA FA, fused MoE) których może brakować w naszej serii; zysk nieznany
+- priorytet: średni
+
 ### K-243 · llama.cpp few-row MMQ tune dla gfx1100 (#32224): spekulacja ub 8 szybsza?
 - data: 2026-11-29 (zwiad; PR merged dla RDNA3.5)
 - test: fork #32224, tune gfx1100 (kolumny, bramka), llama-bench ub 4..16 na Qwenie i Inklingu
