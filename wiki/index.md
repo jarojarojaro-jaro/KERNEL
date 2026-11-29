@@ -90,5 +90,5 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-28 [[2026-11-28-k207-ablacja-zamiast-lora|2026-11-28 K-207: ablacja kierunku zamiast LoRA w llama.cpp (Inkling 2 Mini, 5060 Ti)]]
 - 2026-11-28 [[2026-11-28-gemini-trzy-modele|2026-11-28: trzy sesje Gemini 4 Neon High na trzech modelach (Qwen, Bonsai, Inkling), pomiar na XTX]]
 
-Razem 903 notatek. Wygenerowano 2026-11-29 przez `tools/wiki.py index`.
+Razem 903 notatek. Wygenerowano 2026-11-30 przez `tools/wiki.py index`.
 <!-- AUTO:END -->

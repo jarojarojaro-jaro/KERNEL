@@ -28,6 +28,7 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - dalej: (1) uwaga okien 6–8 jednym przejściem jak dla ≤ 5 (szacunek −1,8 ms na okno 6–8), (2) kernele okna dla gęstych macierzy z x w LDS; każda pozycja ok. 1–3% wall [przypuszczam]
 - priorytet: średni
 
+- **wynik r4 2026-11-30 00:01–00:40 (`~/k134/gem3/k263-*.log`, wall.txt, res.jsonl):** `IK2_GEM4_VATT8` uwaga okna 8 4,63 → 2,31 ms, okno 6 −7,8%, okno 8 −9,3%, okno 5 bez zmian; wall +1,7% / +1,5%, md5 = prod, igła 634k 5/5 (odpowiedź 91,5 vs 77,7 t/s) → **wdrożone**. `IK2_GEM4_COLS` (x w LDS): okno 5 19,45 → 20,32 (+4,5%), razem z VATT8 wall T=0 −1,6% → odrzucone.
 ### K-257 · spark-bench lite na produkcyjnej Mai: punkt odniesienia z Frankengine/Strata
 - data: 2026-11-29 ([[frankengine]])
 - test: knapcio/speedbench e95a638 (mały klon git): 73 prompty × 256 tok., igły 128K i 240K, guard 30 pytań na Mai :18796; prędkość przeliczona na GB/s (GB10 231, XTX ok. 960)
