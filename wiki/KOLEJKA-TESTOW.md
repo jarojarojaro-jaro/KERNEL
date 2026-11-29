@@ -21,6 +21,13 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-262 · Maya: koszt okna weryfikacji (rozkład i pierwsze próby)
+- data: 2026-11-29 (JARO: „optymalizuj dalej”)
+- **wynik 2026-11-29 23:40 (bench K158 P=2048, prod bin-gem2, `~/k134/gem3/k262-*.log`):** zwykły token 9,40 ms; okna 1/5/8: 11,20 / 19,44 / 27,51 ms (okno 5 = 2,07 tokenu, okno 8 = 2,93). Części (GPU ms, plain → okno 8): eksperci 2,90 → 12,22 (+9,3: unia ekspertów okna, czytanych raz na okno; to pasmo, nie da się ominąć), uwaga 1,64 → 4,63 (+3,0; skok przy oknie ≥ 6: okno 5 → 6 kosztuje +3,8 ms zamiast ok. 2), q k v 1,76 → 3,28, router 1,67 → 3,75, wyjście 1,03 → 2,14.
+- próby: `IK2_COLS_R=2` okno 5 −1,4%, okno 8 −0,7%; `IK2_COLS_R=8` +3% gorzej; certyfikowana głowa i nowa uwaga (Gemini r3) gorsze. Poniżej progu, nic nie wdrożone.
+- dalej: (1) uwaga okien 6–8 jednym przejściem jak dla ≤ 5 (szacunek −1,8 ms na okno 6–8), (2) kernele okna dla gęstych macierzy z x w LDS; każda pozycja ok. 1–3% wall [przypuszczam]
+- priorytet: średni
+
 ### K-257 · spark-bench lite na produkcyjnej Mai: punkt odniesienia z Frankengine/Strata
 - data: 2026-11-29 ([[frankengine]])
 - test: knapcio/speedbench e95a638 (mały klon git): 73 prompty × 256 tok., igły 128K i 240K, guard 30 pytań na Mai :18796; prędkość przeliczona na GB/s (GB10 231, XTX ok. 960)

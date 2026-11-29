@@ -925,3 +925,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-29] wdrożenie | :8080 = llama-swap v277 (qwen3.8-27b, inkling-2-mini, inkling-2-mini-1m, bonsai-2.5, qwen3.8-27b-ud) | [[llama-swap-8080]]
 ## [2026-11-29] test | Gemini r3 (ATTN_LONG, CERT_HEAD) odrzucona; prod przy 393k: prefill 1184 t/s, dekod 82,5/65,6 | [[2026-11-29-k258-split-gx]]
 ## [2026-11-29] lekcja | deck T=0 210,9 upstreamu to artefakt ngram-mod (md5 przed wall); świeży bieg 92,4 → Enigma 1,32× szybsza | [[lekcja-ngram-mod-powtorka-benchmarku]]
+## [2026-11-29] test | K-262 rozkład kosztu okna Mai: eksperci +9,3 ms przy oknie 8 (pasmo), uwaga +3 ms (skok przy ≥6); COLS_R=2 −1% (poniżej progu)
