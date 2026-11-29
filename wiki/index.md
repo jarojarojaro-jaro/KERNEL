@@ -66,7 +66,7 @@ Audyt liczb: [[AUDYT]].
 - [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (135)
 - [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (30)
 - [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (139)
-- [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (96)
+- [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (97)
 - [[ekosystem/_hub|ekosystem]] — Cudze silniki i repozytoria, konkurencja, firmy i ludzie: jedna notatka na podmiot (116)
 - [[produkt/_hub|produkt]] — Enigma: plan produktu, strona, aplikacja, przepisy per klasa VRAM (30)
 - [[narzedzia/_hub|narzedzia]] — Nasze skrypty i narzędzia: pomiar, bramki, kolejka GPU, chmura, wiki (36)
@@ -74,6 +74,7 @@ Audyt liczb: [[AUDYT]].
 
 ## Ostatnio aktualizowane
 
+- 2026-11-29 [[2026-11-29-wnioski|Zwiad 2026-11-29: wnioski]]
 - 2026-11-29 [[inkblot-rse-looper|Inkblot-2-mini („Local RSI”): RL skraca myślenie Inklinga, nie poprawia rozumowania]]
 - 2026-11-28 [[2026-11-28-k207-ablacja-zamiast-lora|2026-11-28 K-207: ablacja kierunku zamiast LoRA w llama.cpp (Inkling 2 Mini, 5060 Ti)]]
 - 2026-11-28 [[2026-11-28-gemini-trzy-modele|2026-11-28: trzy sesje Gemini 4 Neon High na trzech modelach (Qwen, Bonsai, Inkling), pomiar na XTX]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-28 [[rodzaje-modeli|Rodzaje modeli: kolejność pracy i nasze dowody]]
 - 2026-11-28 [[procedura-znany-model-nowa-karta|Procedura: znany model na nowej karcie]]
 - 2026-11-28 [[procedura-nowy-model-znana-karta|Procedura: nowy model na znanej karcie]]
-- 2026-11-28 [[nvidia-hopper-sm90|NVIDIA Hopper sm_90 (H100, H200): playbook topki]]
 
-Razem 891 notatek. Wygenerowano 2026-11-29 przez `tools/wiki.py index`.
+Razem 892 notatek. Wygenerowano 2026-11-29 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
