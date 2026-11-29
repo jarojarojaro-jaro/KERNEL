@@ -917,3 +917,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 - nikt nie jest szybszy od Mai ani od topki Qwena w przeliczeniu na GB/s; 13 bezstratnych testów do kolejki; notatki [[zinc]], [[frankengine]], [[ciru-ai]], [[linki-2026-11-29]], [[rdna-boosts]]
 - [2026-11-29] decyzja | poprawka JARO 13:23: łatwe rzeczy sam, jeden podagent do długiej pracy, kilku tylko po planie [[czeka-na-tak]] | [[2026-11-29-jeden-podagent]]
 ## [2026-11-29] research | AMD do odtworzenia: pasmo uwagi długiego kontekstu (Ciru, K-258), census launchy (rdna-boosts, K-259); poprawki: K-251 duplikat VAR 83, DFlash2 = retest K-164 | [[amd-lekcje-2026-11-29]]
+## [2026-11-29] test | K-258 podział uwagi bez zysku; K-259 census Maya 705 launchy (21% małe), Qwen 758 (7%); K-245, K-256 zamknięte; gx (Gemini) +5,5% T=0, pl −2,4% → EXP_LDS=2 | [[2026-11-29-k258-split-gx]]

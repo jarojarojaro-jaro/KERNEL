@@ -21,34 +21,12 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
-### K-259 · Census launchy na token (Maya i Qwen k047) metodą rdna-boosts, potem lista fuzji
-- data: 2026-11-29 ([[amd-lekcje-2026-11-29]]; rdna-boosts: 726 → 510 launchy, fold zapisu KV q4_0 +12% tg na gfx1100)
-- test: rocprofv3 (albo licznik w IK2_PROF) przy wyłączonych grafach, 1 token przy 2k: liczba launchy, czas per rodzaj, suma „małych” kerneli; dla Qwena porównanie z tym, co zwija ATTN_PREP_MT
-- zysk: sam pomiar; wskaże fuzje (przy 2k ok. połowa czasu tokenu to małe kernele, księga K-158b)
-- GPU: 5 min
-- priorytet: wysoki
-
-### K-258 · Maya: pasmo uwagi dekodu przy długim kontekście (kernel K-200) do ≥80% szczytu, wzór Ciru (split-KV BN=32, pakowanie 32 zapytań, combine)
-- data: 2026-11-29 ([[amd-lekcje-2026-11-29]]; Ciru: 227,7 GB/s przy 128K na Strix = ok. 90% szczytu)
-- u nas: nachylenie dekodu 20,9–21,4 ns na token kontekstu (2k → 90k → 384k, REKORDY:278, K-202) = ok. 440 GB/s na KV q4 celu (46%)
-- test: krok 1 (5 min): IK2_PROF przy 2k/32k/128k/384k → czas uwagi na wizytę, bajty, % pasma, liczba podziałów i zajętość CU; krok 2: strojenie podziału/pakowania na CPU, test kernela vs referencja, potem dekod 90k i 384k + igły + KL w podłodze
-- zysk: +9% przy 90k, ok. +27% przy 384k, więcej przy 1M IQ3_S [przypuszczam]
-- GPU: 10 min
-- priorytet: wysoki
-
 ### K-257 · spark-bench lite na produkcyjnej Mai: punkt odniesienia z Frankengine/Strata
 - data: 2026-11-29 ([[frankengine]])
 - test: knapcio/speedbench e95a638 (mały klon git): 73 prompty × 256 tok., igły 128K i 240K, guard 30 pytań na Mai :18796; prędkość przeliczona na GB/s (GB10 231, XTX ok. 960)
 - zysk: 0 dla prędkości; wspólna miara z Frankengine (GB10 exact 77,1 t/s) i Stratą
 - GPU: ok. 10 min
 - priorytet: niski
-
-### K-256 · Qwen k047: czy wejścia MTP przy głębi >1 są chronione przed recyklingiem (łatka Ciru h121)
-- data: 2026-11-29 ([[ciru-ai]])
-- test: przegląd kodu k047 (`ggml_set_output` na `inp->tokens` i `inp->h` w grafie MTP); jeśli brak, łatka i md5 przy MTP n4
-- zysk: poprawność (bez zmiany t/s)
-- GPU: 0–3 min
-- priorytet: średni (tani)
 
 ### K-255 · Dokładny W4A8 przez dwa `wmma_iu4` (low + 16·high) dla kafla Q4_K prefillu na gfx1100
 - data: 2026-11-29 ([[ciru-ai]], `e3-qr05.cu:435-449`)
@@ -113,13 +91,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - zysk: +2–4% wall T=0 na AD-Q4_K, więcej na IQ3_S [przypuszczam]; VRAM +250 MB (sprawdzić przy 425 984 kontekstu)
 - GPU: 8 min
 - priorytet: wysoki
-
-### K-245 · Maya: audyt losowania draftów K-158s pod błąd Gumbela (u=1 → klucz +inf, Frankengine EXP-032)
-- data: 2026-11-29 ([[frankengine]]: 1,19% obcych tokenów przy T>0)
-- test: przegląd kodu gałęzi K-158s/K-200p (baza 1.1.73 losuje na CPU `uniform_real_distribution<double>` w [0, z), `ik2_main.cu:3126-3131`, więc błędu nie ma); jeśli GPU-owe losowanie draftu używa floatu z 24 bitów, test 10^6 losowań na +inf
-- zysk: poprawność
-- GPU: 0–1 min
-- priorytet: wysoki (tani)
 
 ### K-243 · llama.cpp few-row MMQ tune dla gfx1100 (#32224): spekulacja ub 8 szybsza?
 - data: 2026-11-29 (zwiad; PR merged dla RDNA3.5)
@@ -269,6 +240,42 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-258 · Maya: pasmo uwagi dekodu przy długim kontekście (kernel K-200) do ≥80% szczytu, wzór Ciru (split-KV BN=32, pakowanie 32 zapytań, combine)
+- data: 2026-11-29 ([[amd-lekcje-2026-11-29]]; Ciru: 227,7 GB/s przy 128K na Strix = ok. 90% szczytu)
+- u nas: nachylenie dekodu 20,9–21,4 ns na token kontekstu (2k → 90k → 384k, REKORDY:278, K-202) = ok. 440 GB/s na KV q4 celu (46%)
+- test: krok 1 (5 min): IK2_PROF przy 2k/32k/128k/384k → czas uwagi na wizytę, bajty, % pasma, liczba podziałów i zajętość CU; krok 2: strojenie podziału/pakowania na CPU, test kernela vs referencja, potem dekod 90k i 384k + igły + KL w podłodze
+- zysk: +9% przy 90k, ok. +27% przy 384k, więcej przy 1M IQ3_S [przypuszczam]
+- GPU: 10 min
+- priorytet: wysoki
+- **wynik 2026-11-29 14:02–14:24 ([[2026-11-29-k258-split-gx]]):** podział uwagi (`IK2_MMA_SPLIT` 8…216) w mikrobenchmarku −40% przy 2k, −7% przy 131k, 0 przy 393k (585 GB/s = 61% pasma na wizytę); w całym kroku ≤ 1% (2k 9,38 → 9,31 ms, 131k gorzej). Produkcja bez zmian. Długi kontekst: potrzebny inny kernel (zysk ok. +10% przy 384k [przypuszczam]), nie podział.
+
+### K-259 · Census launchy na token (Maya i Qwen k047) metodą rdna-boosts, potem lista fuzji
+- data: 2026-11-29 ([[amd-lekcje-2026-11-29]]; rdna-boosts: 726 → 510 launchy, fold zapisu KV q4_0 +12% tg na gfx1100)
+- test: rocprofv3 (albo licznik w IK2_PROF) przy wyłączonych grafach, 1 token przy 2k: liczba launchy, czas per rodzaj, suma „małych” kerneli; dla Qwena porównanie z tym, co zwija ATTN_PREP_MT
+- zysk: sam pomiar; wskaże fuzje (przy 2k ok. połowa czasu tokenu to małe kernele, księga K-158b)
+- GPU: 5 min
+- priorytet: wysoki
+- **wynik 2026-11-29 14:03–14:04 (XTX, rocprofv3 --kernel-trace --stats, kontekst 2048, dekod bez draftera, (gen 65 − gen 1)/64; `~/k134/k259/summary.txt`, skrypt `~/k134/k259.sh`):**
+  - **Maya produkcja (bin-k207p, AD-Q4_K):** 705 launchy na token, 8127 µs GPU (z narzutem profilera). `mv_q8p` (gęste Q8_0 + głowa) 2644 µs w 113 wywołaniach (bez głowy ok. 2,1 ms, ok. 55% pasma); eksperci gate_up 1651 µs (34,4 µs/wyw., ok. 700 GB/s = 73%), down 969 µs (ok. 735 GB/s); uwaga K-200 701 µs (48 × 14,6 µs); router 378; attn_res 254 + 195; combine uwagi 247; loop_gate 243 + 222 + 212; kernele < 8 µs: **400 launchy, 1698 µs = 21% czasu GPU**.
+  - **Qwen k047 (llama-bench -d 2048 tg, bez spekulacji):** 758 launchy, 22 750 µs na token; MMVQ Q4_K/Q6_K to 20,2 ms (ok. 76% pasma przy 16,5 GB wag); kernele < 8 µs: 356 launchy, 1593 µs = 7%.
+  - wniosek: zapas w Mai to gęste Q8 (do 80% pasma: ok. −0,6 ms) i sklejanie małych kerneli (ok. −0,8 ms) = ok. +17% dekodu [przypuszczam]; w Qwenie małe kernele to tylko 7%. Przekazane Gemini 4 Neon high jako runda 2 (`~/praca/gem-inkling`, przełączniki `IK2_GEM2_*`).
+
+### K-256 · Qwen k047: czy wejścia MTP przy głębi >1 są chronione przed recyklingiem (łatka Ciru h121)
+- data: 2026-11-29 ([[ciru-ai]])
+- test: przegląd kodu k047 (`ggml_set_output` na `inp->tokens` i `inp->h` w grafie MTP); jeśli brak, łatka i md5 przy MTP n4
+- zysk: poprawność (bez zmiany t/s)
+- GPU: 0–3 min
+- priorytet: średni (tani)
+- **wynik 2026-11-29 (przegląd kodu, 0 GPU):** nie dotyczy. Łańcuch draftów MTP w k047 to jeden graf, a jego wejścia (pozycje, próbkowanie) to liście `ggml_set_input` (`~/wt/k047/src/models/qwen35.cpp:688-713`); łatka Ciru h121 dotyczy grafu qwen4exp, gdzie `inp->tokens` i `inp->h` były węzłami. Akceptacja MTP n4 w naszych pomiarach jest w normie [przypuszczam: alokator ggml nie zwalnia liści wejściowych].
+
+### K-245 · Maya: audyt losowania draftów K-158s pod błąd Gumbela (u=1 → klucz +inf, Frankengine EXP-032)
+- data: 2026-11-29 ([[frankengine]]: 1,19% obcych tokenów przy T>0)
+- test: przegląd kodu gałęzi K-158s/K-200p (baza 1.1.73 losuje na CPU `uniform_real_distribution<double>` w [0, z), `ik2_main.cu:3126-3131`, więc błędu nie ma); jeśli GPU-owe losowanie draftu używa floatu z 24 bitów, test 10^6 losowań na +inf
+- zysk: poprawność
+- GPU: 0–1 min
+- priorytet: wysoki (tani)
+- **wynik 2026-11-29 (przegląd kodu, 0 GPU):** błędu nie ma. GPU-owe losowanie draftu (`qs_pick_kernel`, `wt-k207/src/ik2/ik2_kernels.cu:7698`) bierze 23 bity: `((h>>41)+0.5)·2^-23`, więc u ∈ (0,1), nigdy 0 ani 1, i klucz +inf nie powstaje (to dokładnie poprawka Frankengine EXP-032); CPU losuje `uniform_real_distribution<double>` (`ik2_main.cu:3371`, `ik2_qs.h:23`).
 
 ### K-218 · Bonsai 2.5 na XTX: wall.py na `bonsai.sh` dokładnie i prefill topka-k157
 - data: 2026-11-28 (145,8 zmierzone przez `drafter-gate.sh`, nie przez `bonsai.sh`; brak prefillu na topka-k157; copy_bench 446,4 przy innym ctx [INFERENCE])
