@@ -575,6 +575,13 @@ Link od właściciela trafia tu sam (skrzynka, przed turą). Po analizie zamień
 | https://x.com/yuvrajinfer/status/2126228610142880132?a=QBRvBHGxDe2gHnCas6I&s=46 (panel 2026-11-28) | 2026-11-28 | [[linki-2026-11-28-noc]] | DFly2 bez delty (rzadka uwaga z indekserem) | – | – |
 | https://x.com/peasantsmith/status/2126247453665988711?a=QEd6dcxiz5W5pu_BN30&s=46 (panel 2026-11-28) | 2026-11-28 | [[maya-ik2-inkling]] | Maya 1.1.83–1.1.84: +49–78% na 8–16 GB to V100 udający małe karty; dla XTX: DPP, batch prefill (~5%), session cache | – | – |
 | https://github.com/stew675/llama-cpp-rdna-boosts (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
+| https://x.com/bebuu_ai/status/2126944305940250767?a=pSWg3c65N8kyLtQZl_A&s=46 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
+| https://x.com/crazymlguy/status/2126822345767784864?a=ZA24C_eX0ArNxEk_UfY&s=46 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
+| https://x.com/crazymlguy/status/2126825028222374048?a=wOIuCYHE5LTSRBDXLBQ&s=46 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
+| https://x.com/cobrax91310/status/2126793184504385918?a=DWLZEHLqny5wASsJ83E&s=46 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
+| https://x.com/ciruai/status/2126781591208841256?a=AMuEVYDGBhnW2M14y-8&s=46 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
+| https://x.com/ciruai/status/2126780833969078554 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
+| https://x.com/ashxhart/status/2126819139658350732 (panel 2026-11-29) | 2026-11-29 | – | czeka na analizę | – | – |
 
 ## Zwiad 2026-11-23 (raport product/research/watch/2026-11-23.md)
 

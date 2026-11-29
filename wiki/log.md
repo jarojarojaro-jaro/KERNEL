@@ -912,3 +912,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-29] zwiad | Maya 1.1.85 (Inkling 2 Small), Strata 0.2.23 (+98% 64 users), Magnitude 0.3.6 (MoE streaming), llama.cpp few-row MMQ RDNA3.5 (K-243)
 
 ## [2026-11-29] research | rdna-boosts: 19 łatek RDNA, expert offload (nas nie dotyczy), K-244; SGLang RSI hot-reload (WIP, nie kernel)
+- [2026-11-29] decyzja | jeden podagent naraz, linki czytam sam (JARO) | [[2026-11-29-jeden-podagent]]

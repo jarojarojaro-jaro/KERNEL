@@ -56,7 +56,7 @@ Audyt liczb: [[AUDYT]].
 <!-- AUTO:START -->
 ## Kategorie
 
-- [[decyzje/_hub|decyzje]] — Decyzje i korekty właściciela: wiążą i mają pierwszeństwo przed resztą wiki (47)
+- [[decyzje/_hub|decyzje]] — Decyzje i korekty właściciela: wiążą i mają pierwszeństwo przed resztą wiki (48)
 - [[modele/_hub|modele]] — Jedna notatka na model (też drafter, kwant): rozmiar, kwant, gdzie działa, najlepsze wyniki (30)
 - [[llm/_hub|llm]] — Trening, dostrajanie, edycje wag i jakość modeli (poza optymalizacją silnika) (11)
 - [[karty/_hub|karty]] — Jedna notatka na kartę, maszynę albo dostawcę chmury: parametry, sufity, stan, najlepsze wyniki (21)
@@ -77,6 +77,7 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[2026-11-29-wnioski|Zwiad 2026-11-29: wnioski]]
 - 2026-11-29 [[inkblot-rse-looper|Inkblot-2-mini („Local RSI”): RL skraca myślenie Inklinga, nie poprawia rozumowania]]
 - 2026-11-29 [[rdna-boosts|stew675/llama-cpp-rdna-boosts: 19 łatek RDNA dla llama.cpp]]
+- 2026-11-29 [[2026-11-29-jeden-podagent|2026-11-29: najwyżej jeden podagent naraz, linki czytam sam]]
 - 2026-11-28 [[2026-11-28-k207-ablacja-zamiast-lora|2026-11-28 K-207: ablacja kierunku zamiast LoRA w llama.cpp (Inkling 2 Mini, 5060 Ti)]]
 - 2026-11-28 [[2026-11-28-gemini-trzy-modele|2026-11-28: trzy sesje Gemini 4 Neon High na trzech modelach (Qwen, Bonsai, Inkling), pomiar na XTX]]
 - 2026-11-28 [[2026-11-27-k204-enigma-16gb-inkling|2026-11-27 K-204: Enigma 16 GB z Inklingiem IQ3_S bez cenzury i pełnym kontekstem (5060 Ti, 4060 Ti)]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-28 [[infra-provider-uncensored|Infra provider „uncensored” DeepSeek-V4.1-Flash i GLM-5.3-Flash: czy to się opłaca i jak przetestować]]
 - 2026-11-28 [[final-recipes-nvidia|Finalne przepisy NVIDIA per klasa VRAM (na stronę)]]
 - 2026-11-28 [[rodzaje-modeli|Rodzaje modeli: kolejność pracy i nasze dowody]]
-- 2026-11-28 [[procedura-znany-model-nowa-karta|Procedura: znany model na nowej karcie]]
 
-Razem 893 notatek. Wygenerowano 2026-11-29 przez `tools/wiki.py index`.
+Razem 894 notatek. Wygenerowano 2026-11-29 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
