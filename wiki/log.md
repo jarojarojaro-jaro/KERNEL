@@ -921,3 +921,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-29] test | K-250 odrzucone (+2,3%), K-260 odrzucone (−20% T=0,7), deck-5/6 gotowe, Gemini r2: g1 +3,4%, reszta r2 wolniejsza; w toku k248, gem2b, K-243 | [[2026-11-29-k258-split-gx]]
 ## [2026-11-29] test | K-248 DFlash2 na k207: +1,0% / +1,4%, json −9,9% → odrzucone
 ## [2026-11-29] wdrożenie | Maya bin-gem2: wall +4,3% / +3,6%, kontekst 557k → 670k; K-243 odrzucone | [[2026-11-29-k258-split-gx]]
+## [2026-11-29] wdrożenie | Maya kontekst 696 969 (IK2_DRAFT_CTX 65536), igła 634k 5/5, VRAM 23,94 GiB

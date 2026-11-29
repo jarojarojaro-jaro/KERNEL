@@ -318,3 +318,4 @@ FUSE3 po poprawce r8: KLD 0,0022 (przed poprawką 4,68), tg64 48,7 → 61,6 t/s.
 
 ## Nowe rekordy 2026-11-29
 - Inkling 2 Mini AD-Q4_K, Maya bin-gem2 (k207 + Gemini rundy 1–2, `IK2_GEM_EXP_LDS=2`, LG_FUSE, DET_SAMPLE), XTX: **wall T=0 151,9 → 158,5 t/s (+4,3%), T=0,7 148,9 → 154,3 (+3,6%)**, pl −1,0%, md5 T=0 identyczne; kontekst z drafterem **557 056 → 669 696 (+20%)**, igła 603k 5/5, szczyt 23,71 GiB; `~/k134/gem2/{wall.txt,fit.txt,res.jsonl}`; **w produkcji** (`~/k134/maya-atomic.json`, backup `maya-atomic.prev-k207.json`).
+- Inkling 2 Mini, Maya bin-gem2: kontekst **696 969** z drafterem (drafter 65 536 pozycji zamiast 131 072, −250 MB), igła na 633 877 5/5, szczyt 23,94 / 23,98 GiB, wall 2k bez zmian (158,2 / 153,9 vs 158,4 / 154,3); **w produkcji** (backup `maya-atomic.prev-669696.json`).
