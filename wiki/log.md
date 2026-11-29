@@ -918,3 +918,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 - [2026-11-29] decyzja | poprawka JARO 13:23: łatwe rzeczy sam, jeden podagent do długiej pracy, kilku tylko po planie [[czeka-na-tak]] | [[2026-11-29-jeden-podagent]]
 ## [2026-11-29] research | AMD do odtworzenia: pasmo uwagi długiego kontekstu (Ciru, K-258), census launchy (rdna-boosts, K-259); poprawki: K-251 duplikat VAR 83, DFlash2 = retest K-164 | [[amd-lekcje-2026-11-29]]
 ## [2026-11-29] test | K-258 podział uwagi bez zysku; K-259 census Maya 705 launchy (21% małe), Qwen 758 (7%); K-245, K-256 zamknięte; gx (Gemini) +5,5% T=0, pl −2,4% → EXP_LDS=2 | [[2026-11-29-k258-split-gx]]
+## [2026-11-29] test | K-250 odrzucone (+2,3%), K-260 odrzucone (−20% T=0,7), deck-5/6 gotowe, Gemini r2: g1 +3,4%, reszta r2 wolniejsza; w toku k248, gem2b, K-243 | [[2026-11-29-k258-split-gx]]
