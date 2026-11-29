@@ -36,7 +36,7 @@ Warunki: 128 tokenów, T=0, streaming, bez myślenia, prompt-opowiadanie. To nie
 - Czat Jarvo (Hermes) ma własną listę dostawców w `~/.local/share/jarvo`. Kernel jej nie dotyka, podpina ją operator albo Jarvo: OpenAI-compatible `http://127.0.0.1:18080/v1`, bez klucza, nazwa „Local AI”, kontekst jak w tabeli.
 
 ## Ryzyka
-- llama-swap nie podaje długości kontekstu w `/v1/models`, a omp bez niej zakłada 128k. Dlatego w `~/.omp/agent/models.yml` (dostawca `local-ai`, nazwa od JARO 29.11 18:05; `modelOverrides.<id>.contextWindow`) wpisane są: 262 144 / 204 800 / 696 969 / 1 048 576 / 262 144; `omp models` pokazuje je od 29.11 17:58. omp czyta też `max_model_len` / `context_length` z wpisu listy, ale llama-swap wstawia metadane tylko pod `meta`.
+- Długość kontekstu: w `~/qwen-opt/swap/config.yaml` każdy model ma `capabilities: {context: N}`, więc `/v1/models` podaje `context_length` (262 144 / 696 969 / 1 048 576 / 262 144 / 204 800) każdemu klientowi (omp, panel, Jarvo), także dla modeli jeszcze niewczytanych. Bez tego omp zakładał 128k. Nazwy wyświetlane: „… (Local AI, XTX)”. Przy zmianie kontekstu topki trzeba też zmienić tę wartość.
 - `/health` llama-swap odpowiada OK także wtedy, gdy model nie jest załadowany. Gotowość modelu sprawdza `/upstream/<id>/health`, a n_ctx `/upstream/<id>/props`.
 - Zapytanie o inne id wyrzuca Qwena z VRAM.
 
