@@ -21,12 +21,14 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
-### K-265 · Nib v0.4.1 z Inklingiem IQ3_S na XTX: prefill 4× szybszy niż Maya?
-- data: 2026-11-30 ([[zwiad-2026-11-30]]: Nib gfx1100 IQ3_S prefill 3 812 t/s przy 131k, nasza Maya IQ3_S 1M 921 t/s przy 128k)
-- test: build Nib v0.4.1 (CPU, rbuild), ten sam plik GSQ-RCO IQ3_S co topka 1M, `--ubatch 1024`, KV q4_0; prefill 128k i 255k (fill), dekod wall 4×300 T=0/T=0,7 z DSpark, szczyt VRAM przy największym `-c`, który wejdzie; KLD vs Maya na 2k (ten sam plik wag); wersja bez cenzury: `--lora` AtomicChat albo ablacja
-- zysk: prefill ×3–4 dla Inklinga IQ3_S [z notatek autora]; dekod nieznany (Maya IQ3_S 104 t/s)
-- GPU: 12 min
-- priorytet: wysoki (prefill to druga miara JARO, decyzja 2026-11-23)
+### K-265 · Nib v0.4.1 vs Maya: prefill Inklinga IQ3_S na XTX, dokładnie (bez Quest) i jak autor
+- data: 2026-11-30 ([[nib-prefill-vs-maya-2026-11-30]]: Nib powyżej 64k liczy prefill rzadką uwagą Quest, 224 strony; dokładny tylko z `--sparse-pages 0`; Maya IQ3_S 921 t/s przy 128k wobec AD-Q4_K 2 083, więc luka siedzi w ekspertach IQ3_S Mai)
+- test: `~/praca/k265/k265.sh` (skopiować do `~/qwen-opt/k265/`), najpierw `k265.sh build` (CPU), potem `k265.jobs`: `nib bench -p 1024 -d 0,32768,65536,131072 --ubatch 1024 --kv-type q4_0` z SP=0 i SP=224; wypełnienie 128k przez czat: Nib SP=0 vs Maya `inkling-1m.sh`, ten sam plik IQ3_S, szczyt VRAM
+- bramka do portu: Nib dokładny ≥ 1,5× Maya przy 128k → port `TileGemmMoeIqF16` do Mai (prefill ekspertów IQ3_S), KLD na poziomie szumu
+- zysk: prefill IQ3_S ×2–3 bezstratnie [z rachunku sufitu]; Quest dodatkowo, ale stratny (tylko po zgodzie JARO)
+- GPU: ok. 14 min (2× bench po ok. 3 min, 2× fill 128k po ok. 2–3 min + start)
+- zgoda: JARO 2026-11-30 12:00 „trzeba to dokładnie przebadać”
+- priorytet: wysoki
 
 ### K-266 · Maya: próg pewności draftu `IK2_K_CONF` 0,7 / 0,75 / 0,85 wobec 0,8
 - data: 2026-11-30 ([[tqllm]] 1.9.0: 0,9 → 0,75 dało +9% przy 32k, ten sam tekst; u nas 0,8 nigdy nie przemiatane, K-247 pokazał tylko, że inne reguły szerokości są gorsze)

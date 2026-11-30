@@ -1,0 +1,6 @@
+stop8080|120|~|~/qwen-opt/l1tok/chat8080.sh stop
+k265-nb0|900|~|flock -w 600 /tmp/kbuild.lock ~/qwen-opt/k265/k265.sh nibbench 0
+k265-nb224|900|~|flock -w 600 /tmp/kbuild.lock ~/qwen-opt/k265/k265.sh nibbench 224
+k265-nf0|900|~|flock -w 600 /tmp/kbuild.lock ~/qwen-opt/k265/k265.sh nibfill 131072 0
+k265-mf|900|~|flock -w 600 /tmp/kbuild.lock ~/qwen-opt/k265/k265.sh mayafill 131072
+restore8080|120|~|~/qwen-opt/l1tok/chat8080.sh restore
