@@ -21,6 +21,13 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-264 · Inkling IQ3_S 1M: koszt ekspertów w oknie weryfikacji i ścieżka „po wybraniu” (Maya `IK2_WIN_PICKS`)
+- data: 2026-11-30 ([[maya-ik2-inkling]] v1.1.85 `14fff73`: okno liczy eksperty IQ kernelami jednego tokenu; u nich NVIDIA i IQ2)
+- test: bench K158 P=2048 na `maya-iq3s-1m.json` (części: eksperci plain / v1..v8) wobec AD-Q4_K; jeśli eksperci okna IQ3_S rosną szybciej niż suma wyborów × koszt jednego tokenu, port ścieżki „po wybraniu” dla IQ3_S (gfx1100), test bitowy i wall ABBA
+- zysk: topka IQ3_S 1M 104 t/s; możliwy zysk nieznany do pomiaru części (bench 3 min)
+- GPU: 3 min (bench), potem 10 min
+- priorytet: średni
+
 ### K-263 · Looped Qwen3.8-27B (adapter 240 MB, warstwy 24–39 × T): czas do odpowiedzi i trafność przed portem do forka
 - data: 2026-11-30 ([[looped-qwen38]]: autor LCB 72,6 → 78,9%, −52% tokenów; GPQA 86,9 → 82,3%)
 - test etap 1 (bez XTX): Colab A100 80 GB, vLLM + `vllm_looped_qwen38`, T=1 / T=2 / T=3: 30 zadań LCB v6 + 20 GPQA + 20 naszych PL (jakosc-mini), limit 32k, trafność, średnie tokeny, czas do odpowiedzi; ok. 2 h ≈ 18 jedn. (A100 tylko z zapowiedzią kosztu)

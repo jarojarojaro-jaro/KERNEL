@@ -583,6 +583,7 @@ Link od właściciela trafia tu sam (skrzynka, przed turą). Po analizie zamień
 | https://x.com/ciruai/status/2126780833969078554 (panel 2026-11-29) | llm.ciru.ai Blackwell | [[ciru-ai]] | „5× vs Strata” to C64 vs C32; solo 1,23×, stratne | 406,8 vs 330,8 t/s c1 T=0 | – |
 | https://x.com/ashxhart/status/2126819139658350732 (panel 2026-11-29) | Cortheon v2.5.0 | [[linki-2026-11-29]] | Pętla RL na zweryfikowanych śladach, jakość nie prędkość | AIME 0/30 → 3/30 (7B) | bramka McNemara w porównaniach |
 | https://x.com/oldpann/status/2127028799472803923?a=QqVA2S_6h14uJQFS6ys&s=46 (panel 2026-11-30); repo jasontitus/loopedqwen | 2026-11-30 | 7c8cecc | [[looped-qwen38]] | Looped Qwen: −52% tokenów, GPQA −4,6 pp; test K-263 | wyniki na naszym PL i czas do odpowiedzi na XTX |
+| https://x.com/PeasantSmith/status/2127179251917140400 (panel 2026-11-30); release mw00/project-maya v1.1.86 | 2026-11-30 | 38f1b77 | [[maya-ik2-inkling]] | Maya 1.1.86: głównie Small; poprawka thinking-off nas nie dotyczy; K-264 | IK2_WIN_PICKS dla IQ3_S po pomiarze części |
 
 ## Zwiad 2026-11-23 (raport product/research/watch/2026-11-23.md)
 

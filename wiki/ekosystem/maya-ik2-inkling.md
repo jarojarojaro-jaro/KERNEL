@@ -69,6 +69,13 @@ LoRA AtomicChat (rank 1, 44 MB) to w praktyce rzut y ← y − r(r·y) na wyjśc
 - `IK2_SESSION_CACHE_GB` (#1130): wznowienie rozmowy 0,4–0,8 s zamiast 5–12 s (3090, Windows), opt-in, RAM.
 - v1.1.79: oficjalna ablacja (`--ablation on`, kierunek w GGUF): odmowy 49 → 5 na 50, koszt ok. 3%; nasza `IK2_ABLATE`: 0/5, KL na poziomie szumu.
 
+## Maya v1.1.85–1.1.86 (2026-11-29): delta
+Release v1.1.86 `38f1b77`, 100 commitów od v1.1.84 (`~/kernel/zrodla/maya`). Większość to Inkling 2 Small (594B, IQ1_S-mix 129,7 GB, dwie karty NVIDIA, linia CPU, `IK2_HOT`), GLM, DeepSeek, Hy4: nie nasze modele.
+- **Poprawka „thinking off” (`71b77f7`):** przy wyłączonym myśleniu prompt otwiera segment tekstu (`IK2_TEXT_PREFILL`), model i tak czasem rozumuje w nim i odpowiada drugi raz („...Paris.Paris”); teraz ta notatka trafia do reasoning_content. **Nas nie dotyczy:** nasz serwer to 1.1.73 bez `IK2_TEXT_PREFILL` (`git grep` w v1.1.73: 0 trafień), więc tego błędu nie ma; przy aktualizacji serwera do ≥1.1.85 poprawka jest wymagana.
+- **`--parallel` dla Inklinga 2 Mini (#1385, `e89b9bc`):** sloty w jednej alokacji, ok. 340 → 255 MB na rozmowę (3090), tyle rozmów, ile mieści VRAM; te same tokeny greedy przy 2, 4, 6, 7 naraz. Lekcja dla serwowania Enigmy (wielu użytkowników); dla czatu JARO (jeden użytkownik, pełny kontekst) bez zysku.
+- **`IK2_WIN_PICKS` (`14fff73`):** okno weryfikacji liczy eksperty IQ przez kernele jednego tokenu, po wybraniu, zamiast kerneli okna; tylko NVIDIA i IQ2_XXS/IQ2_XS. Nasza topka Inkling IQ3_S 1M (104 t/s wobec 161 na AD-Q4_K) ma eksperty IQ3_S: test K-264.
+- `IK2_HOT` (eksperci w VRAM według użycia): autor mierzył Mini bez zysku; dotyczy tylko ścieżki z ekspertami w RAM.
+
 ## Powiązane
 - [[inkling-2-mini]]
 - [[project-maya]]
