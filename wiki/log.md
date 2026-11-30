@@ -930,3 +930,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-30] narzędzie | REACTOR w panelu: kolumna z liczbami serwera GPU w rozmowie Kernela (reactor_api.py, tunel, pakiet reaktor w Jarvo)
 ## [2026-11-30] narzędzie | REACTOR w panelu: nowy wygląd w stylu panelu, bez przewijania (JARO: „ma być bez scrolla”)
 ## [2026-11-30] narzędzie | REACTOR w panelu: kolory za prędkością, płynne liczby, 0,4 s w pracy; lekcja o wyglądzie
+## [2026-11-30] test | K-213 Qwen UD pełny kontekst 262 144 wdrożony (+28% kontekstu, VRAM 23 236 MiB, wall +0,2%); K-247 szerokość okna Mai odrzucona (DP −6,6%)

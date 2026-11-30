@@ -71,13 +71,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - GPU: 8 min
 - priorytet: wysoki
 
-### K-247 · Maya: szerokość okna weryfikacji przez DP (Frankengine EXP-049) + okno 5 vs 7 i sufit po porażce (ZINC)
-- data: 2026-11-29 ([[frankengine]]: GB10 +3%, kod +9,5%; [[zinc]]: okno 5 +6% na jednym prompcie)
-- test: SpecCtl z Dinkelbachem na kosztach okien c[m] z K-158b; ramiona: produkcja, n-max 5, sufit 3 po akceptacji ≤55%, DP; wall T=0 i T=0,7
-- zysk: +1–4% wall [przypuszczam]
-- GPU: 8 min
-- priorytet: średni
-
 ### K-246 · Maya: certyfikowana głowica (CERT_HEAD z Frankengine) dla T=0 i okien weryfikacji
 - data: 2026-11-29 ([[frankengine]]: −2,3…2,5 ms/krok na GB10, argmax bit w bit)
 - test: głowica-proxy Q4 (ok. 250 MB) + normy błędu per wiersz liczone przy ładowaniu, dokładne liczenie tylko kandydatów naszym kernelem; parity 11/11, md5 T=0, wall ABBA; drugie ramię na IQ3_S (K-203, głowica + gęste 4,33 ms)
@@ -129,12 +122,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - test: RunPod 4×MI300X Secure (9,56 $/h) i 4×H200 Community (14,36 $/h), po 3 h; SGLang, checkpoint dealignai FP8; współbieżność 1/8/32/64/128, ShareGPT + 32k; MTP, KV FP8, chunked prefill, DP/EP; $/1M z pomiaru
 - wariant z 28.11 23:50: Daytona 4× MI355X spot 2 h ok. 42 $ (DS TP2 + GLM TP4, MXFP4/FP8); alternatywa RunPod MI300X/H200 ok. 100 $; wymaga konta Daytona i zgody JARO na budżet
 - priorytet: czeka na decyzję
-
-### K-213 · Qwen3.8-27B UD-Q4_K_XL na XTX: pełny kontekst 262 144 z KV FA q4_0 bez kopii (K-022, −977 MiB)
-- data: 2026-11-28 (reguła JARO „zawsze pełny kontekst”; UD przy 262 144 miał zapas tylko 336 MiB, `REKORDY.md:167`; K-022 oszczędza 977 MiB bezstratnie, `KOLEJKA-TESTOW.md:618`)
-- test: fill 255k + soak na `qwen.sh` z `CTX=262144` na buildzie z K-022, szczyt VRAM, md5, dekod 255k; ≤10 min XTX, 0 $
-- zysk: kontekst 204 800 → 262 144 (+28%) dla UD
-- priorytet: średni
 
 ### K-219 · Radeon AI PRO R9700 (Hostkey): pierwsza topka RDNA4, Qwen3.8-27B i Inkling 2 Mini
 - data: 2026-11-28 (nasz pomiar: brak; obce: Qwen hipfire + DFlash2 111,6, Lucebox 208,1 T=0; Inkling Lucebox + DSpark 143,5 T=1)
@@ -226,6 +213,21 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-247 · Maya: szerokość okna weryfikacji przez DP (Frankengine EXP-049) + okno 5 vs 7 i sufit po porażce (ZINC)
+- data: 2026-11-29 ([[frankengine]]: GB10 +3%, kod +9,5%; [[zinc]]: okno 5 +6% na jednym prompcie)
+- test: SpecCtl z Dinkelbachem na kosztach okien c[m] z K-158b; ramiona: produkcja, n-max 5, sufit 3 po akceptacji ≤55%, DP; wall T=0 i T=0,7
+- zysk: +1–4% wall [przypuszczam]
+- GPU: 8 min
+- priorytet: średni
+- **wynik 2026-11-30 (XTX, `~/k134/k247/wall.txt`, bin-k247 = bin-gem4 a8c6308 + K-247 7088f5c, gałąź `k247` w `~/praca/k247/src`):** wall T=0 / T=0,7 (prod 161,2 / 156,7): `IK2_K247_DP` (szerokość z iloczynu prawdopodobieństw draftera / koszt okna) 150,5 / 142,2 (−6,6% / −9,3%; pl 108,4 → 73,5), `IK2_K247_WMAX=5` 159,5 / 152,0 (−1,1% / −3,0%), `IK2_K247_CAP=1` 160,9 / 157,1 (−0,2% / +0,3%, szum), DP+CAP 153,0 / 136,3. md5 T=0 identyczne we wszystkich ramionach. **Odrzucone:** iloczyn pewności draftera nie jest skalibrowaną akceptacją (pl traci najwięcej), a okno po VATT8 kosztuje liniowo ~2 ms na wiersz, więc obecne cięcie 0,8 per draft jest już blisko optimum.
+
+### K-213 · Qwen3.8-27B UD-Q4_K_XL na XTX: pełny kontekst 262 144 z KV FA q4_0 bez kopii (K-022, −977 MiB)
+- data: 2026-11-28 (reguła JARO „zawsze pełny kontekst”; UD przy 262 144 miał zapas tylko 336 MiB, `REKORDY.md:167`; K-022 oszczędza 977 MiB bezstratnie, `KOLEJKA-TESTOW.md:618`)
+- test: fill 255k + soak na `qwen.sh` z `CTX=262144` na buildzie z K-022, szczyt VRAM, md5, dekod 255k; ≤10 min XTX, 0 $
+- zysk: kontekst 204 800 → 262 144 (+28%) dla UD
+- priorytet: średni
+- **wynik 2026-11-30 (XTX, `~/qwen-opt/k236/logs/`, silnik `~/llama-topka-k213` k213 32e2b3d03 = k047 + K-022 VAR 211, ctx 262 144):** fill 255k (254 977 tok.): prefill 497,0 t/s, dekod przy 255k 73,8 t/s, **szczyt VRAM 23 236 MiB** (stary silnik przy 262 144: 24 224 MiB, zapas 336 → 1 324 MiB). Wall ABBA (k207wall.py 4×300) qwen.sh (topka-q70, 204 800) 122,0/124,1 → k213 262 144 122,3/124,45 (+0,2/+0,3%), md5 T=0 i T=0,7 identyczne 4/4. **Wdrożone:** `topki/xtx/qwen.sh` (poprzedni `qwen.sh.pre-k213`), llama-swap `qwen3.8-27b-ud` context 262 144.
 
 ### K-243 · llama.cpp few-row MMQ tune dla gfx1100 (#32224): spekulacja ub 8 szybsza?
 - data: 2026-11-29 (zwiad; PR merged dla RDNA3.5)
