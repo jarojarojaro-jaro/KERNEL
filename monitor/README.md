@@ -137,3 +137,9 @@ Emulowany wolny terminal (40 KB/s, RTT 40 ms): zmiana w logu na ekranie po 0,07�
 - `core3d.py` – renderer torusa 3D w znakach braille'a.
 - `test_sensors.py` – testy parsowania logu i `/slots` (linie z prawdziwych logów
   + odtworzenie wszystkich `~/qwen-opt/logs/server-*.log`): `python3 test_sensors.py`.
+
+## REACTOR API (panel Kernela)
+
+`reactor_api.py` wystawia te same liczby jako JSON (`GET /json` na `127.0.0.1:18797`) dla kolumny REACTOR w rozmowie
+Kernela w panelu Jarvo. Próbkuje tylko 15 s po ostatnim pytaniu. Na jaroserverai stoi w `~/qwen-opt/reactor-api/`
+(start `@reboot` w crontab), na Jarvie tunel `reactor-tunel.service`. Opis: wiki `narzedzia/reactor-monitor`.

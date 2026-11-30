@@ -74,6 +74,7 @@ Audyt liczb: [[AUDYT]].
 
 ## Ostatnio aktualizowane
 
+- 2026-11-30 [[reactor-monitor|REACTOR (monitor terminalowy)]]
 - 2026-11-29 [[2026-11-29-k258-split-gx|K-258: podział uwagi Mai to nie dźwignia; Gemini EXP+VOPT+RMOE+VRAM +5,5% wall T=0, ale −2,4% po polsku (2026-11-29)]]
 - 2026-11-29 [[llama-swap-8080|Czat :8080 na jaroserverai = llama-swap v277: pięć modeli XTX, jeden w VRAM naraz]]
 - 2026-11-29 [[2026-11-29-wnioski|Zwiad 2026-11-29: wnioski]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[ciru-ai|Ciru.ai (HF jcbtc): wydania AMD (Strix Halo, 7900 XTX) i Blackwell]]
 - 2026-11-29 [[2026-11-29-jeden-podagent|2026-11-29: łatwe rzeczy sam, jeden podagent do długiej pracy, kilku tylko po „tak”]]
 - 2026-11-28 [[2026-11-28-k207-ablacja-zamiast-lora|2026-11-28 K-207: ablacja kierunku zamiast LoRA w llama.cpp (Inkling 2 Mini, 5060 Ti)]]
-- 2026-11-28 [[2026-11-28-gemini-trzy-modele|2026-11-28: trzy sesje Gemini 4 Neon High na trzech modelach (Qwen, Bonsai, Inkling), pomiar na XTX]]
 
 Razem 903 notatek. Wygenerowano 2026-11-30 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
