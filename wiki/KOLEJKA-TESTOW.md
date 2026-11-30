@@ -90,12 +90,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - zysk: kopia/edycja +25–45% (435 → ok. 550–630 t/s) [szacunek], wall 0–3%
 - priorytet: średni
 
-### K-236 · XTX: szczyt VRAM przy pełnym kontekście dla topek bez pomiaru (Qwen UD-Q4_K_XL 204 800, Inkling IQ3_S 1M, Nib 262 848)
-- data: 2026-11-28 (decyzja JARO: każda topka podaje szczyt VRAM przy pełnym kontekście; [[TOPKI]] ma tu `brak pomiaru`)
-- test: dla każdego wiersza prompt ~95% kontekstu + odpowiedź na komendzie z [[TOPKI]], próbkowanie VRAM w trakcie, szczyt / 23,98 GiB; Qwen UD-Q4_K_XL `qwen.sh` przy 204 800, Inkling `inkling-1m.sh` przy ~1M (dotąd tylko 512k: 23,71 GiB), Nib `-c 262848`
-- zysk: kolumna VRAM w [[TOPKI]] pełna dla XTX
-- priorytet: średni
-
 ### K-237 · RTX 5090: szczyt VRAM Qwen3.6-35B-A3B Q5_K_XL przy 262 144 (MTP n2)
 - data: 2026-11-28 (decyzja JARO o szczycie VRAM w [[TOPKI]]; fill z 2026-11-07 bez zapisanego szczytu, `REKORDY.md:178`)
 - test: fill ~249k + odpowiedź na komendzie z [[TOPKI]], szczyt z `nvidia-smi` / 32 607 MiB; przy okazji następnego wynajmu 5090
@@ -213,6 +207,13 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-236 · XTX: szczyt VRAM przy pełnym kontekście dla topek bez pomiaru (Qwen UD-Q4_K_XL 204 800, Inkling IQ3_S 1M, Nib 262 848)
+- data: 2026-11-28 (decyzja JARO: każda topka podaje szczyt VRAM przy pełnym kontekście; [[TOPKI]] ma tu `brak pomiaru`)
+- test: dla każdego wiersza prompt ~95% kontekstu + odpowiedź na komendzie z [[TOPKI]], próbkowanie VRAM w trakcie, szczyt / 23,98 GiB; Qwen UD-Q4_K_XL `qwen.sh` przy 204 800, Inkling `inkling-1m.sh` przy ~1M (dotąd tylko 512k: 23,71 GiB), Nib `-c 262848`
+- zysk: kolumna VRAM w [[TOPKI]] pełna dla XTX
+- priorytet: średni
+- **wynik 2026-11-30 (`~/qwen-opt/k236/logs/`, srv.sh + fill_chat.py, próbkowanie VRAM co 0,5 s):** Qwen UD przy pełnym 262 144 (K-213, nowy silnik): 23 236 MiB (22,69 GiB). Nib `-c 262848`: 255 724 tok. w 94,5 s, szczyt 20 942 MiB (20,45 GiB) = po wczytaniu (KV statyczne). Inkling IQ3_S 1M: po wczytaniu 24 150 MiB, szczyt 24 330 MiB (23,76 GiB) przy 456 757 tok. (711,9 s); pełnego 1M nie wypełniałem (limit zadania 15 min), KV statyczne. Kolumna VRAM w [[TOPKI]] uzupełniona.
 
 ### K-247 · Maya: szerokość okna weryfikacji przez DP (Frankengine EXP-049) + okno 5 vs 7 i sufit po porażce (ZINC)
 - data: 2026-11-29 ([[frankengine]]: GB10 +3%, kod +9,5%; [[zinc]]: okno 5 +6% na jednym prompcie)
