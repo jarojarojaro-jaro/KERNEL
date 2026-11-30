@@ -929,3 +929,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-30] wdrożenie | Maya bin-gem4 (VATT8): wall +1,7% / +1,5%, okno 8 −9%, odpowiedź przy 634k 77,7 → 91,5 t/s; COLS odrzucony
 ## [2026-11-30] narzędzie | REACTOR w panelu: kolumna z liczbami serwera GPU w rozmowie Kernela (reactor_api.py, tunel, pakiet reaktor w Jarvo)
 ## [2026-11-30] narzędzie | REACTOR w panelu: nowy wygląd w stylu panelu, bez przewijania (JARO: „ma być bez scrolla”)
+## [2026-11-30] narzędzie | REACTOR w panelu: kolory za prędkością, płynne liczby, 0,4 s w pracy; lekcja o wyglądzie

@@ -65,7 +65,7 @@ Audyt liczb: [[AUDYT]].
 - [[optymalizacje/_hub|optymalizacje]] — Jedna notatka na technikę, kernel albo łatkę: werdykt (przyjete, odrzucone, w-toku), zysk, dowód (99)
 - [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (136)
 - [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (31)
-- [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (140)
+- [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (141)
 - [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (99)
 - [[ekosystem/_hub|ekosystem]] — Cudze silniki i repozytoria, konkurencja, firmy i ludzie: jedna notatka na podmiot (120)
 - [[produkt/_hub|produkt]] — Enigma: plan produktu, strona, aplikacja, przepisy per klasa VRAM (30)
@@ -75,6 +75,7 @@ Audyt liczb: [[AUDYT]].
 ## Ostatnio aktualizowane
 
 - 2026-11-30 [[reactor-monitor|REACTOR (monitor terminalowy)]]
+- 2026-11-30 [[lekcja-wyglad-reactor-panel|Lekcja: wygląd widżetu w panelu = styl panelu plus kolor, który niesie informację]]
 - 2026-11-29 [[2026-11-29-k258-split-gx|K-258: podział uwagi Mai to nie dźwignia; Gemini EXP+VOPT+RMOE+VRAM +5,5% wall T=0, ale −2,4% po polsku (2026-11-29)]]
 - 2026-11-29 [[llama-swap-8080|Czat :8080 na jaroserverai = llama-swap v277: pięć modeli XTX, jeden w VRAM naraz]]
 - 2026-11-29 [[2026-11-29-wnioski|Zwiad 2026-11-29: wnioski]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[frankengine|Frankengine: silnik CUDA dla Inklinga 2 Mini na Blackwellu]]
 - 2026-11-29 [[ciru-ai|Ciru.ai (HF jcbtc): wydania AMD (Strix Halo, 7900 XTX) i Blackwell]]
 - 2026-11-29 [[2026-11-29-jeden-podagent|2026-11-29: łatwe rzeczy sam, jeden podagent do długiej pracy, kilku tylko po „tak”]]
-- 2026-11-28 [[2026-11-28-k207-ablacja-zamiast-lora|2026-11-28 K-207: ablacja kierunku zamiast LoRA w llama.cpp (Inkling 2 Mini, 5060 Ti)]]
 
-Razem 903 notatek. Wygenerowano 2026-11-30 przez `tools/wiki.py index`.
+Razem 904 notatek. Wygenerowano 2026-11-30 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
