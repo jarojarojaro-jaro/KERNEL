@@ -933,3 +933,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-30] test | K-213 Qwen UD pełny kontekst 262 144 wdrożony (+28% kontekstu, VRAM 23 236 MiB, wall +0,2%); K-247 szerokość okna Mai odrzucona (DP −6,6%)
 ## [2026-11-30] test | K-236 szczyt VRAM: Nib 20,45 GiB przy 256k, Inkling IQ3_S 1M 23,76 GiB przy 457k (KV statyczne)
 ## [2026-11-30] test | K-254 Gemini r5 (eksperci, router, combine Mai) odrzucony: EXP4 5–7× wolniej, ROUTE wolniej, COMB −2,9% okna ale nie bit w bit
+## [2026-11-30] narzędzie | REACTOR API: prefill i średni dekod z backendu llama-swap (log llama-servera albo /metrics Mai)
