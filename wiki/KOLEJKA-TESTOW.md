@@ -26,6 +26,7 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - test etap 1 (bez XTX): Colab A100 80 GB, vLLM + `vllm_looped_qwen38`, T=1 / T=2 / T=3: 30 zadań LCB v6 + 20 GPQA + 20 naszych PL (jakosc-mini), limit 32k, trafność, średnie tokeny, czas do odpowiedzi; ok. 2 h ≈ 18 jedn. (A100 tylko z zapowiedzią kosztu)
 - test etap 2 (XTX, po wygranej etapu 1): port pętli warstw i adaptera do forka (wzór z Mai), KLD T=1 = baza, wall i czas do odpowiedzi na 4 promptach myślących, szczyt VRAM przy pełnym kontekście
 - zysk: czas do odpowiedzi −28…−50% na kodzie i wiedzy [przypuszczam, z rachunku pasma]; zmiana modelu = decyzja JARO
+- miara główna (JARO 2026-11-30 04:09: „najlepsze w tym wszystkim to te tokeny”): tokeny myślenia i czas do odpowiedzi na zadanie przy T=2 i T=3; trafność to bramka (najwyżej −2 pp na każdej kategorii, w tym nasze PL), nie cel
 - GPU: etap 1 0 min XTX; etap 2 10 min
 - priorytet: wysoki (największy możliwy zysk w kolejce, ale wymaga zgody na A100 i na zmianę modelu)
 
