@@ -21,6 +21,20 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-265 · Nib v0.4.1 z Inklingiem IQ3_S na XTX: prefill 4× szybszy niż Maya?
+- data: 2026-11-30 ([[zwiad-2026-11-30]]: Nib gfx1100 IQ3_S prefill 3 812 t/s przy 131k, nasza Maya IQ3_S 1M 921 t/s przy 128k)
+- test: build Nib v0.4.1 (CPU, rbuild), ten sam plik GSQ-RCO IQ3_S co topka 1M, `--ubatch 1024`, KV q4_0; prefill 128k i 255k (fill), dekod wall 4×300 T=0/T=0,7 z DSpark, szczyt VRAM przy największym `-c`, który wejdzie; KLD vs Maya na 2k (ten sam plik wag); wersja bez cenzury: `--lora` AtomicChat albo ablacja
+- zysk: prefill ×3–4 dla Inklinga IQ3_S [z notatek autora]; dekod nieznany (Maya IQ3_S 104 t/s)
+- GPU: 12 min
+- priorytet: wysoki (prefill to druga miara JARO, decyzja 2026-11-23)
+
+### K-266 · Maya: próg pewności draftu `IK2_K_CONF` 0,7 / 0,75 / 0,85 wobec 0,8
+- data: 2026-11-30 ([[tqllm]] 1.9.0: 0,9 → 0,75 dało +9% przy 32k, ten sam tekst; u nas 0,8 nigdy nie przemiatane, K-247 pokazał tylko, że inne reguły szerokości są gorsze)
+- test: produkcja bin-gem4, ramiona `IK2_K_CONF=0.7/0.75/0.85` vs 0,8, wall ABBA T=0 i T=0,7, md5 T=0 (szerokość okna nie zmienia tekstu przy T=0)
+- zysk: +0–3% wall [przypuszczam]
+- GPU: 10 min
+- priorytet: średni
+
 ### K-264 · Inkling IQ3_S 1M: koszt ekspertów w oknie weryfikacji i ścieżka „po wybraniu” (Maya `IK2_WIN_PICKS`)
 - data: 2026-11-30 ([[maya-ik2-inkling]] v1.1.85 `14fff73`: okno liczy eksperty IQ kernelami jednego tokenu; u nich NVIDIA i IQ2)
 - test: bench K158 P=2048 na `maya-iq3s-1m.json` (części: eksperci plain / v1..v8) wobec AD-Q4_K; jeśli eksperci okna IQ3_S rosną szybciej niż suma wyborów × koszt jednego tokenu, port ścieżki „po wybraniu” dla IQ3_S (gfx1100), test bitowy i wall ABBA

@@ -66,7 +66,7 @@ Audyt liczb: [[AUDYT]].
 - [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (136)
 - [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (31)
 - [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (141)
-- [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (99)
+- [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (100)
 - [[ekosystem/_hub|ekosystem]] — Cudze silniki i repozytoria, konkurencja, firmy i ludzie: jedna notatka na podmiot (120)
 - [[produkt/_hub|produkt]] — Enigma: plan produktu, strona, aplikacja, przepisy per klasa VRAM (30)
 - [[narzedzia/_hub|narzedzia]] — Nasze skrypty i narzędzia: pomiar, bramki, kolejka GPU, chmura, wiki (36)
@@ -74,6 +74,7 @@ Audyt liczb: [[AUDYT]].
 
 ## Ostatnio aktualizowane
 
+- 2026-11-30 [[zwiad-2026-11-30|Zwiad 2026-11-30: Nib czyta prompt Inklinga IQ3_S 4× szybciej niż Maya; tqLLM obniżył próg draftu 0,9 → 0,75]]
 - 2026-11-30 [[reactor-monitor|REACTOR (monitor terminalowy)]]
 - 2026-11-30 [[looped-qwen38|Looped Qwen3.8-27B: adapter 240 MB powtarza warstwy 24–39, myślenie krótsze o połowę]]
 - 2026-11-30 [[lekcja-wyglad-reactor-panel|Lekcja: wygląd widżetu w panelu = styl panelu plus kolor, który niesie informację]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[zinc|ZINC (zolotukhin): silnik w Zig dla Inklinga 2 Mini na RDNA4]]
 - 2026-11-29 [[rdna-boosts|stew675/llama-cpp-rdna-boosts: 19 łatek RDNA dla llama.cpp]]
 - 2026-11-29 [[frankengine|Frankengine: silnik CUDA dla Inklinga 2 Mini na Blackwellu]]
-- 2026-11-29 [[ciru-ai|Ciru.ai (HF jcbtc): wydania AMD (Strix Halo, 7900 XTX) i Blackwell]]
 
-Razem 905 notatek. Wygenerowano 2026-11-30 przez `tools/wiki.py index`.
+Razem 906 notatek. Wygenerowano 2026-11-30 przez `tools/wiki.py index`.
 <!-- AUTO:END -->

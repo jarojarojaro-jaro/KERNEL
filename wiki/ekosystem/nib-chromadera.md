@@ -50,6 +50,10 @@ Klient strumieniowy `qwen-opt/nib/wall.py` (tokeny / czas od pierwszego do ostat
 - **Po kategoriach promptów (wall.py, T=0 / T=0,7):** Nib + LoRA: code 190,9 / 178,0, tech 122,3 / 116,6, json 218,3 / 209,9, **pl 82,5 / 78,4**; Maya produkcja: code 110,6 / 112,7, tech 113,7 / 112,8, json 113,6 / 112,8, **pl 113,5 / 112,1**. Na polskim tekście Nib jest o ok. 30% wolniejszy od Mai (drafter DSpark trafia rzadko, a zwykły dekod Nib 118 t/s jest wolniejszy niż Mai 127–130); mediana 147–157 pochodzi z kodu i JSON.
 - Zastrzeżenia: wagi NVFP4-Mixed, nie nasze AD-Q4_K (jakość do porównania), Quest stratny powyżej ok. 14k, pełny rozkład (top_k 0) 39 t/s. Zmiana produkcji Inkling = decyzja JARO.
 
+## v0.4.0–v0.4.1 (2026-11-28..30): delta
+- v0.4.0: natywne GGUF ISTA GSQ-RCO (IQ3_S, IQ3_XXS, Q2_K_XL, IQ2_S) w dekodzie, weryfikacji m=2..8 i prefillu; drafter DFlash2 (`--mtp`, wykrywany z nagłówka). RX 9070 XT: IQ3_S 95,3 t/s bez draftu, 134,6 z DSpark.
+- v0.4.1: prefill RDNA3 z `--ubatch 1024`; na gfx1100 IQ3_S 3 578 → 5 206 t/s (d=0), 2 858 → 3 812 (131k), 2 672 → 3 492 (261k); NVFP4-Mixed 4 702 → 5 246. Poprawka zakleszczenia dekodu na gfx1100 (PR #16). Porównanie z Mają i test: [[zwiad-2026-11-30]], K-265.
+
 ## Czego uczy nas
 - **DSpark może się opłacać przy T=0,7**, jeśli krok draftu i weryfikacji jest tani: u nas (K-139) DSpark przy T=0,7 tracił 11%, u Nib zyskuje. Różnice z kodu: statyczny graf dla draftu per długość (`dspark_mtp.cpp:767-803`, u nas `propose()` z synchronizacją), szerokość z pewności draftu zamiast z czasu (`server.cpp:2721`), top-256 na GPU zamiast sortu do 1000 kandydatów na hoście (`kernels_mtp_verify.hip:155-345`), wagi strumieniowane `slc dlc`.
 - TTFT 46 ms vs nasze 163+ ms: narzut `server.py` (Python) i protokołu Mai przy krótkich promptach.

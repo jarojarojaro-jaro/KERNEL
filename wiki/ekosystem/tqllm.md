@@ -34,6 +34,9 @@ Repo `turbo-tan/tqllm` @ `23af3c9`, ~57 tys. linii, 15★.
 
 - **Delta v1.5.0–v1.6.0 (2026-11-10…13, zwiad 2026-11-14):** dokładne próbkowanie spekulacyjne MTP przy T>0 (3090, T=0,7: 50 → 104–117 t/s); QSA (stratne, KLD 0,05–0,26); int8 prefill IQ4_XS (KLD 0,0079 → 0,0103) ([[zwiad-2026-11-14]]).
 
+## Aktualizacja 2026-11-30 (1.9.0–1.9.1)
+Próg pewności łańcucha draftu 0,9 → 0,75 (+9% dekodu przy 32k na 2×3090, ten sam tekst), polityka draftu pamięta pomiary między żądaniami, `--np` pauzuje najdłuższą odpowiedź zamiast ją urywać. Dla nas: K-266 ([[zwiad-2026-11-30]]).
+
 ## Powiązane
 - [[hyperqwen]]
 - [[magnitude]]
