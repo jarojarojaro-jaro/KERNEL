@@ -43,13 +43,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - GPU: 10 min
 - priorytet: niski
 
-### K-254 · Maya: 4 wiersze na blok w GEMV ekspertów + router z top-k w jednym kernelu + GLU publikuje q8 dla down (wzór rdna-boosts blok 10)
-- data: 2026-11-29 ([[rdna-boosts]]: gfx1100 30B 24,1 → 19,2 µs, router +3,1%, GLU→q8 +2,1%)
-- test: ktime kerneli ekspertów, potem wall 4×300 T=0 ABBA, md5 11/11
-- zysk: +2–4% wall [przypuszczam]
-- GPU: 10 min
-- priorytet: średni
-
 ### K-253 · Qwen k047: GLU in-place w alokatorze (rdna-boosts blok 00)
 - data: 2026-11-29 ([[rdna-boosts]]: compute buffer 625 → 475 MiB)
 - test: compute buffer i szczyt VRAM przy 262k, md5
@@ -207,6 +200,14 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-254 · Maya: 4 wiersze na blok w GEMV ekspertów + router z top-k w jednym kernelu + GLU publikuje q8 dla down (wzór rdna-boosts blok 10)
+- data: 2026-11-29 ([[rdna-boosts]]: gfx1100 30B 24,1 → 19,2 µs, router +3,1%, GLU→q8 +2,1%)
+- test: ktime kerneli ekspertów, potem wall 4×300 T=0 ABBA, md5 11/11
+- zysk: +2–4% wall [przypuszczam]
+- GPU: 10 min
+- priorytet: średni
+- **wynik 2026-11-30 (Gemini 4 Neon runda 5, `~/praca/gem-inkling/src` e86135a / 94c69eb / 7e3e870, bin-gem5; `~/k134/k247/g5b-*.log`, `gem5-test.log`, `wall.txt`):** `IK2_GEM5_EXP4` (4/8 wierszy na blok ekspertów) eksperci v8 12,19 → 59,9–87,9 ms (5–7× wolniej), =1 i =3 nie bit w bit; `IK2_GEM5_ROUTE` router v8 3,71 → 7,9–15,6 ms (wolniej); `IK2_GEM5_COMB` (72-CTA combine+conv) combine v8 1,25 → 0,58 ms, verify(8) 24,95 → 24,23 (−2,9%), verify(5) −1,9%, ale **test bitowy FAIL dla T=2..8** (14 sprawdzeń). Pełny pakiet: wall T=0 160,1 → 91,7 (−43%), md5 inne. **Odrzucone** wszystkie trzy; COMB dałby najwyżej ok. +1% wall (poniżej progu 3%) i nie jest dokładny. Liczby rdna-boosts (30B, 24,1 → 19,2 µs) nie przenoszą się na nasze grupowane GEMV ekspertów z LDS (EXP_LDS=2), które już są blisko pasma.
 
 ### K-236 · XTX: szczyt VRAM przy pełnym kontekście dla topek bez pomiaru (Qwen UD-Q4_K_XL 204 800, Inkling IQ3_S 1M, Nib 262 848)
 - data: 2026-11-28 (decyzja JARO: każda topka podaje szczyt VRAM przy pełnym kontekście; [[TOPKI]] ma tu `brak pomiaru`)
