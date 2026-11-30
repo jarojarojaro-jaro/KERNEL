@@ -936,3 +936,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-30] narzędzie | REACTOR API: prefill i średni dekod z backendu llama-swap (log llama-servera albo /metrics Mai)
 ## [2026-11-30] research | Looped Qwen3.8-27B (adapter 240 MB, pętla warstw 24–39): −52% tokenów, GPQA −4,6 pp; K-263
 ## [2026-11-30] research | Maya v1.1.85–1.1.86: delta (thinking-off nie dotyczy 1.1.73, --parallel slots, IK2_WIN_PICKS → K-264)
+## [2026-11-30] research | SenseNova U1.6 8B (obrazy, samokorekta): nie dla silnika, kandydat do obrazów w Enigmie

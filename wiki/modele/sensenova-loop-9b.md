@@ -49,6 +49,9 @@ Względem wersji Preview: GAIA 37,86 → 69,90, Terminal-Bench 2.1 40,45 → 59,
 
 **Co dalej:** właściciel (2026-11-17): model nie jest do optymalizacji, tylko do pobrania i sprawdzenia, jak naprawdę działa. Plan: K-119 w [[KOLEJKA-TESTOW]] (AWQ 4-bit w SGLang/vLLM na wynajętej karcie albo GGUF z llama.cpp, gdy będzie obsługa; ręczny panel + jakość-mini + EvalPlus). Zmiana modelu w produkcji lub w Enigmie to decyzja właściciela.
 
+## SenseNova U1.6 8B-MoT (2026-11-30, link JARO)
+Ta sama firma, inny model: generowanie, edycja i rozumienie obrazów w jednym 8B (architektura NEO-unify, bez osobnego enkodera i VAE), Apache-2.0, wagi BF16 oraz GGUF Q4_0 / Q6_K / Q8_0, LoRA 4 i 8 kroków, węzły ComfyUI. Nowość: samokorekta, czyli model ogląda własny obraz, porównuje z promptem i poprawia (UltraTextBench, gęste infografiki: +7% względnie wobec jednego przebiegu); estetyka +10% wobec U1.5 w ocenie ludzi (liczby producenta, bez niezależnego pomiaru). Dla silnika LLM nic; lekcja: wzór „wygeneruj, sprawdź, popraw” to ta sama pętla co spekulacja i weryfikacja, tylko na poziomie całego wyniku. Do sprawdzenia przy obrazach w aplikacji Enigmy: czy GGUF Q4_0 ruszy na XTX (ROCm) i ile sekund na obraz.
+
 ## Powiązane
 - [[trening-llm-mapa]]
 - [[mapa-inferencji-roadmap]]
