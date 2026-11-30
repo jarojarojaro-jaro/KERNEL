@@ -12,6 +12,7 @@ status: aktualne
 - Reguła: kolor ma znaczyć liczbę (szybciej, goręcej, mocniej), nie dekorować; w spoczynku spokojnie, w pracy żywo.
 - Reguła: przed pokazaniem robię zrzut stanu „pracuje” (podmiana danych tylko w karcie testowej), bo spoczynek nie pokazuje kolorów.
 - Reguła: kolumna obok rozmowy bez przewijania, sprawdzone zrzutem przy 1000 i 760 px wysokości.
+- Reguła (30.11 01:16): wtyczkę Jarvo buduję z `git archive HEAD` w katalogu tymczasowym, nie z drzewa roboczego `~/dev/JARVO`: w trakcie mojego builda inny agent zaczął tam zmianę „kompresja” i jego niedokończone pliki weszły do wdrożonej wtyczki; poprawione przebudową z HEAD w tej samej turze, zanim panel się zrestartował.
 
 ## Powiązane
 - [[narzedzia/reactor-monitor]]
