@@ -58,7 +58,7 @@ Audyt liczb: [[AUDYT]].
 
 - [[decyzje/_hub|decyzje]] — Decyzje i korekty właściciela: wiążą i mają pierwszeństwo przed resztą wiki (48)
 - [[modele/_hub|modele]] — Jedna notatka na model (też drafter, kwant): rozmiar, kwant, gdzie działa, najlepsze wyniki (30)
-- [[llm/_hub|llm]] — Trening, dostrajanie, edycje wag i jakość modeli (poza optymalizacją silnika) (11)
+- [[llm/_hub|llm]] — Trening, dostrajanie, edycje wag i jakość modeli (poza optymalizacją silnika) (12)
 - [[karty/_hub|karty]] — Jedna notatka na kartę, maszynę albo dostawcę chmury: parametry, sufity, stan, najlepsze wyniki (21)
 - [[stos/_hub|stos]] — Nasz fork llama.cpp i gałęzie, ROCm/HIP/PM4/KFD, CUDA, sterowniki i architektury (41)
 - [[platformy/_hub|platformy]] — Playbook na dzień, w którym dostajemy sprzęt: build, sufit pasma, kolejność optymalizacji, testy, pułapki (14)
@@ -75,6 +75,7 @@ Audyt liczb: [[AUDYT]].
 ## Ostatnio aktualizowane
 
 - 2026-11-30 [[reactor-monitor|REACTOR (monitor terminalowy)]]
+- 2026-11-30 [[looped-qwen38|Looped Qwen3.8-27B: adapter 240 MB powtarza warstwy 24–39, myślenie krótsze o połowę]]
 - 2026-11-30 [[lekcja-wyglad-reactor-panel|Lekcja: wygląd widżetu w panelu = styl panelu plus kolor, który niesie informację]]
 - 2026-11-29 [[2026-11-29-k258-split-gx|K-258: podział uwagi Mai to nie dźwignia; Gemini EXP+VOPT+RMOE+VRAM +5,5% wall T=0, ale −2,4% po polsku (2026-11-29)]]
 - 2026-11-29 [[llama-swap-8080|Czat :8080 na jaroserverai = llama-swap v277: pięć modeli XTX, jeden w VRAM naraz]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[rdna-boosts|stew675/llama-cpp-rdna-boosts: 19 łatek RDNA dla llama.cpp]]
 - 2026-11-29 [[frankengine|Frankengine: silnik CUDA dla Inklinga 2 Mini na Blackwellu]]
 - 2026-11-29 [[ciru-ai|Ciru.ai (HF jcbtc): wydania AMD (Strix Halo, 7900 XTX) i Blackwell]]
-- 2026-11-29 [[2026-11-29-jeden-podagent|2026-11-29: łatwe rzeczy sam, jeden podagent do długiej pracy, kilku tylko po „tak”]]
 
-Razem 904 notatek. Wygenerowano 2026-11-30 przez `tools/wiki.py index`.
+Razem 905 notatek. Wygenerowano 2026-11-30 przez `tools/wiki.py index`.
 <!-- AUTO:END -->

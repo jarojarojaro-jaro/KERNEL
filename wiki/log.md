@@ -934,3 +934,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-30] test | K-236 szczyt VRAM: Nib 20,45 GiB przy 256k, Inkling IQ3_S 1M 23,76 GiB przy 457k (KV statyczne)
 ## [2026-11-30] test | K-254 Gemini r5 (eksperci, router, combine Mai) odrzucony: EXP4 5–7× wolniej, ROUTE wolniej, COMB −2,9% okna ale nie bit w bit
 ## [2026-11-30] narzędzie | REACTOR API: prefill i średni dekod z backendu llama-swap (log llama-servera albo /metrics Mai)
+## [2026-11-30] research | Looped Qwen3.8-27B (adapter 240 MB, pętla warstw 24–39): −52% tokenów, GPQA −4,6 pp; K-263

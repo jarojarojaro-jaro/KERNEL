@@ -21,6 +21,14 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-263 · Looped Qwen3.8-27B (adapter 240 MB, warstwy 24–39 × T): czas do odpowiedzi i trafność przed portem do forka
+- data: 2026-11-30 ([[looped-qwen38]]: autor LCB 72,6 → 78,9%, −52% tokenów; GPQA 86,9 → 82,3%)
+- test etap 1 (bez XTX): Colab A100 80 GB, vLLM + `vllm_looped_qwen38`, T=1 / T=2 / T=3: 30 zadań LCB v6 + 20 GPQA + 20 naszych PL (jakosc-mini), limit 32k, trafność, średnie tokeny, czas do odpowiedzi; ok. 2 h ≈ 18 jedn. (A100 tylko z zapowiedzią kosztu)
+- test etap 2 (XTX, po wygranej etapu 1): port pętli warstw i adaptera do forka (wzór z Mai), KLD T=1 = baza, wall i czas do odpowiedzi na 4 promptach myślących, szczyt VRAM przy pełnym kontekście
+- zysk: czas do odpowiedzi −28…−50% na kodzie i wiedzy [przypuszczam, z rachunku pasma]; zmiana modelu = decyzja JARO
+- GPU: etap 1 0 min XTX; etap 2 10 min
+- priorytet: wysoki (największy możliwy zysk w kolejce, ale wymaga zgody na A100 i na zmianę modelu)
+
 ### K-262 · Maya: koszt okna weryfikacji (rozkład i pierwsze próby)
 - data: 2026-11-29 (JARO: „optymalizuj dalej”)
 - **wynik 2026-11-29 23:40 (bench K158 P=2048, prod bin-gem2, `~/k134/gem3/k262-*.log`):** zwykły token 9,40 ms; okna 1/5/8: 11,20 / 19,44 / 27,51 ms (okno 5 = 2,07 tokenu, okno 8 = 2,93). Części (GPU ms, plain → okno 8): eksperci 2,90 → 12,22 (+9,3: unia ekspertów okna, czytanych raz na okno; to pasmo, nie da się ominąć), uwaga 1,64 → 4,63 (+3,0; skok przy oknie ≥ 6: okno 5 → 6 kosztuje +3,8 ms zamiast ok. 2), q k v 1,76 → 3,28, router 1,67 → 3,75, wyjście 1,03 → 2,14.
