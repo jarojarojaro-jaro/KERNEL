@@ -21,3 +21,4 @@ Raporty dzienne `tools/compwatch/compwatch.py` (timer systemd 06:30, `nice`). Je
 - [2026-11-28](2026-11-28.md): 8 pozycji; top: Nowy silnik w bazie: qwen3-27b-5090-g2gfast (Papa-midnight-dev/qwen3-27b-5090-G2GFAST) (RTX 5090 / Qwen3.8-27B) — 687.5 t/s · custom 0.8.1 + g2gfast patches · …
 - [2026-11-29](2026-11-29.md): 47 pozycji; top: mw00/project-maya wydanie v1.1.85 (2026-11-29): v1.1.85 (+2 wcześniejszych: v1.1.84, v1.1.83)
 - [2026-11-30](2026-11-30.md): 32 pozycji; top: turbo-tan/tqllm wydanie v1.9.1 (2026-11-30): tqLLM 1.9.1 (+1 wcześniejszych: v1.9.0)
+- [2026-12-01](2026-12-01.md): 55 pozycji; top: turbo-tan/tqllm wydanie v1.9.4 (2026-11-30): tqLLM 1.9.4 (+1 wcześniejszych: v1.9.2)
