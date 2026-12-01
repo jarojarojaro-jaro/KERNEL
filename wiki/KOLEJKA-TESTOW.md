@@ -21,6 +21,13 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-270 · Cache promptu w czacie :8080: ten sam test „dokument + nowe pytanie” dla Qwena (llama-server) i zachowanie przy zmianie modelu w llama-swap
+- data: 2026-12-01 (JARO: „cache to mega ważna rzecz do optymalizacji”; K-269 pokazał dziurę w Mai)
+- test: speedbench longctx (32K, 64K, 128K, zimny i „cached”) na `qwen-uncensored.sh`; potem przełączenie modelu w llama-swap (Qwen → Inkling → Qwen) i TTFT tej samej rozmowy po powrocie (dziś zmiana modelu zabija proces, więc cały cache RAM ginie)
+- zysk: wiedza; jeśli Qwen też czyta dokument od nowa albo powrót po zmianie modelu kosztuje pełny prefill → zapis slotu na dysk przy wyładowaniu (`/slots?action=save`, 53k w 2,5 s, [[cache-sesji-na-dysku]])
+- GPU: 10 min
+- priorytet: wysoki
+
 ### K-269 · Maya: ponowne użycie wspólnego prefiksu, gdy koniec promptu jest inny (ten sam dokument, nowe pytanie)
 - data: 2026-12-01 (K-257 speedbench longctx: druga prośba z tym samym dokumentem 131k i innym pytaniem: 0 tokenów z cache, TTFT 59,9 s jak zimny; llama-server w tym przypadku czyta tylko ogon)
 - test: najpierw kod `serve/server.py` i `ik2_main.cu` (cache rozmowy: czy dopasowuje tylko kontynuację całej rozmowy), CPU; potem ten sam test speedbench longctx 32K/128K na :18796 po poprawce, TTFT cached i md5 odpowiedzi vs zimny start
