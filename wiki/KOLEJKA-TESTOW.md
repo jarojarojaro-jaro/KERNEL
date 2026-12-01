@@ -21,29 +21,19 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
-### K-265 · Nib v0.4.1 vs Maya: prefill Inklinga IQ3_S na XTX, dokładnie (bez Quest) i jak autor
-- data: 2026-11-30 ([[nib-prefill-vs-maya-2026-11-30]]: Nib powyżej 64k liczy prefill rzadką uwagą Quest, 224 strony; dokładny tylko z `--sparse-pages 0`; Maya IQ3_S 921 t/s przy 128k wobec AD-Q4_K 2 083, więc luka siedzi w ekspertach IQ3_S Mai)
-- test: `~/praca/k265/k265.sh` (skopiować do `~/qwen-opt/k265/`), najpierw `k265.sh build` (CPU), potem `k265.jobs`: `nib bench -p 1024 -d 0,32768,65536,131072 --ubatch 1024 --kv-type q4_0` z SP=0 i SP=224; wypełnienie 128k przez czat: Nib SP=0 vs Maya `inkling-1m.sh`, ten sam plik IQ3_S, szczyt VRAM
-- bramka do portu: Nib dokładny ≥ 1,5× Maya przy 128k → port `TileGemmMoeIqF16` do Mai (prefill ekspertów IQ3_S), KLD na poziomie szumu
-- zysk: prefill IQ3_S ×2–3 bezstratnie [z rachunku sufitu]; Quest dodatkowo, ale stratny (tylko po zgodzie JARO)
-- GPU: ok. 14 min (2× bench po ok. 3 min, 2× fill 128k po ok. 2–3 min + start)
-- zgoda: JARO 2026-11-30 12:00 „trzeba to dokładnie przebadać”
+### K-267 · Maya: prefill ekspertów IQ (IQ3_S) kaflem WMMA FP16 jak Nib `TileGemmMoeIqF16`
+- data: 2026-12-01 (K-265: Nib dokładny 2 846 t/s vs Maya 905 t/s przy wypełnieniu 133k, ten sam plik IQ3_S, ×3,14)
+- test: Gemini runda (drzewo `wt-k203` e03e1d4a): dekwant IQ3_S/IQ4_NL raz na kafel do FP16 w LDS, WMMA f32_16x16x16_f16, kafle TM 64/128 przy ubatch ≥512; bramka KLD vs obecna Maya na poziomie szumu (wynik prefillu inny niż bitowo, sumy FP32 w innej kolejności), igła 5/5 przy 512k, potem wypełnienie 133k i 512k
+- zysk: prefill IQ3_S ×2–3 [z K-265 i rachunku sufitu]
+- GPU: 12 min
 - priorytet: wysoki
 
-### K-266 · Maya: próg pewności draftu `IK2_K_CONF` 0,7 / 0,85 wobec produkcyjnego 0,75
-- data: 2026-11-30 ([[tqllm]] 1.9.0: 0,9 → 0,75 dało +9% przy 32k, ten sam tekst; u nas 0,8 nigdy nie przemiatane, K-247 pokazał tylko, że inne reguły szerokości są gorsze)
-- test: produkcja bin-gem4 (`maya-atomic.json` ma już `IK2_K_CONF=0.75`, domyślne w kodzie 0,8; sonda K-158d symulacją wskazała 0,7–0,8), ramiona 0,7 / 0,75 (A/A, szum) / 0,85 vs prod, wall ABBA T=0 i T=0,7, md5 T=0
-- korekta 2026-12-01: w zwiadzie 30.11 napisałem, że próg 0,8 „nigdy nie był przemiatany”; produkcja ma 0,75, a K-158d zmierzył go sondą (symulacja okien, nie wall)
-- zysk: +0–3% wall [przypuszczam]
+### K-268 · Maya IQ3_S: okno weryfikacji dla macierzy mieszanych typów (q k v, wyjście, głowica) jak dla AD
+- data: 2026-12-01 (K-264: q k v v1 2,49 → v2 5,25 ms, głowica 0,81 → 2,18; AD rośnie płynnie)
+- test: wagi wiersza czytane raz dla do 8 tokenów okna w kernelach planarnych typów K-206 (dziś do 4 tokenów, powyżej osobno); bramka: okna bit w bit = dekod (IK2_WINDOW_CHECK), md5 T=0; wall ABBA topki 1M
+- zysk: verify(8) 47 → ok. 27–30 ms, wall topki 1M +15–25% [przypuszczam]
 - GPU: 10 min
-- priorytet: średni
-
-### K-264 · Inkling IQ3_S 1M: koszt ekspertów w oknie weryfikacji i ścieżka „po wybraniu” (Maya `IK2_WIN_PICKS`)
-- data: 2026-11-30 ([[maya-ik2-inkling]] v1.1.85 `14fff73`: okno liczy eksperty IQ kernelami jednego tokenu; u nich NVIDIA i IQ2)
-- test: bench K158 P=2048 na `maya-iq3s-1m.json` (części: eksperci plain / v1..v8) wobec AD-Q4_K; jeśli eksperci okna IQ3_S rosną szybciej niż suma wyborów × koszt jednego tokenu, port ścieżki „po wybraniu” dla IQ3_S (gfx1100), test bitowy i wall ABBA
-- zysk: topka IQ3_S 1M 104 t/s; możliwy zysk nieznany do pomiaru części (bench 3 min)
-- GPU: 3 min (bench), potem 10 min
-- priorytet: średni
+- priorytet: wysoki
 
 ### K-263 · Looped Qwen3.8-27B (adapter 240 MB, warstwy 24–39 × T): czas do odpowiedzi i trafność przed portem do forka
 - data: 2026-11-30 ([[looped-qwen38]]: autor LCB 72,6 → 78,9%, −52% tokenów; GPQA 86,9 → 82,3%)
@@ -233,6 +223,33 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-264 · Inkling IQ3_S 1M: koszt ekspertów w oknie weryfikacji i ścieżka „po wybraniu” (Maya `IK2_WIN_PICKS`)
+- data: 2026-11-30 ([[maya-ik2-inkling]] v1.1.85 `14fff73`: okno liczy eksperty IQ kernelami jednego tokenu; u nich NVIDIA i IQ2)
+- test: bench K158 P=2048 na `maya-iq3s-1m.json` (części: eksperci plain / v1..v8) wobec AD-Q4_K; jeśli eksperci okna IQ3_S rosną szybciej niż suma wyborów × koszt jednego tokenu, port ścieżki „po wybraniu” dla IQ3_S (gfx1100), test bitowy i wall ABBA
+- zysk: topka IQ3_S 1M 104 t/s; możliwy zysk nieznany do pomiaru części (bench 3 min)
+- GPU: 3 min (bench), potem 10 min
+- priorytet: średni
+- **wynik 2026-12-01 (`~/k134/k264/bench-prod-2048.log`, bin-k203p, `maya-iq3s-1m.json`, P=2048):** verify(1/5/8) 12,06 / 36,62 / 47,14 ms (AD-Q4_K bin-gem4: 11,23 / 19,48 / 24,96). Części plain / v1 / v2 / v8: eksperci 3,81 / 3,81 / 6,62 / 22,31 (AD 2,89 / 3,64 / 4,85 / 12,19); **q k v 2,09 / 2,49 / 5,25 / 8,50 (skok ×2,1 przy v2), wyjście 1,38 / 1,39 / 2,30 / 3,64, głowica 0,81 / 0,81 / 2,18 / 4,37**: macierze mieszanych typów (planar, K-206) w oknie ≥2 idą osobno dla każdego tokenu albo bez współdzielenia wag. Gdyby okno IQ3_S rosło jak AD (×2,2 przy v8), verify(8) ok. 27 ms zamiast 47 → K-268.
+
+### K-266 · Maya: próg pewności draftu `IK2_K_CONF` 0,7 / 0,85 wobec produkcyjnego 0,75
+- data: 2026-11-30 ([[tqllm]] 1.9.0: 0,9 → 0,75 dało +9% przy 32k, ten sam tekst; u nas 0,8 nigdy nie przemiatane, K-247 pokazał tylko, że inne reguły szerokości są gorsze)
+- test: produkcja bin-gem4 (`maya-atomic.json` ma już `IK2_K_CONF=0.75`, domyślne w kodzie 0,8; sonda K-158d symulacją wskazała 0,7–0,8), ramiona 0,7 / 0,75 (A/A, szum) / 0,85 vs prod, wall ABBA T=0 i T=0,7, md5 T=0
+- korekta 2026-12-01: w zwiadzie 30.11 napisałem, że próg 0,8 „nigdy nie był przemiatany”; produkcja ma 0,75, a K-158d zmierzył go sondą (symulacja okien, nie wall)
+- zysk: +0–3% wall [przypuszczam]
+- GPU: 10 min
+- priorytet: średni
+- **wynik 2026-12-01 (`~/k134/k247/wall.txt`, ABBA prod c70 c75 c85 / c85 c75 c70 prod):** wall T=0 / T=0,7: prod 0,75: 157,7–161,0 / 156,6–156,8; 0,75 (A/A) 161,1 / 156,8; 0,7: 157,6 / 154,2–155,0; 0,85: 158,7–158,8 / 149,0–149,2. md5 T=0 identyczne we wszystkich ramionach. **Odrzucone:** produkcyjne 0,75 jest najlepsze; 0,85 traci 5% przy T=0,7.
+
+### K-265 · Nib v0.4.1 vs Maya: prefill Inklinga IQ3_S na XTX, dokładnie (bez Quest) i jak autor
+- data: 2026-11-30 ([[nib-prefill-vs-maya-2026-11-30]]: Nib powyżej 64k liczy prefill rzadką uwagą Quest, 224 strony; dokładny tylko z `--sparse-pages 0`; Maya IQ3_S 921 t/s przy 128k wobec AD-Q4_K 2 083, więc luka siedzi w ekspertach IQ3_S Mai)
+- test: `~/praca/k265/k265.sh` (skopiować do `~/qwen-opt/k265/`), najpierw `k265.sh build` (CPU), potem `k265.jobs`: `nib bench -p 1024 -d 0,32768,65536,131072 --ubatch 1024 --kv-type q4_0` z SP=0 i SP=224; wypełnienie 128k przez czat: Nib SP=0 vs Maya `inkling-1m.sh`, ten sam plik IQ3_S, szczyt VRAM
+- bramka do portu: Nib dokładny ≥ 1,5× Maya przy 128k → port `TileGemmMoeIqF16` do Mai (prefill ekspertów IQ3_S), KLD na poziomie szumu
+- zysk: prefill IQ3_S ×2–3 bezstratnie [z rachunku sufitu]; Quest dodatkowo, ale stratny (tylko po zgodzie JARO)
+- GPU: ok. 14 min (2× bench po ok. 3 min, 2× fill 128k po ok. 2–3 min + start)
+- zgoda: JARO 2026-11-30 12:00 „trzeba to dokładnie przebadać”
+- priorytet: wysoki
+- **wynik 2026-12-01 12:35–12:58 (XTX, Nib v0.4.1 67290a3 `~/wt/nib-041`, plik `gsq-rco/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf`, KV q4_0, ubatch 1024; `~/qwen-opt/k265/logs/`, `~/qwen-opt/k236/logs/{nib-iq3s-sp0-131072,maya-iq3s-131072}`):** `nib bench` pp1024 dokładnie (`--sparse-pages 0`) przy 0 / 32k / 64k / 131k: **4 831 / 3 661 / 3 055 / 2 299 t/s**; z Quest 224: 4 801 / 3 648 / 3 507 / 3 419 (Quest dopiero od 64k, +49% przy 131k, stratny). Dekod bez draftu tg32: 94,9 / 89,6 / 85,3 / 77,8. **Wypełnienie 133 473 tok. przez czat: Nib dokładny 46,9 s (2 846 t/s) vs Maya `inkling-1m.sh` 147,4 s (905 t/s): ×3,14.** Szczyt VRAM: Nib `-c 262848` 14,0 GiB, Maya 1M 23,7 GiB. Bramka ≥1,5× spełniona → port prefillu ekspertów IQ (`TileGemmMoeIqF16`) do Mai: K-267.
 
 ### K-254 · Maya: 4 wiersze na blok w GEMV ekspertów + router z top-k w jednym kernelu + GLU publikuje q8 dla down (wzór rdna-boosts blok 10)
 - data: 2026-11-29 ([[rdna-boosts]]: gfx1100 30B 24,1 → 19,2 µs, router +3,1%, GLU→q8 +2,1%)

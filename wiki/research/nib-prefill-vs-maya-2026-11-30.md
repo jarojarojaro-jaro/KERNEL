@@ -32,6 +32,9 @@ Pp1024 przy głębokości d i średnia z wypełnienia 0 → N to różne miary: 
 ## Test u nas
 K-265 przepisany: (1) `nib bench -p 1024 -d 0,32k,64k,131k` z `--sparse-pages 0` (dokładnie) i 224 (jak autor), (2) wypełnienie 128k przez czat: Nib dokładny vs Maya IQ3_S, ten sam plik i KV q4. Skrypt gotowy: `~/praca/k265/k265.sh`, kolejka `k265.jobs`. Jeśli Nib dokładny ≥ 1,5× Mai: port `TileGemmMoeIqF16` (dekwant raz na kafel, WMMA) do prefillu ekspertów IQ3_S w Mai, bramka KLD na poziomie szumu.
 
+## Pomiar 2026-12-01 (K-265)
+Nib dokładny (`--sparse-pages 0`) pp1024 przy 0 / 32k / 64k / 131k: 4 831 / 3 661 / 3 055 / 2 299 t/s; z Quest 224 przy 131k: 3 419 (autor podawał 3 812 przy KV q8). Wypełnienie 133k przez czat: Nib dokładny 2 846 t/s, Maya 905 t/s (×3,14), ten sam plik IQ3_S i KV q4. Rachunek sufitu (2 800 t/s) się potwierdził: Nib jest przy suficie, Maya na 1/3. Port: K-267.
+
 ## Na później
 - Quest w prefillu jako opcja tylko po zgodzie JARO (zmienia KV, więc i odpowiedzi): nasza reguła to pełna, dokładna uwaga.
 

@@ -940,3 +940,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-11-30] zwiad | Nib v0.4.1 prefill IQ3_S ~4× Maya → K-265; tqLLM próg draftu 0,75 → K-266
 ## [2026-11-30] research | Nib vs Maya prefill: Nib >64k = Quest (stratny), prawdziwa luka to eksperci IQ3_S w Mai (921 vs 2083 t/s przy 128k); K-265 gotowy
 ## [2026-12-01] zwiad | nic do testu; stan GDN 4 bit = 1 nat (potwierdza regułę); exllamav3 ma Inklinga
+## [2026-12-01] test | K-265 Nib dokładny prefill IQ3_S ×3,14 Mai (2846 vs 905 t/s przy 133k) → K-267; K-264 okno IQ3_S: macierze mieszane bez współdzielenia przy v≥2 → K-268; K-266 próg 0,75 zostaje
