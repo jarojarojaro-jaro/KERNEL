@@ -585,6 +585,7 @@ Link od właściciela trafia tu sam (skrzynka, przed turą). Po analizie zamień
 | https://x.com/oldpann/status/2127028799472803923?a=QqVA2S_6h14uJQFS6ys&s=46 (panel 2026-11-30); repo jasontitus/loopedqwen | 2026-11-30 | 7c8cecc | [[looped-qwen38]] | Looped Qwen: −52% tokenów, GPQA −4,6 pp; test K-263 | wyniki na naszym PL i czas do odpowiedzi na XTX |
 | https://x.com/PeasantSmith/status/2127179251917140400 (panel 2026-11-30); release mw00/project-maya v1.1.86 | 2026-11-30 | 38f1b77 | [[maya-ik2-inkling]] | Maya 1.1.86: głównie Small; poprawka thinking-off nas nie dotyczy; K-264 | IK2_WIN_PICKS dla IQ3_S po pomiarze części |
 | https://x.com/crazyMLguy/status/2127235446745022653 (panel 2026-11-30); hf.co/sensenova/SenseNova-U1.6-8B-MoT | 2026-11-30 | U1.6 (karta HF) | [[sensenova-loop-9b]] | SenseNova U1.6 8B: obrazy, nie LLM; dla silnika nic, dla Enigmy kandydat | czy llama.cpp/ComfyUI uruchomi GGUF Q4_0 na XTX i ile s/obraz |
+| https://x.com/PeasantSmith/status/2127684972299370986?a=yomfnnwyNHvs_7Hkt-w&s=20 (panel 2026-12-01) | 2026-12-01 | – | czeka na analizę | – | – |
 
 ## Zwiad 2026-11-23 (raport product/research/watch/2026-11-23.md)
 
