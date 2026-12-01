@@ -30,9 +30,10 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - zgoda: JARO 2026-11-30 12:00 „trzeba to dokładnie przebadać”
 - priorytet: wysoki
 
-### K-266 · Maya: próg pewności draftu `IK2_K_CONF` 0,7 / 0,75 / 0,85 wobec 0,8
+### K-266 · Maya: próg pewności draftu `IK2_K_CONF` 0,7 / 0,85 wobec produkcyjnego 0,75
 - data: 2026-11-30 ([[tqllm]] 1.9.0: 0,9 → 0,75 dało +9% przy 32k, ten sam tekst; u nas 0,8 nigdy nie przemiatane, K-247 pokazał tylko, że inne reguły szerokości są gorsze)
-- test: produkcja bin-gem4, ramiona `IK2_K_CONF=0.7/0.75/0.85` vs 0,8, wall ABBA T=0 i T=0,7, md5 T=0 (szerokość okna nie zmienia tekstu przy T=0)
+- test: produkcja bin-gem4 (`maya-atomic.json` ma już `IK2_K_CONF=0.75`, domyślne w kodzie 0,8; sonda K-158d symulacją wskazała 0,7–0,8), ramiona 0,7 / 0,75 (A/A, szum) / 0,85 vs prod, wall ABBA T=0 i T=0,7, md5 T=0
+- korekta 2026-12-01: w zwiadzie 30.11 napisałem, że próg 0,8 „nigdy nie był przemiatany”; produkcja ma 0,75, a K-158d zmierzył go sondą (symulacja okien, nie wall)
 - zysk: +0–3% wall [przypuszczam]
 - GPU: 10 min
 - priorytet: średni
