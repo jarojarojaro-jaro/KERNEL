@@ -21,6 +21,13 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-269 · Maya: ponowne użycie wspólnego prefiksu, gdy koniec promptu jest inny (ten sam dokument, nowe pytanie)
+- data: 2026-12-01 (K-257 speedbench longctx: druga prośba z tym samym dokumentem 131k i innym pytaniem: 0 tokenów z cache, TTFT 59,9 s jak zimny; llama-server w tym przypadku czyta tylko ogon)
+- test: najpierw kod `serve/server.py` i `ik2_main.cu` (cache rozmowy: czy dopasowuje tylko kontynuację całej rozmowy), CPU; potem ten sam test speedbench longctx 32K/128K na :18796 po poprawce, TTFT cached i md5 odpowiedzi vs zimny start
+- zysk: TTFT ponownego zapytania o długi dokument 60 s → kilka s (agent, który zmienia ostatnią wiadomość albo system prompt pod koniec)
+- GPU: 10 min
+- priorytet: wysoki (użycie JARO z omp: długie konteksty, poprawki ostatniej wiadomości)
+
 ### K-267 · Maya: prefill ekspertów IQ (IQ3_S) kaflem WMMA FP16 jak Nib `TileGemmMoeIqF16`
 - data: 2026-12-01 (K-265: Nib dokładny 2 846 t/s vs Maya 905 t/s przy wypełnieniu 133k, ten sam plik IQ3_S, ×3,14)
 - test: Gemini runda (drzewo `wt-k203` e03e1d4a): dekwant IQ3_S/IQ4_NL raz na kafel do FP16 w LDS, WMMA f32_16x16x16_f16, kafle TM 64/128 przy ubatch ≥512; bramka KLD vs obecna Maya na poziomie szumu (wynik prefillu inny niż bitowo, sumy FP32 w innej kolejności), igła 5/5 przy 512k, potem wypełnienie 133k i 512k
@@ -52,13 +59,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - priorytet: średni
 
 - **wynik r4 2026-11-30 00:01–00:40 (`~/k134/gem3/k263-*.log`, wall.txt, res.jsonl):** `IK2_GEM4_VATT8` uwaga okna 8 4,63 → 2,31 ms, okno 6 −7,8%, okno 8 −9,3%, okno 5 bez zmian; wall +1,7% / +1,5%, md5 = prod, igła 634k 5/5 (odpowiedź 91,5 vs 77,7 t/s) → **wdrożone**. `IK2_GEM4_COLS` (x w LDS): okno 5 19,45 → 20,32 (+4,5%), razem z VATT8 wall T=0 −1,6% → odrzucone.
-### K-257 · spark-bench lite na produkcyjnej Mai: punkt odniesienia z Frankengine/Strata
-- data: 2026-11-29 ([[frankengine]])
-- test: knapcio/speedbench e95a638 (mały klon git): 73 prompty × 256 tok., igły 128K i 240K, guard 30 pytań na Mai :18796; prędkość przeliczona na GB/s (GB10 231, XTX ok. 960)
-- zysk: 0 dla prędkości; wspólna miara z Frankengine (GB10 exact 77,1 t/s) i Stratą
-- GPU: ok. 10 min
-- priorytet: niski
-
 ### K-255 · Dokładny W4A8 przez dwa `wmma_iu4` (low + 16·high) dla kafla Q4_K prefillu na gfx1100
 - data: 2026-11-29 ([[ciru-ai]], `e3-qr05.cu:435-449`)
 - test: mikrobench kafla: obecna ścieżka vs 2× iu4 bez rozpakowania wag, porównanie int32 bit w bit, potem pp2048
@@ -223,6 +223,14 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-257 · spark-bench lite na produkcyjnej Mai: punkt odniesienia z Frankengine/Strata
+- data: 2026-11-29 ([[frankengine]])
+- test: knapcio/speedbench e95a638 (mały klon git): 73 prompty × 256 tok., igły 128K i 240K, guard 30 pytań na Mai :18796; prędkość przeliczona na GB/s (GB10 231, XTX ok. 960)
+- zysk: 0 dla prędkości; wspólna miara z Frankengine (GB10 exact 77,1 t/s) i Stratą
+- GPU: ok. 10 min
+- priorytet: niski
+- **wynik 2026-12-01 (speedbench e95a638, produkcja `inkling.sh` = bin-gem4, `~/qwen-opt/k257/maya-{full,longctx}.json`):** run full (73 prompty × 256, myślenie wł., T=0): mediana 120,4 t/s, średnia geometryczna 125,3, TTFT mediana 26 ms, guard 30/30, dryf strażników 1,5%. longctx TTFT zimny / prefill: 8K 2,33 s / 3 497 t/s, 16K 4,85 s / 3 374, 32K 10,4 s / 3 149, 64K 23,7 s / 2 758, 128K 59,8 s / 2 189; dekod przy 32K / 64K / 128K: 146,8 / 110,4 / 97,2 t/s. **Prośba „cached” (ten sam dokument, inne pytanie) nie użyła cache: 0 tokenów z cache, TTFT jak zimny** → K-269. Porównanie z Frankengine GB10 77,1 t/s: inna karta i silnik, tylko punkt odniesienia.
 
 ### K-264 · Inkling IQ3_S 1M: koszt ekspertów w oknie weryfikacji i ścieżka „po wybraniu” (Maya `IK2_WIN_PICKS`)
 - data: 2026-11-30 ([[maya-ik2-inkling]] v1.1.85 `14fff73`: okno liczy eksperty IQ kernelami jednego tokenu; u nich NVIDIA i IQ2)

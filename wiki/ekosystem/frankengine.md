@@ -36,6 +36,9 @@ status: aktualne
 ## Test u nas
 K-245 (audyt losowania), K-246 (CERT_HEAD), K-247 (szerokość okna), K-248 (DFlash2), K-257 (spark-bench lite).
 
+## Nasz pomiar speedbench (K-257, 2026-12-01)
+Produkcyjna Maya na XTX (Inkling AD-Q4_K, myślenie wł.): mediana 120,4 t/s na 73 promptach, guard 30/30; prefill 128K 2 189 t/s; dekod przy 128K 97,2 t/s. Ponowne zapytanie o ten sam dokument z innym pytaniem nie trafiło w cache (K-269).
+
 ## Powiązane
 - [[linki-2026-11-29]]
 - [[maya-ik2-inkling]]
