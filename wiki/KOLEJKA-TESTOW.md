@@ -40,6 +40,7 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - test: Gemini runda (drzewo `wt-k203` e03e1d4a): dekwant IQ3_S/IQ4_NL raz na kafel do FP16 w LDS, WMMA f32_16x16x16_f16, kafle TM 64/128 przy ubatch ≥512; bramka KLD vs obecna Maya na poziomie szumu (wynik prefillu inny niż bitowo, sumy FP32 w innej kolejności), igła 5/5 przy 512k, potem wypełnienie 133k i 512k
 - zysk: prefill IQ3_S ×2–3 [z K-265 i rachunku sufitu]
 - GPU: 12 min
+- odniesienie (zwiad 2026-12-02): Nib `1b74907` + PR #20 (+6,2–8,5% prefillu przy ubatch 1024 na gfx1100) i Strata 0.1.71 (IQ3_S prompt ×2,7 na NVIDIA); runda Gemini `gem-ink1m` r1 gotowa: `IK2_INK1_PFX` 5f9dc3f, `IK2_INK1_GEXP` 3918756, `IK2_INK1_WIN` b175775
 - priorytet: wysoki
 
 ### K-268 · Maya IQ3_S: okno weryfikacji dla macierzy mieszanych typów (q k v, wyjście, głowica) jak dla AD

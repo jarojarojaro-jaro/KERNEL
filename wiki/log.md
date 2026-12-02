@@ -944,3 +944,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-12-01] test | K-257 speedbench na Mai: 120,4 t/s mediana, guard 30/30, prefill 128K 2189; prefiks dokumentu nie jest używany ponownie → K-269
 ## [2026-12-01] research | Maya v1.1.88: GLM/EXL3/DeepSeek, dla XTX nic; #1272 jako wzór do K-269
 ## [2026-12-01] research | cache: Maya robi migawki tylko na końcu promptu (K-269 przyczyna), K-270 test cache Qwena i zmiany modelu
+## [2026-12-02] zwiad | Strata IQ3_S prompt ×2 i Nib PR #20 potwierdzają K-267; reszta inne karty

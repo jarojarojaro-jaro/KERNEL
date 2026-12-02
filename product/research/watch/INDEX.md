@@ -22,3 +22,4 @@ Raporty dzienne `tools/compwatch/compwatch.py` (timer systemd 06:30, `nice`). Je
 - [2026-11-29](2026-11-29.md): 47 pozycji; top: mw00/project-maya wydanie v1.1.85 (2026-11-29): v1.1.85 (+2 wcześniejszych: v1.1.84, v1.1.83)
 - [2026-11-30](2026-11-30.md): 32 pozycji; top: turbo-tan/tqllm wydanie v1.9.1 (2026-11-30): tqLLM 1.9.1 (+1 wcześniejszych: v1.9.0)
 - [2026-12-01](2026-12-01.md): 55 pozycji; top: turbo-tan/tqllm wydanie v1.9.4 (2026-11-30): tqLLM 1.9.4 (+1 wcześniejszych: v1.9.2)
+- [2026-12-02](2026-12-02.md): 41 pozycji; top: mw00/project-maya wydanie v1.1.90 (2026-12-02): v1.1.90 (+2 wcześniejszych: v1.1.89, v1.1.88)
