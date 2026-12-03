@@ -28,7 +28,7 @@ E1 (2026-10-18): KLD Swift-Q8 do Qwen-Q8 0.0082 wiki / 0.0019 PL (podłoga Q8 0.
 <!-- TABELE:START -->
 ## Wyniki z notatek (5)
 
-Najlepszy wynik na metrykę z pól `wynik` notatek testów (tools/tabele.py, 2026-12-02); pełna tabela: [[najlepsze-wyniki]].
+Najlepszy wynik na metrykę z pól `wynik` notatek testów (tools/tabele.py, 2026-12-03); pełna tabela: [[najlepsze-wyniki]].
 
 | karta | metryka | najlepszy | warunki | data | źródło |
 |---|---|---|---|---|---|
