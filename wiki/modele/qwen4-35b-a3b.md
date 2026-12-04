@@ -35,8 +35,18 @@ karty: rx-7900-xtx
 - Nasze forki (k047, k213, Maya) nie znają `qwen4_moe`. Upstream llama.cpp od b12973 (#33626, `src/models/qwen4exp.cpp`, pamięć hybrydowa z indexerem, `--ple` z #31185).
 - 2026-12-04: worktree `~/wt/llama-b12973` na jaroserverai, build HIP lokalny (`rbuild --local`, serwer buildów nie odpowiadał).
 
+## Draftery (2026-12-04)
+| drafter | skąd | w llama.cpp b12973 | dane twórcy |
+|---|---|---|---|
+| MTP (1 warstwa) | w pierwszym pliku kwantu | `--spec-type draft-mtp --spec-draft-n-max 1..3` | Unsloth: 1,20–1,35×, głębokość 2 domyślna |
+| DFlash2 (RadixArk, 5 warstw GQA, 395 M, blok 8) | `RadixArk/Qwen4-35B-A3B-Dflash2`, 0,79 GB BF16 | `-md … --spec-type draft-dflash2 --spec-draft-n-max 7` | AL 4,35 przy T=1 (6 zbiorów, 2430 wywołań, SGLang, NVFP4, GB300), MT-Bench 2,79 |
+| ngram (`ngram-mod`) | bez pliku | `--spec-type ngram-mod` | dodatek do kodu i powtórek |
+
+- Konwersja DFlash2 na GGUF (`convert_hf_to_gguf.py dflash2 --target-model-dir <config+tokenizer Qwen4>`) pada w b12973: `Qwen4ExpTextModel.set_vocab` woła `super()` bez argumentów, a konwerter DFlash wywołuje ją na obiekcie `DFlashModel` (`TypeError: super(type, obj)`). Obejście: `qwen-opt/k274/conv_dfl2.py` (te same metody z jawnym `TextModel`); wynik `tokenizer.ggml.pre = qwen4`, 81 tensorów, 801 MB.
+- Do celu wystarczą małe pliki z `Qwen/Qwen4-35B-A3B` (config, tokenizer w `tokenizer-compat/`), bez wag.
+
 ## Test u nas
-K-274 (czeka na „tak” JARO po pobraniu).
+K-274: zgoda JARO 2026-12-04 03:28 („lecimy z tym… optymalizujemy dziś”); `test-backend-ops` 14 operacji grafu qwen4exp na ROCm0 zgodne z CPU (GATED_DELTA_NET 94/94, FLASH_ATTN_EXT 4466/4466, MUL_MAT_ID 1099/1099, TOP_K 534/534). Ramiona: `qwen-opt/k274/k274.sh` (fit, base, mtp1–3, dfl2-7, dfl2-3).
 
 ## Inne wydania (HF, 2026-12-04 03:25)
 - Uncensored/abliterated/heretic dla 35B-A3B: brak (są dla innych nazw: „Qwen4-27B”, „Qwen4-Flash-Next”).
