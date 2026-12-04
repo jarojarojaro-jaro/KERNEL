@@ -954,3 +954,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-12-04] wdrożenie | K-269 migawki cache Mai w produkcji (TTFT 128K 60 → 2,8 s, wall bez zmian)
 ## [2026-12-04] test | K-271 cache Qwena na dysk przy zmianie modelu: 79,9 → 8,5 s, md5 identyczne; STOP testów (Qwen 4)
 ## [2026-12-04] model | Qwen4-35B-A3B: wybór kwantu UD-IQ4_XS + engram Q8_0, pobieranie i build b12973, K-274
+## [2026-12-04] zwiad | vLLM Qwen4 day-0, Maya 1.1.93, tintero #62/#64 → [[zwiad-2026-12-04]]
