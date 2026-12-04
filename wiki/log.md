@@ -948,3 +948,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-12-03] zwiad | Maya 1.1.91 kernele RDNA (prefill kafle 64, siatka w LDS) jako wzór do K-267; LinearSpec/SealKV/RIVET na później
 ## [2026-12-01] test | K-270 Qwen cache prefiksu działa (64K TTFT 93 s → 1,0 s), zapis slotu 58k 1,6 s; dziura tylko w Mai (K-269); K-271 cache na dysk przy zmianie modelu
 ## [2026-12-04] research | exl3-fast-quant (Mia): szybsza kwantyzacja EXL3 bit w bit, lekcja metody
+## [2026-12-04] research | colibri 2.3.0: silnik ogólny, Inkling 5090 70,9 t/s; dla XTX nic, lekcje dla Enigmy

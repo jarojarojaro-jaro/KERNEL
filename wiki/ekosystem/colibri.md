@@ -1,7 +1,7 @@
 ---
 typ: ekosystem
 tags: [ekosystem, konkurencja, cache, agent]
-aktualizacja: 2026-11-24
+aktualizacja: 2026-12-04
 zrodlo: ~/KERNEL/product/research/63b-colibri-maya-delta.md:27-32,85-162; https://github.com/JustVugg/colibri (v2.1.0 `704a3f68`, kod `0a5504a1`, 2026-10-31)
 status: aktualne
 ---
@@ -31,6 +31,15 @@ Wiersz rejestru („256k w szybkości 64k = planer + KV f16; `COLI_PREFIX_LOG` d
 - **`LLAMA_SERVER_PREFIX_LOG` na wzór `COLI_PREFIX_LOG`** (przy chybieniu cache: LCP i 16 tokenów tekstu po obu stronach miejsca rozjazdu; 0,5 dnia): w forku `~/praca/llama-duo` (`83d0326`) nie ma tej zmiennej, a K-020 już planuje test „z `LLAMA_SERVER_PREFIX_LOG`” ([[KOLEJKA-TESTOW]]). Kod topki na serwerze jaroserverai nie był sprawdzany.
 - **„Park” krótkiego bocznego zapytania** (zachować tylko wiersze, które ono nadpisze): u nas ten sam problem rozwiązuje kopia całego slotu do `--cache-ram` (E4, `LLAMA_SERVER_CACHE_SHARE_MIN`), drożej, ale działa.
 - **Lekcja procesu:** dobre akcje z raportów giną, gdy wiersz rejestru nie ma właściciela ani daty sprawdzenia. Dwie z trzech tanich akcji (razem < 1 dzień) leżą od 2026-11-05.
+
+## v2.3.0 (2026-12-03, link JARO): delta
+189 PR od v2.2.0 (https://github.com/JustVugg/colibri/releases/tag/v2.3.0). Szybciej na każdym poziomie hierarchii VRAM → RAM → SSD, ale to nadal silnik ogólny: **Inkling-2-Mini na RTX 5090 70,9 t/s** (cały forward w jednym grafie CUDA, było 40,0; z MTP na Vulkanie 86,0), nasza Maya na XTX 161 t/s przy ~1/2 pasma 5090; **Qwen3.8-27B 39,4–57,5 t/s z MTP** na RTX PRO 4000 (672 GB/s), nasz Qwen na XTX 126 t/s. AMD tylko przez Vulkan (Inkling na RX 9060 XT 48,4 t/s). Prefill Inklinga 1 212 t/s (CUDA, było 333).
+Co warte uwagi:
+- Qwen3.6 prefill strojony osobno pod każdą kartę, bit w bit: 16K na RTX PRO 4000 4 156 → 6 887 t/s, L40S 5 552 → 10 889 (#2979–#2998) — ten sam wzór co nasze kafle pod gfx1100.
+- Wczytanie Qwen3.8-27B przez jeden bufor plik → karta: RAM przy starcie 19 → ok. 8 GB — dla Enigmy na PC z 16 GB RAM ważne.
+- Wolumen: 144 z 189 PR od 23 współtwórców — projekt rośnie społecznością, nie jednym autorem.
+- Strumieniowanie ekspertów z RAM/SSD z liczeniem na CPU obok karty (prompt agenta 10K: GLM 116 → 40 s) — dla nas tylko przy modelach większych niż 24 GB.
+Werdykt: dla prędkości XTX nic (jesteśmy 2–3× szybsi na tych samych modelach); lekcje dla produktu Enigma (pamięć przy starcie, strojenie per karta).
 
 ## Powiązane
 - [[project-maya]]
