@@ -21,12 +21,12 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
-### K-270 · Cache promptu w czacie :8080: ten sam test „dokument + nowe pytanie” dla Qwena (llama-server) i zachowanie przy zmianie modelu w llama-swap
-- data: 2026-12-01 (JARO: „cache to mega ważna rzecz do optymalizacji”; K-269 pokazał dziurę w Mai)
-- test: speedbench longctx (32K, 64K, 128K, zimny i „cached”) na `qwen-uncensored.sh`; potem przełączenie modelu w llama-swap (Qwen → Inkling → Qwen) i TTFT tej samej rozmowy po powrocie (dziś zmiana modelu zabija proces, więc cały cache RAM ginie)
-- zysk: wiedza; jeśli Qwen też czyta dokument od nowa albo powrót po zmianie modelu kosztuje pełny prefill → zapis slotu na dysk przy wyładowaniu (`/slots?action=save`, 53k w 2,5 s, [[cache-sesji-na-dysku]])
+### K-271 · llama-swap: cache rozmowy Qwena na dysk przy zmianie modelu i odczyt przy powrocie
+- data: 2026-12-01 (K-270: zapis slotu 58k 1,58 s / 1,9 GB; zimny prefill 58k 74 s; zmiana modelu w llama-swap zabija proces i cały `--cache-ram`)
+- test: hook llama-swap przed zatrzymaniem modelu (`/slots/0?action=save`, `--slot-save-path` na SSD) i po starcie (restore, jeśli plik pasuje do modelu i silnika); pomiar: rozmowa 64k na Qwenie → przełączenie na Inklinga → powrót → TTFT i md5 odpowiedzi vs bez przełączania; uwaga na [[lekcja-restore-stanu-exactness]] (restore ≠ zimny prefill bitowo) i miejsce na dysku (ok. 33 KB na token)
+- zysk: powrót do długiej rozmowy po zmianie modelu 74 s → ok. 3–4 s
 - GPU: 10 min
-- priorytet: wysoki
+- priorytet: wysoki (zgoda JARO 2026-12-01 15:10 „TAK DZIAŁAJ” na plan cache)
 
 ### K-269 · Maya: ponowne użycie wspólnego prefiksu, gdy koniec promptu jest inny (ten sam dokument, nowe pytanie)
 - data: 2026-12-01 (K-257 speedbench longctx: druga prośba z tym samym dokumentem 131k i innym pytaniem: 0 tokenów z cache, TTFT 59,9 s jak zimny; llama-server w tym przypadku czyta tylko ogon)
@@ -232,6 +232,14 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-270 · Cache promptu w czacie :8080: ten sam test „dokument + nowe pytanie” dla Qwena (llama-server) i zachowanie przy zmianie modelu w llama-swap
+- data: 2026-12-01 (JARO: „cache to mega ważna rzecz do optymalizacji”; K-269 pokazał dziurę w Mai)
+- test: speedbench longctx (32K, 64K, 128K, zimny i „cached”) na `qwen-uncensored.sh`; potem przełączenie modelu w llama-swap (Qwen → Inkling → Qwen) i TTFT tej samej rozmowy po powrocie (dziś zmiana modelu zabija proces, więc cały cache RAM ginie)
+- zysk: wiedza; jeśli Qwen też czyta dokument od nowa albo powrót po zmianie modelu kosztuje pełny prefill → zapis slotu na dysk przy wyładowaniu (`/slots?action=save`, 53k w 2,5 s, [[cache-sesji-na-dysku]])
+- GPU: 10 min
+- priorytet: wysoki
+- **wynik 2026-12-01 14:11–14:40 (XTX, `qwen-uncensored.sh` k047 na :18796, `~/qwen-opt/queue/logs/k270-{long,disk}.log`):** speedbench longctx „ten sam dokument, nowe pytanie”: 16K TTFT 19,5–20,9 s zimny → **0,72 s** (17,3–18,6 tys. tok. z cache), 32K 42,0–42,6 → **0,83 s**, 64K 91,8–93,0 → **1,02 s** (69,8–70,8 tys. z cache); 128K nie zdążyło w limicie 820 s. Qwen (llama-server) używa wspólnego prefiksu poprawnie — dziura jest tylko w Mai (K-269). Zapis slotu 58 433 tok.: **1,58 s, plik 1,9 GB**; odtworzenie po restarcie niezmierzone (nowy serwer nie dostał portu, stary jeszcze go trzymał — `down()` za krótko czeka); wcześniej: 53k z SSD w 2,51 s ([[cache-sesji-na-dysku]]). Wniosek: zmiana modelu w llama-swap gubi cache (proces kończy się), a zapis przy wyładowaniu + odczyt przy powrocie kosztowałby ok. 1,6 + 2,5 s zamiast 74 s prefillu 58k.
 
 ### K-257 · spark-bench lite na produkcyjnej Mai: punkt odniesienia z Frankengine/Strata
 - data: 2026-11-29 ([[frankengine]])

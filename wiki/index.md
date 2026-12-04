@@ -90,5 +90,5 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[czeka-na-tak|Plan „czeka na tak”: kilku podagentów naraz tylko po zgodzie JARO]]
 - 2026-11-29 [[inkblot-rse-looper|Inkblot-2-mini („Local RSI”): RL skraca myślenie Inklinga, nie poprawia rozumowania]]
 
-Razem 910 notatek. Wygenerowano 2026-12-03 przez `tools/wiki.py index`.
+Razem 910 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
 <!-- AUTO:END -->

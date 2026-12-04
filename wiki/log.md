@@ -946,3 +946,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-12-01] research | cache: Maya robi migawki tylko na końcu promptu (K-269 przyczyna), K-270 test cache Qwena i zmiany modelu
 ## [2026-12-02] zwiad | Strata IQ3_S prompt ×2 i Nib PR #20 potwierdzają K-267; reszta inne karty
 ## [2026-12-03] zwiad | Maya 1.1.91 kernele RDNA (prefill kafle 64, siatka w LDS) jako wzór do K-267; LinearSpec/SealKV/RIVET na później
+## [2026-12-01] test | K-270 Qwen cache prefiksu działa (64K TTFT 93 s → 1,0 s), zapis slotu 58k 1,6 s; dziura tylko w Mai (K-269); K-271 cache na dysk przy zmianie modelu
