@@ -32,3 +32,8 @@
 - Kolejka gotowa, NIE uruchomiona: `~/qwen-opt/k274/r1.jobs` (sha, fit, base, mtp1–3, prof-base, prof-mtp2, dfl2-7, dfl2-3, sb, fill250k) → `kol pusc ~/qwen-opt/k274/r1.jobs`. Skrypty `~/qwen-opt/k274/k274.sh`, `prof.sh`, srv.sh z akcją `sb`.
 - Gemini runda 1 (gemini-4-neon-medium) skończona 04:40: 5 przełączników w `~/praca/gem-qwen4/src` (gałąź gem-qwen4: LLAMA_QWEN4_PLE_HOST_GATHER, GGML_HIP_FUSE_HC_POST, GGML_HIP_FA_VEC_MASK_SKIP, GGML_HIP_FA_QUANT_VEC_MAX_N, GGML_HIP_FA_WMMA_SPARSE), NIESKOMPILOWANE: `zbuduj.sh qwen4` czeka na plik `~/praca/gem-qwen4/BUILD_OK` (tworzę po kolejce r1). Opis w `RACE.md`.
 - Po włączeniu jaroserverai: (1) dokończ pobieranie jeśli trzeba (`nohup ~/models/qwen4/pobierz2.sh`), (2) `kol pusc r1.jobs --czekaj`, (3) PROFIL.md + POMIAR.md do gem-qwen4, `touch BUILD_OK`, `zbuduj.sh qwen4`, (4) ramiona przełączników Gemini, (5) wyniki do wiki/TOPKI, (6) wyłączenie jaroserverai (JARO 04:26).
+
+## 2026-12-04 16:45: K-274 zakończone na prośbę JARO, jaroserverai wyłączony
+- Topka Qwen4: `~/qwen-opt/topki/xtx/qwen4.sh` → `~/wt/qwen4-topka` (gem-qwen4 27f0008), 108,4 / 108,1 t/s, md5 = upstream.
+- Do wznowienia: `rm ~/praca/gem-qwen4/STOP`, runda 5 (prompt.md gotowy: pragmy fp contract do ciał funkcji), potem A/B fuzji rundy 4 (`~/qwen-opt/k274/gem5.jobs`, baza = md5 25e49f).
+- Nie wdrożone (czeka na JARO): K-271 (slot Qwena na dysk), Qwen4 zamiast Qwen3.8 na :8080.
