@@ -586,6 +586,7 @@ Link od właściciela trafia tu sam (skrzynka, przed turą). Po analizie zamień
 | https://x.com/PeasantSmith/status/2127179251917140400 (panel 2026-11-30); release mw00/project-maya v1.1.86 | 2026-11-30 | 38f1b77 | [[maya-ik2-inkling]] | Maya 1.1.86: głównie Small; poprawka thinking-off nas nie dotyczy; K-264 | IK2_WIN_PICKS dla IQ3_S po pomiarze części |
 | https://x.com/crazyMLguy/status/2127235446745022653 (panel 2026-11-30); hf.co/sensenova/SenseNova-U1.6-8B-MoT | 2026-11-30 | U1.6 (karta HF) | [[sensenova-loop-9b]] | SenseNova U1.6 8B: obrazy, nie LLM; dla silnika nic, dla Enigmy kandydat | czy llama.cpp/ComfyUI uruchomi GGUF Q4_0 na XTX i ile s/obraz |
 | https://x.com/PeasantSmith/status/2127684972299370986?a=yomfnnwyNHvs_7Hkt-w&s=20 (panel 2026-12-01); release mw00/project-maya v1.1.88 | 2026-12-01 | a6ff612 | [[maya-ik2-inkling]] | Maya 1.1.88: GLM, EXL3, DeepSeek; dla XTX/Inklinga nic | reguła #1272 przy K-269 (prefiks) |
+| https://x.com/miaai_lab/status/2128386084098711808 (panel 2026-12-04); github MiaAI-Lab/exl3-fast-quant | 2026-12-04 | v1.1.0 (2026-12-03) | [[exllamav3]] | szybsza konwersja do EXL3 (Viterbi 2,5×), nie inferencja; lekcja metody | czy nasza kwantyzacja AD (llama-quantize) ma podobne wąskie gardło |
 
 ## Zwiad 2026-11-23 (raport product/research/watch/2026-11-23.md)
 

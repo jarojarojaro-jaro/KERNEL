@@ -22,6 +22,9 @@ Dla nas: odniesienie jakości przy długim kontekście; silnik Python/NVIDIA-fir
 - Dla kart NVIDIA 16 GB 15 GB EXL3 mieści się z kontekstem, a UD-Q4_K_XL (17,6 GB) nie; Enigma ma dziś tylko silniki llama.cpp, więc tego użytkownika obsługujemy gorszym kwantem (IQ3/IQ4_XS).
 - Lekcja do naszej bramki KLD: porównujemy zawsze do tej samej referencji; autor sam przyznał, że jego „+4 pkt top-1” to inna referencja — u nas KLD AtomicChat liczony do BF16, a Unsloth do Q8.
 
+## exl3-fast-quant (MiaAI-Lab, 2026-12-03): szybsza kwantyzacja do EXL3, nie szybsza inferencja
+Repo `MiaAI-Lab/exl3-fast-quant` (MIT, łatka na exllamav3): kernel `quantize_tiles` (kodowanie kratowe Viterbiego, 256 kroków na kafel) 1,83–2,47× szybszy i bit w bit (291/291 przypadków), konwersja 2 warstw MoE 587B 22,5 → 11,0 min na 2× RTX PRO 6000. Skąd: (1) tablica krawędzi Viterbiego trzyma tylko K-bitowy indeks gałęzi zamiast 16 bitów (2–8× mniej pamięci, więc więcej kafli naraz i lepsze obłożenie), (2) argmin bez rozgałęzień na `half2` z maską i LOP3, (3) 4 krawędzie na wątek (wspólne wejście, mniej odczytów LDS), (4) pominięcie zapisów, których nikt nie czyta (−25% ruchu), (5) równoległe dekodowanie śladu wstecz, (6) gate i up eksperta z tym samym Hessianem kwantyzowane razem, pętle Pythona zamienione na `bmm`, (7) naprawa wyścigu RNG między GPU i błędu off-by-one w `argmin_cost` (−0,2% MSE). Bramka jak nasza: zapisane wyjście bazowe, porównanie bitowe. Dla nas: tylko lekcja metody (mniejsze dane pośrednie → większe obłożenie; martwe zapisy; grupowanie wspólnych Hessianów), bo nasze pliki to GGUF z `llama-quantize`, a EXL3 na gfx1100 nie używamy.
+
 ## Powiązane
 - [[ik-llama-cpp]]
 - [[tqllm]]
