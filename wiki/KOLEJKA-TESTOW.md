@@ -21,6 +21,20 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-272 · Maya Inkling: krok dekodu idzie z ok. 33% pasma XTX — gdzie ucieka reszta (wzór TensorFold Vulkan ok. 69% na Strix Halo)
+- data: 2026-12-04 ([[linki-2026-12-04]]: 8060S 256 GB/s → 59 t/s bez draftera; XTX 960 GB/s → ok. 106 t/s, krok 9,4 ms)
+- test: CPU najpierw: bajty na token każdej części kroku (eksperci, q k v, wyjście, uwaga, router, normy, głowica) z kształtów i typów wag AD-Q4_K, zestawione z czasami części z bench K158 (plain: eksperci 2,89, uwaga 1,64, q k v 1,76, router 1,65, normy 1,28, wyjście 1,03, głowica 0,58 ms) → GB/s każdej części; potem rocprofv3 jednego kroku (10 min XTX) i runda Gemini na części najdalsze od pasma (fuzja małych kerneli, kafle ekspertów jak TensorFold 128×128 z potokiem)
+- zysk: krok 9,4 → 6–7 ms przy 50% pasma = wall +25–40% [przypuszczam, rachunek]
+- GPU: 10 min (profil), potem rundy
+- priorytet: wysoki
+
+### K-273 · Ora Inkling-2-Mini 2,6 bpw (8,45 GB) dla Enigmy 12 GB: KLD i jakość-mini vs GSQ-RCO IQ3_S i UD-IQ2_XXS
+- data: 2026-12-04 ([[linki-2026-12-04]]: 97,9% średniej oryginału, Unsloth przy tym rozmiarze 95,2%)
+- test: llama.cpp (b12811 jak w Enigmie), KLD 40×512 vs BF16-ref, jakość-mini 290, BFCL wieloturowy z ich listy; dekod na RTX 3060 12 GB (Vast) z DSpark Q8_0
+- wymaga: zgoda JARO na pobranie 8,5 GB (decyzja 2026-11-26 „nie pobieramy nowych modeli do testów”)
+- zysk: model dla 12 GB z wyższą jakością niż dziś
+- priorytet: średni
+
 ### K-271 · llama-swap: cache rozmowy Qwena na dysk przy zmianie modelu i odczyt przy powrocie
 - data: 2026-12-01 (K-270: zapis slotu 58k 1,58 s / 1,9 GB; zimny prefill 58k 74 s; zmiana modelu w llama-swap zabija proces i cały `--cache-ram`)
 - test: hook llama-swap przed zatrzymaniem modelu (`/slots/0?action=save`, `--slot-save-path` na SSD) i po starcie (restore, jeśli plik pasuje do modelu i silnika); pomiar: rozmowa 64k na Qwenie → przełączenie na Inklinga → powrót → TTFT i md5 odpowiedzi vs bez przełączania; uwaga na [[lekcja-restore-stanu-exactness]] (restore ≠ zimny prefill bitowo) i miejsce na dysku (ok. 33 KB na token)

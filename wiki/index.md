@@ -66,7 +66,7 @@ Audyt liczb: [[AUDYT]].
 - [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (136)
 - [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (31)
 - [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (141)
-- [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (104)
+- [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (105)
 - [[ekosystem/_hub|ekosystem]] — Cudze silniki i repozytoria, konkurencja, firmy i ludzie: jedna notatka na podmiot (120)
 - [[produkt/_hub|produkt]] — Enigma: plan produktu, strona, aplikacja, przepisy per klasa VRAM (30)
 - [[narzedzia/_hub|narzedzia]] — Nasze skrypty i narzędzia: pomiar, bramki, kolejka GPU, chmura, wiki (36)
@@ -74,6 +74,8 @@ Audyt liczb: [[AUDYT]].
 
 ## Ostatnio aktualizowane
 
+- 2026-12-04 [[linki-2026-12-04|Linki JARO 2026-12-04: TensorFold Vulkan na Strix Halo wykorzystuje pasmo 2× lepiej niż nasza Maya na XTX]]
+- 2026-12-04 [[colibri|colibri (JustVugg): silnik w czystym C dla dużych MoE]]
 - 2026-12-03 [[zwiad-2026-12-03|Zwiad 2026-12-03: Maya dostała własne kernele RDNA dla ekspertów Inklinga; ich diagnoza prefillu to nasza luka IQ3_S]]
 - 2026-12-02 [[zwiad-2026-12-02|Zwiad 2026-12-02: dwa niezależne źródła potwierdzają, że prefill IQ3_S Inklinga ma ×2–3 do wzięcia; Nib PR #20 dokłada +6–8%]]
 - 2026-12-01 [[zwiad-2026-12-01|Zwiad 2026-12-01: nic do testu na XTX; praca o stanie GDN potwierdza naszą regułę, exllamav3 ma już Inklinga]]
@@ -87,8 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[2026-11-29-wnioski|Zwiad 2026-11-29: wnioski]]
 - 2026-11-29 [[linki-2026-11-29|Linki JARO 2026-11-29: rdna-boosts, ZINC, Ciru, Frankengine, Shifter, SGLang RSI, Cortheon]]
 - 2026-11-29 [[amd-lekcje-2026-11-29|Co z roboty AMD (Ciru, rdna-boosts, ZINC) da się odtworzyć u nas: tok myślenia, liczby, plan]]
-- 2026-11-29 [[czeka-na-tak|Plan „czeka na tak”: kilku podagentów naraz tylko po zgodzie JARO]]
-- 2026-11-29 [[inkblot-rse-looper|Inkblot-2-mini („Local RSI”): RL skraca myślenie Inklinga, nie poprawia rozumowania]]
 
-Razem 910 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
+Razem 911 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
