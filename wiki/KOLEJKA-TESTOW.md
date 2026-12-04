@@ -21,6 +21,11 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-274 · Qwen4-35B-A3B na XTX: upstream llama.cpp b12973, UD-IQ4_XS + tabela n-gramów Q8_0 w RAM
+- **Po co:** nowy Qwen (2026-12-04), według Qwena lepszy od naszego Qwen3.8-27B przy 3B aktywnych; notatka [[qwen4-35b-a3b]].
+- **Plan (każdy krok do 10 min, `GGML_HIP_PM4` nie dotyczy upstreamu):** `test-backend-ops` (GATED_DELTA_NET, SSM_CONV, FA, GET_ROWS), smoke `llama-cli` 64 tokeny, `llama-bench` tg128/pp2048 bez i z `--spec-type draft-mtp --spec-draft-n-max 2`, maksymalny kontekst z KV q4_0 (start 524288, potem 1048576) i szczyt VRAM, wall z `srv.sh`.
+- **Warunek:** pobranie (`~/models/qwen4/pobierz.log` ALL_DONE) i build (`~/wt/llama-b12973/build-hip/bin/llama-server`); karta tylko po „tak” JARO.
+
 ### K-272 · Maya Inkling: krok dekodu idzie z ok. 33% pasma XTX — gdzie ucieka reszta (wzór TensorFold Vulkan ok. 69% na Strix Halo)
 - data: 2026-12-04 ([[linki-2026-12-04]]: 8060S 256 GB/s → 59 t/s bez draftera; XTX 960 GB/s → ok. 106 t/s, krok 9,4 ms)
 - test: CPU najpierw: bajty na token każdej części kroku (eksperci, q k v, wyjście, uwaga, router, normy, głowica) z kształtów i typów wag AD-Q4_K, zestawione z czasami części z bench K158 (plain: eksperci 2,89, uwaga 1,64, q k v 1,76, router 1,65, normy 1,28, wyjście 1,03, głowica 0,58 ms) → GB/s każdej części; potem rocprofv3 jednego kroku (10 min XTX) i runda Gemini na części najdalsze od pasma (fuzja małych kerneli, kafle ekspertów jak TensorFold 128×128 z potokiem)

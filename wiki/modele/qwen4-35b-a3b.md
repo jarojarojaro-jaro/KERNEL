@@ -1,0 +1,43 @@
+---
+typ: model
+tags: [modele, moe, qwen, qwen4]
+aktualizacja: 2026-12-04
+zrodlo: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (README, engram/README.md); https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json; https://unsloth.ai/docs/models/qwen4; ggml-org/llama.cpp#33626 (b12973)
+status: do-sprawdzenia
+model: qwen4-35b-a3b
+rozmiar: 35B-A3B (+20B tabela n-gramów, +2B MTP)
+kwant: UD-IQ4_XS + engram Q8_0
+karty: rx-7900-xtx
+---
+# Qwen4-35B-A3B (premiera 2026-12-04, Apache 2.0)
+
+**MoE 35B z 3B aktywnymi, hybryda Gated DeltaNet i rzadkiej uwagi QSA, natywny kontekst 1M i tabela n-gramów 20B w RAM; na XTX bierzemy UD-IQ4_XS + tabelę Q8_0 (JARO 2026-12-04: „jaki pobieramy do nas”).**
+
+## Architektura (config.json)
+- 40 warstw: 10 × (3 × Gated DeltaNet → MoE, 1 × Qwen Sparse Attention → MoE); hidden 2048.
+- QSA: 16 głów Q, 2 KV, head_dim 256, RoPE 64 wymiary; indexer MQA 4 głowy Q + 1 klucz, wymiar 128, budżet 2048 tokenów (512 bloków, kompresja 4).
+- MoE: 256 ekspertów, 8 + 1 wspólny, wymiar eksperta 512.
+- Hyper-connections (gated residual): 4 gałęzie, rank 256.
+- Tabela n-gramów (engram/PLE): 10 M bigramów i trigramów na warstwie 2, `per_layer_token_embd` 128 × 160 003 584 = 20,5 mld wartości; lookup, więc siedzi w RAM (`-ot per_layer_token_embd=CPU`) bez kosztu VRAM.
+- MTP: 1 warstwa w pierwszym pliku każdego kwantu (0,49–1,72 GB), ładowana tylko z `--spec-type draft-mtp`; Unsloth: 1,20–1,35× (A100 216–219 t/s przy głębokości 2 vs 195–196 przy 1).
+
+## Wybór kwantu na XTX 24 GB
+| plik | GB | gdzie | po co |
+|---|---|---|---|
+| `UD-IQ4_XS/…-00001-of-00002.gguf` | 20,52 | VRAM | wagi + MTP |
+| `engram/…-engram-Q8_0.gguf_file` (`--ple`) | 21,76 | RAM (60 GB wolne) | tabela n-gramów, RMSE 0,0053 vs 0,0758 dla IQ4_NL z pakietu |
+| `mmproj-F16.gguf` | 0,90 | VRAM | obraz |
+
+- UD-Q4_K_XL (nasz wybór dla Qwen3.8) ma 24,72 GB pierwszego pliku: nie mieści się z kontekstem; UD-Q4_K_S 22,66 GB zostawia ok. 2 GB na KV. Unsloth też zaczyna od UD-IQ4_XS na 24 GB.
+- KV: tylko 10 warstw QSA, 2 × 2 × 256 wartości na token i warstwę → ok. 5,8 KB/token w q4_0, 1M ≈ 5,9 GB (przypuszczam, bez cache indexera). Obok 20,5 GB wag zostaje ok. 4,5 GB, więc pełny 1M raczej nie wejdzie; realnie 500–700 tys. (przypuszczam, do pomiaru).
+
+## Silnik
+- Nasze forki (k047, k213, Maya) nie znają `qwen4_moe`. Upstream llama.cpp od b12973 (#33626, `src/models/qwen4exp.cpp`, pamięć hybrydowa z indexerem, `--ple` z #31185).
+- 2026-12-04: worktree `~/wt/llama-b12973` na jaroserverai, build HIP lokalny (`rbuild --local`, serwer buildów nie odpowiadał).
+
+## Test u nas
+K-274 (czeka na „tak” JARO po pobraniu).
+
+## Na później
+- Porównanie jakości z Qwen3.8-27B (nasz flagowy), gdy Qwen opublikuje benchmarki; Qwen twierdzi, że 35B-A3B przebija dense 3.8-27B.
+- Port do naszego forka (spekulacja, cache) dopiero po zmierzeniu upstreamu.

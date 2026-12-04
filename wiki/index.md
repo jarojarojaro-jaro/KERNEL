@@ -57,7 +57,7 @@ Audyt liczb: [[AUDYT]].
 ## Kategorie
 
 - [[decyzje/_hub|decyzje]] — Decyzje i korekty właściciela: wiążą i mają pierwszeństwo przed resztą wiki (48)
-- [[modele/_hub|modele]] — Jedna notatka na model (też drafter, kwant): rozmiar, kwant, gdzie działa, najlepsze wyniki (30)
+- [[modele/_hub|modele]] — Jedna notatka na model (też drafter, kwant): rozmiar, kwant, gdzie działa, najlepsze wyniki (31)
 - [[llm/_hub|llm]] — Trening, dostrajanie, edycje wag i jakość modeli (poza optymalizacją silnika) (12)
 - [[karty/_hub|karty]] — Jedna notatka na kartę, maszynę albo dostawcę chmury: parametry, sufity, stan, najlepsze wyniki (21)
 - [[stos/_hub|stos]] — Nasz fork llama.cpp i gałęzie, ROCm/HIP/PM4/KFD, CUDA, sterowniki i architektury (41)
@@ -75,6 +75,7 @@ Audyt liczb: [[AUDYT]].
 ## Ostatnio aktualizowane
 
 - 2026-12-04 [[linki-2026-12-04|Linki JARO 2026-12-04: TensorFold Vulkan na Strix Halo wykorzystuje pasmo 2× lepiej niż nasza Maya na XTX]]
+- 2026-12-04 [[qwen4-35b-a3b|Qwen4-35B-A3B (premiera 2026-12-04, Apache 2.0)]]
 - 2026-12-04 [[colibri|colibri (JustVugg): silnik w czystym C dla dużych MoE]]
 - 2026-12-03 [[zwiad-2026-12-03|Zwiad 2026-12-03: Maya dostała własne kernele RDNA dla ekspertów Inklinga; ich diagnoza prefillu to nasza luka IQ3_S]]
 - 2026-12-02 [[zwiad-2026-12-02|Zwiad 2026-12-02: dwa niezależne źródła potwierdzają, że prefill IQ3_S Inklinga ma ×2–3 do wzięcia; Nib PR #20 dokłada +6–8%]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[llama-swap-8080|Czat :8080 na jaroserverai = llama-swap v277: pięć modeli XTX, jeden w VRAM naraz]]
 - 2026-11-29 [[2026-11-29-wnioski|Zwiad 2026-11-29: wnioski]]
 - 2026-11-29 [[linki-2026-11-29|Linki JARO 2026-11-29: rdna-boosts, ZINC, Ciru, Frankengine, Shifter, SGLang RSI, Cortheon]]
-- 2026-11-29 [[amd-lekcje-2026-11-29|Co z roboty AMD (Ciru, rdna-boosts, ZINC) da się odtworzyć u nas: tok myślenia, liczby, plan]]
 
-Razem 911 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
+Razem 912 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
