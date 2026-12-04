@@ -63,7 +63,7 @@ Audyt liczb: [[AUDYT]].
 - [[stos/_hub|stos]] — Nasz fork llama.cpp i gałęzie, ROCm/HIP/PM4/KFD, CUDA, sterowniki i architektury (41)
 - [[platformy/_hub|platformy]] — Playbook na dzień, w którym dostajemy sprzęt: build, sufit pasma, kolejność optymalizacji, testy, pułapki (14)
 - [[optymalizacje/_hub|optymalizacje]] — Jedna notatka na technikę, kernel albo łatkę: werdykt (przyjete, odrzucone, w-toku), zysk, dowód (99)
-- [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (136)
+- [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (137)
 - [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (31)
 - [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (142)
 - [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (106)
@@ -74,6 +74,7 @@ Audyt liczb: [[AUDYT]].
 
 ## Ostatnio aktualizowane
 
+- 2026-12-04 [[2026-12-04-k274-qwen4-xtx|K-274: Qwen4-35B-A3B na XTX — upstream llama.cpp b12973, MTP2 101,8 t/s, rundy Gemini]]
 - 2026-12-04 [[zwiad-2026-12-04|Zwiad 2026-12-04: vLLM mówi to samo co nasz rachunek dla Qwen4: przy 3B aktywnych krok dekodu zjada narzut, nie wagi]]
 - 2026-12-04 [[linki-2026-12-04|Linki JARO 2026-12-04: TensorFold Vulkan na Strix Halo wykorzystuje pasmo 2× lepiej niż nasza Maya na XTX]]
 - 2026-12-04 [[qwen4-35b-a3b|Qwen4-35B-A3B (premiera 2026-12-04, Apache 2.0)]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-30 [[looped-qwen38|Looped Qwen3.8-27B: adapter 240 MB powtarza warstwy 24–39, myślenie krótsze o połowę]]
 - 2026-11-30 [[lekcja-wyglad-reactor-panel|Lekcja: wygląd widżetu w panelu = styl panelu plus kolor, który niesie informację]]
 - 2026-11-29 [[2026-11-29-k258-split-gx|K-258: podział uwagi Mai to nie dźwignia; Gemini EXP+VOPT+RMOE+VRAM +5,5% wall T=0, ale −2,4% po polsku (2026-11-29)]]
-- 2026-11-29 [[llama-swap-8080|Czat :8080 na jaroserverai = llama-swap v277: pięć modeli XTX, jeden w VRAM naraz]]
 
-Razem 914 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
+Razem 915 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
