@@ -35,13 +35,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - zysk: model dla 12 GB z wyższą jakością niż dziś
 - priorytet: średni
 
-### K-271 · llama-swap: cache rozmowy Qwena na dysk przy zmianie modelu i odczyt przy powrocie
-- data: 2026-12-01 (K-270: zapis slotu 58k 1,58 s / 1,9 GB; zimny prefill 58k 74 s; zmiana modelu w llama-swap zabija proces i cały `--cache-ram`)
-- test: hook llama-swap przed zatrzymaniem modelu (`/slots/0?action=save`, `--slot-save-path` na SSD) i po starcie (restore, jeśli plik pasuje do modelu i silnika); pomiar: rozmowa 64k na Qwenie → przełączenie na Inklinga → powrót → TTFT i md5 odpowiedzi vs bez przełączania; uwaga na [[lekcja-restore-stanu-exactness]] (restore ≠ zimny prefill bitowo) i miejsce na dysku (ok. 33 KB na token)
-- zysk: powrót do długiej rozmowy po zmianie modelu 74 s → ok. 3–4 s
-- GPU: 10 min
-- priorytet: wysoki (zgoda JARO 2026-12-01 15:10 „TAK DZIAŁAJ” na plan cache)
-
 ### K-267 · Maya: prefill ekspertów IQ (IQ3_S) kaflem WMMA FP16 jak Nib `TileGemmMoeIqF16`
 - data: 2026-12-01 (K-265: Nib dokładny 2 846 t/s vs Maya 905 t/s przy wypełnieniu 133k, ten sam plik IQ3_S, ×3,14)
 - test: Gemini runda (drzewo `wt-k203` e03e1d4a): dekwant IQ3_S/IQ4_NL raz na kafel do FP16 w LDS, WMMA f32_16x16x16_f16, kafle TM 64/128 przy ubatch ≥512; bramka KLD vs obecna Maya na poziomie szumu (wynik prefillu inny niż bitowo, sumy FP32 w innej kolejności), igła 5/5 przy 512k, potem wypełnienie 133k i 512k
@@ -239,6 +232,14 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-271 · llama-swap: cache rozmowy Qwena na dysk przy zmianie modelu i odczyt przy powrocie
+- data: 2026-12-01 (K-270: zapis slotu 58k 1,58 s / 1,9 GB; zimny prefill 58k 74 s; zmiana modelu w llama-swap zabija proces i cały `--cache-ram`)
+- test: hook llama-swap przed zatrzymaniem modelu (`/slots/0?action=save`, `--slot-save-path` na SSD) i po starcie (restore, jeśli plik pasuje do modelu i silnika); pomiar: rozmowa 64k na Qwenie → przełączenie na Inklinga → powrót → TTFT i md5 odpowiedzi vs bez przełączania; uwaga na [[lekcja-restore-stanu-exactness]] (restore ≠ zimny prefill bitowo) i miejsce na dysku (ok. 33 KB na token)
+- zysk: powrót do długiej rozmowy po zmianie modelu 74 s → ok. 3–4 s
+- GPU: 10 min
+- priorytet: wysoki (zgoda JARO 2026-12-01 15:10 „TAK DZIAŁAJ” na plan cache)
+- **wynik 2026-12-04 01:54–02:10 (XTX, testowy llama-swap na 18798, skrypty `~/qwen-opt/tools/slot-park.sh` jako `cmdStop` i `slot-resume.sh` jako opakowanie `cmd`, `~/qwen-opt/k271/res.txt`):** rozmowa 58 370 tok. na Qwenie → krótkie pytanie do Inklinga (Qwen wyładowany) → ten sam dokument z nowym pytaniem na Qwenie: **bez hooka 79,9 s do pierwszego tokenu (pełny prefill), z hookiem 8,5 s (z wczytaniem modelu), 57 854 tokenów z cache**, md5 odpowiedzi identyczne w obu ramionach (9b41b142). Zapis slotu przy wyładowaniu 2,7–3,3 s (2,26 GB), odczyt 0,40 s. Pierwsze podejście przegrało o port 18797 (zajęty przez reactor_api; test llama-swap przeniesiony na 18798, także `swaptest.py`) i o `/slots` bez długości slotu (poprawione: park, gdy długości nie ma). **Do wdrożenia** w `~/qwen-opt/swap/config.yaml` (qwen3.8-27b, qwen3.8-27b-ud, bonsai) — wstrzymane: JARO 2026-12-04 03:12 „zatrzymaj wszystkie testy” (premiera Qwen 4).
 
 ### K-269 · Maya: ponowne użycie wspólnego prefiksu, gdy koniec promptu jest inny (ten sam dokument, nowe pytanie)
 - data: 2026-12-01 (K-257 speedbench longctx: druga prośba z tym samym dokumentem 131k i innym pytaniem: 0 tokenów z cache, TTFT 59,9 s jak zimny; llama-server w tym przypadku czyta tylko ogon)

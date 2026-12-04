@@ -17,3 +17,10 @@
 - K-269: kod `~/praca/k269/src` (gałąź k269, 0a92ea5, `IK2_SNAP_EVERY`), build `~/k134/wt-k269` → `~/k134/bin-k269` (stan nieznany: proces omp padł w trakcie). Test: speedbench longctx na Mai z `IK2_SNAP_EVERY=4096` vs prod, TTFT „cached” i prefill t/s.
 - gem-ink1m r1 gotowa (5f9dc3f PFX, 3918756 GEXP, b175775 WIN): `zbuduj.sh ink1m`, test K-267/K-268 jak w RACE.md.
 - REACTOR: tokeny z cache z llama-swap `/api/metrics/activity` (sprawdzić format przy działającym :8080).
+
+## 2026-12-04 03:12: STOP wszystkich testów (JARO: premiera Qwen 4)
+- Zatrzymane: kolejka (run-jobs), K-269b (Inkling 1M z migawkami: `~/k134/bin-k269b` zbudowany, `exact` przerwany po zimnym pomiarze 66,3 s / md5 246703e7, `longctx` nie ruszył), Gemini `gem-ink1m-r2` (naprawa illegal memory access w `IK2_INK1_WIN`; plik STOP w `~/praca/gem-ink1m`).
+- Czat :8080 przywrócony (qwen3.8-27b ready). Pliki slotów usunięte (`~/qwen-opt/slots`).
+- Gotowe i wdrożone dziś: K-269 (migawki Mai, `maya-atomic.json` → bin-k269 + `IK2_SNAP_EVERY=4096`).
+- Gotowe, niewdrożone: K-271 (slot-park/slot-resume w llama-swap: powrót do rozmowy 58k po zmianie modelu 79,9 → 8,5 s, md5 identyczne) — wdrożyć w config.yaml po decyzji.
+- Do dokończenia: K-269b (Inkling 1M), gem-ink1m r2 → pomiar K-267/K-268, K-272 (pasmo kroku Inklinga), K-273 (Ora, czeka na zgodę na pobranie), REACTOR pole tokenów z cache dla llama-server.
