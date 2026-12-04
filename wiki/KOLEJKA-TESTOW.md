@@ -49,6 +49,7 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - GPU: 10 min
 - priorytet: wysoki (użycie JARO z omp: długie konteksty, poprawki ostatniej wiadomości)
 
+- **wynik 2026-12-04 01:34–01:42 (XTX, `~/k134/bin-k269` = bin-gem4 + K-269 0a92ea5, `IK2_SNAP_EVERY=4096`, 16 migawek; `~/qwen-opt/k269/`, `~/qwen-opt/queue/logs/k269-*.log`):** dokument 65k: pytanie 2 na świeżym serwerze 25,7 s, md5 164b25c6; po pytaniu 1 to samo pytanie 2: **2,63 s, 61 440 tokenów z cache, md5 164b25c6 (identyczne)**. speedbench longctx „ten sam dokument, inne pytanie”: TTFT 8K 2,34 → 1,24 s, 16K 4,90 → 1,39, 32K 10,5 → 0,84, 64K 23,9 → 1,85, **128K 60,2 → 2,77 s** (126 976 tok. z cache); bez migawek (K-257) „cached” = zimny. Prefill zimny bez zmian: 128K 2 173 vs 2 189 t/s (−0,7%, szum), 8K 3 483 vs 3 497. Następnie: wall ABBA prod vs snap (bramka md5 dekodu), wdrożenie do `maya-atomic.json`.
 ### K-267 · Maya: prefill ekspertów IQ (IQ3_S) kaflem WMMA FP16 jak Nib `TileGemmMoeIqF16`
 - data: 2026-12-01 (K-265: Nib dokładny 2 846 t/s vs Maya 905 t/s przy wypełnieniu 133k, ten sam plik IQ3_S, ×3,14)
 - test: Gemini runda (drzewo `wt-k203` e03e1d4a): dekwant IQ3_S/IQ4_NL raz na kafel do FP16 w LDS, WMMA f32_16x16x16_f16, kafle TM 64/128 przy ubatch ≥512; bramka KLD vs obecna Maya na poziomie szumu (wynik prefillu inny niż bitowo, sumy FP32 w innej kolejności), igła 5/5 przy 512k, potem wypełnienie 133k i 512k
