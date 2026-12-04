@@ -65,7 +65,7 @@ Audyt liczb: [[AUDYT]].
 - [[optymalizacje/_hub|optymalizacje]] — Jedna notatka na technikę, kernel albo łatkę: werdykt (przyjete, odrzucone, w-toku), zysk, dowód (99)
 - [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (136)
 - [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (31)
-- [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (141)
+- [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (142)
 - [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (105)
 - [[ekosystem/_hub|ekosystem]] — Cudze silniki i repozytoria, konkurencja, firmy i ludzie: jedna notatka na podmiot (120)
 - [[produkt/_hub|produkt]] — Enigma: plan produktu, strona, aplikacja, przepisy per klasa VRAM (30)
@@ -76,6 +76,7 @@ Audyt liczb: [[AUDYT]].
 
 - 2026-12-04 [[linki-2026-12-04|Linki JARO 2026-12-04: TensorFold Vulkan na Strix Halo wykorzystuje pasmo 2× lepiej niż nasza Maya na XTX]]
 - 2026-12-04 [[qwen4-35b-a3b|Qwen4-35B-A3B (premiera 2026-12-04, Apache 2.0)]]
+- 2026-12-04 [[lekcja-najpierw-odpowiedz-potem-akcja|Najpierw odpowiedź JARO, potem długa akcja]]
 - 2026-12-04 [[colibri|colibri (JustVugg): silnik w czystym C dla dużych MoE]]
 - 2026-12-03 [[zwiad-2026-12-03|Zwiad 2026-12-03: Maya dostała własne kernele RDNA dla ekspertów Inklinga; ich diagnoza prefillu to nasza luka IQ3_S]]
 - 2026-12-02 [[zwiad-2026-12-02|Zwiad 2026-12-02: dwa niezależne źródła potwierdzają, że prefill IQ3_S Inklinga ma ×2–3 do wzięcia; Nib PR #20 dokłada +6–8%]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-29 [[2026-11-29-k258-split-gx|K-258: podział uwagi Mai to nie dźwignia; Gemini EXP+VOPT+RMOE+VRAM +5,5% wall T=0, ale −2,4% po polsku (2026-11-29)]]
 - 2026-11-29 [[llama-swap-8080|Czat :8080 na jaroserverai = llama-swap v277: pięć modeli XTX, jeden w VRAM naraz]]
 - 2026-11-29 [[2026-11-29-wnioski|Zwiad 2026-11-29: wnioski]]
-- 2026-11-29 [[linki-2026-11-29|Linki JARO 2026-11-29: rdna-boosts, ZINC, Ciru, Frankengine, Shifter, SGLang RSI, Cortheon]]
 
-Razem 912 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
+Razem 913 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
