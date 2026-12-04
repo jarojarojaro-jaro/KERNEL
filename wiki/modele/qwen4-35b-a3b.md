@@ -38,6 +38,13 @@ karty: rx-7900-xtx
 ## Test u nas
 K-274 (czeka na „tak” JARO po pobraniu).
 
+## Inne wydania (HF, 2026-12-04 03:25)
+- Uncensored/abliterated/heretic dla 35B-A3B: brak (są dla innych nazw: „Qwen4-27B”, „Qwen4-Flash-Next”).
+- `ggml-org/Qwen4-35B-A3B-GGUF`: Q4_K_M 36,0 GB (z tabelą), Q6_K, Q8_0, BF16, osobne MTP (Q4_K_M 1,29 GB, Q8_0 2,02 GB).
+- MLX (mlx-community, unsloth), NVFP4 (RadixArk), LiteRT.
+- `RadixArk/Qwen4-35B-A3B-Dflash2`: drafter DFlash2, 5 warstw GQA, 395 M parametrów, okno 2048, weryfikacja 8 tokenów; tylko SGLang.
+
 ## Na później
+- Uncensored 35B-A3B w GGUF: sprawdzać w zwiadzie; pobranie tylko po zgodzie JARO.
 - Porównanie jakości z Qwen3.8-27B (nasz flagowy), gdy Qwen opublikuje benchmarki; Qwen twierdzi, że 35B-A3B przebija dense 3.8-27B.
 - Port do naszego forka (spekulacja, cache) dopiero po zmierzeniu upstreamu.
