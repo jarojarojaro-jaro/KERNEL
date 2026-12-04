@@ -951,3 +951,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-12-04] research | colibri 2.3.0: silnik ogólny, Inkling 5090 70,9 t/s; dla XTX nic, lekcje dla Enigmy
 ## [2026-12-04] research | linki: TensorFold Vulkan (Strix 2× lepsze pasmo → K-272), Myelin, AsmEvo, Ora Inkling 8,45 GB (→ K-273)
 ## [2026-12-04] test | K-269 migawki w Mai: dokument 128K z nowym pytaniem TTFT 60,2 → 2,8 s, md5 identyczne, prefill bez zmian; WIN z gem-ink1m r1 = illegal memory access (stop na GPU, runda 2 naprawcza)
+## [2026-12-04] wdrożenie | K-269 migawki cache Mai w produkcji (TTFT 128K 60 → 2,8 s, wall bez zmian)

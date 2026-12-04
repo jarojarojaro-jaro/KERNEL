@@ -134,6 +134,11 @@ class MayaLog:
         return self._last().get("prompt_tokens")
 
     @property
+    def last_cached(self):
+        """Prompt tokens of the last request the conversation cache already held (Maya's `reused`)."""
+        return self._last().get("reused")
+
+    @property
     def last_eval(self):
         return self._last().get("decode_tok_s")
 
@@ -268,6 +273,7 @@ class Reactor:
                     "eta": r1(log.eta_left()), "n_gen": log.n_generated(),
                     "last_prompt": r1(log.last_prompt), "last_prompt_n": log.last_prompt_n,
                     "last_prompt_est": bool(log.last_prompt_est),
+                    "last_cached": getattr(log, "last_cached", None),
                     "last_eval": r1(log.last_eval), "tok_peak": r1(s.h["tok"].peak())},
             "gpu_procs": [[v, pid, comm] for v, pid, comm in p.gpu[:5]],
             "top": [[r1(cpu), rss, pid, comm] for cpu, rss, pid, comm in p.top[:6]],

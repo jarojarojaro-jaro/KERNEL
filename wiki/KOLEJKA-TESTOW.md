@@ -42,14 +42,6 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 - GPU: 10 min
 - priorytet: wysoki (zgoda JARO 2026-12-01 15:10 „TAK DZIAŁAJ” na plan cache)
 
-### K-269 · Maya: ponowne użycie wspólnego prefiksu, gdy koniec promptu jest inny (ten sam dokument, nowe pytanie)
-- data: 2026-12-01 (K-257 speedbench longctx: druga prośba z tym samym dokumentem 131k i innym pytaniem: 0 tokenów z cache, TTFT 59,9 s jak zimny; llama-server w tym przypadku czyta tylko ogon)
-- test: najpierw kod `serve/server.py` i `ik2_main.cu` (cache rozmowy: czy dopasowuje tylko kontynuację całej rozmowy), CPU; potem ten sam test speedbench longctx 32K/128K na :18796 po poprawce, TTFT cached i md5 odpowiedzi vs zimny start
-- zysk: TTFT ponownego zapytania o długi dokument 60 s → kilka s (agent, który zmienia ostatnią wiadomość albo system prompt pod koniec)
-- GPU: 10 min
-- priorytet: wysoki (użycie JARO z omp: długie konteksty, poprawki ostatniej wiadomości)
-
-- **wynik 2026-12-04 01:34–01:42 (XTX, `~/k134/bin-k269` = bin-gem4 + K-269 0a92ea5, `IK2_SNAP_EVERY=4096`, 16 migawek; `~/qwen-opt/k269/`, `~/qwen-opt/queue/logs/k269-*.log`):** dokument 65k: pytanie 2 na świeżym serwerze 25,7 s, md5 164b25c6; po pytaniu 1 to samo pytanie 2: **2,63 s, 61 440 tokenów z cache, md5 164b25c6 (identyczne)**. speedbench longctx „ten sam dokument, inne pytanie”: TTFT 8K 2,34 → 1,24 s, 16K 4,90 → 1,39, 32K 10,5 → 0,84, 64K 23,9 → 1,85, **128K 60,2 → 2,77 s** (126 976 tok. z cache); bez migawek (K-257) „cached” = zimny. Prefill zimny bez zmian: 128K 2 173 vs 2 189 t/s (−0,7%, szum), 8K 3 483 vs 3 497. Następnie: wall ABBA prod vs snap (bramka md5 dekodu), wdrożenie do `maya-atomic.json`.
 ### K-267 · Maya: prefill ekspertów IQ (IQ3_S) kaflem WMMA FP16 jak Nib `TileGemmMoeIqF16`
 - data: 2026-12-01 (K-265: Nib dokładny 2 846 t/s vs Maya 905 t/s przy wypełnieniu 133k, ten sam plik IQ3_S, ×3,14)
 - test: Gemini runda (drzewo `wt-k203` e03e1d4a): dekwant IQ3_S/IQ4_NL raz na kafel do FP16 w LDS, WMMA f32_16x16x16_f16, kafle TM 64/128 przy ubatch ≥512; bramka KLD vs obecna Maya na poziomie szumu (wynik prefillu inny niż bitowo, sumy FP32 w innej kolejności), igła 5/5 przy 512k, potem wypełnienie 133k i 512k
@@ -247,6 +239,16 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 (pusto)
 
 ## Zrobione
+
+### K-269 · Maya: ponowne użycie wspólnego prefiksu, gdy koniec promptu jest inny (ten sam dokument, nowe pytanie)
+- data: 2026-12-01 (K-257 speedbench longctx: druga prośba z tym samym dokumentem 131k i innym pytaniem: 0 tokenów z cache, TTFT 59,9 s jak zimny; llama-server w tym przypadku czyta tylko ogon)
+- test: najpierw kod `serve/server.py` i `ik2_main.cu` (cache rozmowy: czy dopasowuje tylko kontynuację całej rozmowy), CPU; potem ten sam test speedbench longctx 32K/128K na :18796 po poprawce, TTFT cached i md5 odpowiedzi vs zimny start
+- zysk: TTFT ponownego zapytania o długi dokument 60 s → kilka s (agent, który zmienia ostatnią wiadomość albo system prompt pod koniec)
+- GPU: 10 min
+- priorytet: wysoki (użycie JARO z omp: długie konteksty, poprawki ostatniej wiadomości)
+
+- **wynik 2026-12-04 01:34–01:42 (XTX, `~/k134/bin-k269` = bin-gem4 + K-269 0a92ea5, `IK2_SNAP_EVERY=4096`, 16 migawek; `~/qwen-opt/k269/`, `~/qwen-opt/queue/logs/k269-*.log`):** dokument 65k: pytanie 2 na świeżym serwerze 25,7 s, md5 164b25c6; po pytaniu 1 to samo pytanie 2: **2,63 s, 61 440 tokenów z cache, md5 164b25c6 (identyczne)**. speedbench longctx „ten sam dokument, inne pytanie”: TTFT 8K 2,34 → 1,24 s, 16K 4,90 → 1,39, 32K 10,5 → 0,84, 64K 23,9 → 1,85, **128K 60,2 → 2,77 s** (126 976 tok. z cache); bez migawek (K-257) „cached” = zimny. Prefill zimny bez zmian: 128K 2 173 vs 2 189 t/s (−0,7%, szum), 8K 3 483 vs 3 497. Następnie: wall ABBA prod vs snap (bramka md5 dekodu), wdrożenie do `maya-atomic.json`.
+- **bramka 2026-12-04 (wall ABBA prod/snap/snap/prod, `~/k134/k247/wall.txt`):** 160,0–161,1 / 156,5–156,7 vs 161,1–161,2 / 156,7, md5 T=0 identyczne → **wdrożone** (`maya-atomic.json`: exe bin-k269, `IK2_SNAP_EVERY=4096`). Do zrobienia: to samo dla Inklinga 1M (drzewo wt-k203).
 
 ### K-270 · Cache promptu w czacie :8080: ten sam test „dokument + nowe pytanie” dla Qwena (llama-server) i zachowanie przy zmianie modelu w llama-swap
 - data: 2026-12-01 (JARO: „cache to mega ważna rzecz do optymalizacji”; K-269 pokazał dziurę w Mai)
