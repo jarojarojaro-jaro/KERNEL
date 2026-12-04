@@ -19,9 +19,10 @@ Lekcje procesowe (z korekt użytkownika) mają prefiks `proces-`.
 Wróć: [[index|Strona główna]]. Lista niżej jest generowana przez `python3 tools/wiki.py index`; nie edytuj jej ręcznie.
 
 <!-- AUTO:START -->
-## Notatki (143)
+## Notatki (144)
 
 - [[lekcja-oom-ub2048|-ub 2048 przy ctx 204800 kończy się OOM]] — Większy micro-batch daje +3% prefillu w llama-bench, ale serwer z kontekstem 204800 przekracza 24.5 GB VRAM przy pierwszym długim prompcie; zostajemy przy ub 512.
+- [[lekcja-pragma-fp-contract-zasieg|`#pragma clang fp contract(off)` przed funkcją działa do końca pliku, a w nagłówku — wszędzie]] — Runda 4 Gemini (Qwen4) dodała `#pragma clang fp contract(off)` na poziomie pliku w `ggml-cuda/common.cuh` (2×) oraz w dsv4-hc.cu, norm.cu i unary.cu; build bez żadnych zmiennych dał md5 T=0 `9c823c…` zamiast upstreamowego `25e49f…`, a wszystkie ramiona A/B rundy 4 trzeba było odrzucić, bo baza się przesunęła.
 - [[lekcja-cache-ram-za-maly|`--cache-ram 16384` za mały: 74% prefillu agenta to ponowne czytanie]] — Analiza 704 żądań z `~/qwen-opt/logs/server-*.log` (2026-11-05): z 4753 s prefillu 3536 s (74%) to 38 tur, w których prompt ≥ 20k był czytany od zera lub od ≤ 8k; najgorsze tury trwały 150–200 s.
 - [[lekcja-tmp-po-restarcie|`/tmp` znika przy restarcie: wyniki trzymać poza nim]] — Restarty serwera 2026-10-18 czyszczą `/tmp`: `/tmp/bxv/summary.txt` i `/tmp/bxd/*` (walidacja bit-exact) zniknęły już przy wcześniejszym restarcie ~18:53 UTC, przed archiwizacją; przed restartem ~20:27 UTC (overdrive) resztę zarchiwizowano do `~/qwen-opt/tmp-archive-20261018/` (63 MB: coupled, lookup, pm4pdl, lfmmoe, qa).
 - [[lekcja-bootstrap-numpy|`bootstrap.sh` bez `python3-numpy` psuje repack Bonsai]] — `pq2_to_q2.py` (repack Bonsai PQ2_0 → Q2_0) wymaga `python3-numpy`, którego nie ma ani w obrazie CUDA, ani w `bootstrap.sh`; repack padł dwa razy (3060 A w rundzie 1, 3060 B w rundzie 2), ~2 min GPU straty (2026-10-16/18).

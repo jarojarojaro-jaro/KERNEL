@@ -65,7 +65,7 @@ Audyt liczb: [[AUDYT]].
 - [[optymalizacje/_hub|optymalizacje]] — Jedna notatka na technikę, kernel albo łatkę: werdykt (przyjete, odrzucone, w-toku), zysk, dowód (99)
 - [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (137)
 - [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (31)
-- [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (143)
+- [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (144)
 - [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (106)
 - [[ekosystem/_hub|ekosystem]] — Cudze silniki i repozytoria, konkurencja, firmy i ludzie: jedna notatka na podmiot (120)
 - [[produkt/_hub|produkt]] — Enigma: plan produktu, strona, aplikacja, przepisy per klasa VRAM (30)
@@ -79,6 +79,7 @@ Audyt liczb: [[AUDYT]].
 - 2026-12-04 [[linki-2026-12-04|Linki JARO 2026-12-04: TensorFold Vulkan na Strix Halo wykorzystuje pasmo 2× lepiej niż nasza Maya na XTX]]
 - 2026-12-04 [[qwen4-35b-a3b|Qwen4-35B-A3B (premiera 2026-12-04, Apache 2.0)]]
 - 2026-12-04 [[lekcja-przerwy-miedzy-kernelami-rdna3|„GPU stoi połowę kroku” przy grafach HIP to odstępy między kernelami, nie host]]
+- 2026-12-04 [[lekcja-pragma-fp-contract-zasieg|`#pragma clang fp contract(off)` przed funkcją działa do końca pliku, a w nagłówku — wszędzie]]
 - 2026-12-04 [[lekcja-najpierw-odpowiedz-potem-akcja|Najpierw odpowiedź JARO, potem długa akcja]]
 - 2026-12-04 [[colibri|colibri (JustVugg): silnik w czystym C dla dużych MoE]]
 - 2026-12-03 [[zwiad-2026-12-03|Zwiad 2026-12-03: Maya dostała własne kernele RDNA dla ekspertów Inklinga; ich diagnoza prefillu to nasza luka IQ3_S]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-30 [[nib-prefill-vs-maya-2026-11-30|Prefill Inklinga: Nib vs Maya. „4×” przy 131k to w połowie rzadka uwaga Quest, prawdziwa luka to eksperci IQ3_S w Mai]]
 - 2026-11-30 [[reactor-monitor|REACTOR (monitor terminalowy)]]
 - 2026-11-30 [[looped-qwen38|Looped Qwen3.8-27B: adapter 240 MB powtarza warstwy 24–39, myślenie krótsze o połowę]]
-- 2026-11-30 [[lekcja-wyglad-reactor-panel|Lekcja: wygląd widżetu w panelu = styl panelu plus kolor, który niesie informację]]
 
-Razem 916 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
+Razem 917 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
 <!-- AUTO:END -->
