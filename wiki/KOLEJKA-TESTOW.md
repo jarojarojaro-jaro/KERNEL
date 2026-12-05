@@ -21,7 +21,7 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
-### K-275 · Qwen4-35B-A3B na XTX w silniku Strata `strata-q4-lite` (pakiet AMD Linux 0.1.74.1) z naszym UD-IQ4_XS
+### K-275 · Qwen4-35B-A3B na XTX w silniku Strata `strata-q4-lite` (pakiet AMD Linux 0.1.74 (poprawka 1)) z naszym UD-IQ4_XS
 - **Po co:** tqLLM 2.0.0 ma ten sam plik na RTX 3090 (936 GB/s) 176 t/s bez spekulacji i 210–266 z MTP; my na XTX 71 / 108,4 (K-274). Strata to jedyny znany silnik Qwen4 z pakietem dla RX 7000 na Linuksie ([[zwiad-2026-12-05]]).
 - **Plan (do 10 min karty):** pakiet silnika (bez nowego modelu: nasz `~/models/qwen4`), `strata launch` na porcie 18796, wall k207wall.py z MTP i bez, md5 nie porównujemy (inny silnik), jakość: te same 4 prompty na oko + fill 32k; szczyt VRAM.
 - **Warunek:** „tak” JARO (17:36 04.12: „już nie poprawiaj” Qwen4 — to nie poprawka naszego, tylko inny silnik).
