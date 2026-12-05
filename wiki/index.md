@@ -66,7 +66,7 @@ Audyt liczb: [[AUDYT]].
 - [[testy/_hub|testy]] — Eksperymenty i pomiary z datą (warunki, wynik, przyrost) i metoda pomiaru; kolejka w KOLEJKA-TESTOW (137)
 - [[metody/_hub|metody]] — Jak pracujemy: playbook, bramki poprawności, fabryka, dowód z profilu (31)
 - [[lekcje/_hub|lekcje]] — Lekcje z błędów: objaw, przyczyna, jak robić poprawnie (144)
-- [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (106)
+- [[research/_hub|research]] — Raporty, zwiady i linki od właściciela z werdyktem; rejestr przebadanych źródeł w ZRODLA (107)
 - [[ekosystem/_hub|ekosystem]] — Cudze silniki i repozytoria, konkurencja, firmy i ludzie: jedna notatka na podmiot (120)
 - [[produkt/_hub|produkt]] — Enigma: plan produktu, strona, aplikacja, przepisy per klasa VRAM (30)
 - [[narzedzia/_hub|narzedzia]] — Nasze skrypty i narzędzia: pomiar, bramki, kolejka GPU, chmura, wiki (36)
@@ -74,6 +74,7 @@ Audyt liczb: [[AUDYT]].
 
 ## Ostatnio aktualizowane
 
+- 2026-12-05 [[zwiad-2026-12-05|Zwiad 2026-12-05: tqLLM ma Qwen4 na RTX 3090 2,5× szybciej niż my na XTX, przy podobnym paśmie]]
 - 2026-12-04 [[2026-12-04-k274-qwen4-xtx|K-274: Qwen4-35B-A3B na XTX — upstream llama.cpp b12973, MTP2 101,8 t/s, rundy Gemini]]
 - 2026-12-04 [[zwiad-2026-12-04|Zwiad 2026-12-04: vLLM mówi to samo co nasz rachunek dla Qwen4: przy 3B aktywnych krok dekodu zjada narzut, nie wagi]]
 - 2026-12-04 [[linki-2026-12-04|Linki JARO 2026-12-04: TensorFold Vulkan na Strix Halo wykorzystuje pasmo 2× lepiej niż nasza Maya na XTX]]
@@ -88,7 +89,6 @@ Audyt liczb: [[AUDYT]].
 - 2026-11-30 [[zwiad-2026-11-30|Zwiad 2026-11-30: Nib czyta prompt Inklinga IQ3_S 4× szybciej niż Maya; tqLLM obniżył próg draftu 0,9 → 0,75]]
 - 2026-11-30 [[nib-prefill-vs-maya-2026-11-30|Prefill Inklinga: Nib vs Maya. „4×” przy 131k to w połowie rzadka uwaga Quest, prawdziwa luka to eksperci IQ3_S w Mai]]
 - 2026-11-30 [[reactor-monitor|REACTOR (monitor terminalowy)]]
-- 2026-11-30 [[looped-qwen38|Looped Qwen3.8-27B: adapter 240 MB powtarza warstwy 24–39, myślenie krótsze o połowę]]
 
-Razem 917 notatek. Wygenerowano 2026-12-04 przez `tools/wiki.py index`.
+Razem 918 notatek. Wygenerowano 2026-12-05 przez `tools/wiki.py index`.
 <!-- AUTO:END -->

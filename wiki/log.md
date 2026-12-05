@@ -958,3 +958,4 @@ Raport product/research/watch/2026-11-25.md (sekcja „Analiza Kernela”): draf
 ## [2026-12-04] test | K-274 Qwen4 na XTX: MTP2 101,8 → 108,3 t/s z przełącznikami Gemini, sparse prefill odrzucony (KLD) → [[2026-12-04-k274-qwen4-xtx]]
 ## [2026-12-04] topka | Qwen4-35B-A3B na XTX w TOPKI: 108,3 t/s MTP2, ctx 294 912, szczyt 24 518 MiB
 ## [2026-12-04] test | K-274 zakończone (JARO 16:21): topka Qwen4 108,4 t/s na czystym buildzie 27f0008; runda 4 nieoceniona (pragma fp contract)
+## [2026-12-05] zwiad | tqLLM Qwen4 3090 176/266 t/s vs nasze XTX 71/108; K-275 Strata, K-276 Octave KV → [[zwiad-2026-12-05]]

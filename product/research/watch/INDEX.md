@@ -25,3 +25,4 @@ Raporty dzienne `tools/compwatch/compwatch.py` (timer systemd 06:30, `nice`). Je
 - [2026-12-02](2026-12-02.md): 41 pozycji; top: mw00/project-maya wydanie v1.1.90 (2026-12-02): v1.1.90 (+2 wcześniejszych: v1.1.89, v1.1.88)
 - [2026-12-03](2026-12-03.md): 60 pozycji; top: mw00/project-maya wydanie v1.1.92 (2026-12-02): v1.1.92 (+1 wcześniejszych: v1.1.91)
 - [2026-12-04](2026-12-04.md): 55 pozycji; top: Niko1221/Strata wydanie v0.2.25 (2026-12-03): Strata 0.2.25
+- [2026-12-05](2026-12-05.md): 52 pozycji; top: Niko1221/Strata wydanie v0.2.27 (2026-12-04): Strata 0.2.27 (+1 wcześniejszych: v0.2.26)

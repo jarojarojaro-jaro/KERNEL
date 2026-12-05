@@ -21,6 +21,16 @@ Skróty: `R/` = `~/KERNEL/product/research/`, `Q/` = `~/KERNEL/qwen-opt/`. Rekor
 
 ## Czeka
 
+### K-275 · Qwen4-35B-A3B na XTX w silniku Strata `strata-q4-lite` (pakiet AMD Linux 0.1.74.1) z naszym UD-IQ4_XS
+- **Po co:** tqLLM 2.0.0 ma ten sam plik na RTX 3090 (936 GB/s) 176 t/s bez spekulacji i 210–266 z MTP; my na XTX 71 / 108,4 (K-274). Strata to jedyny znany silnik Qwen4 z pakietem dla RX 7000 na Linuksie ([[zwiad-2026-12-05]]).
+- **Plan (do 10 min karty):** pakiet silnika (bez nowego modelu: nasz `~/models/qwen4`), `strata launch` na porcie 18796, wall k207wall.py z MTP i bez, md5 nie porównujemy (inny silnik), jakość: te same 4 prompty na oko + fill 32k; szczyt VRAM.
+- **Warunek:** „tak” JARO (17:36 04.12: „już nie poprawiaj” Qwen4 — to nie poprawka naszego, tylko inny silnik).
+
+### K-276 · KV 3-bit z rotacją (Octave KV, AMD) vs nasze KV q4_0: jakość i kontekst
+- **Po co:** Octave k3v3 216 B/token/głowę, NLL +0,00125 vs fp16 przy 380k; nasze q4_0 nie ma rotacji. Jeśli 3-bit z rotacją psuje mniej niż nasze q4_0, to więcej kontekstu przy tej samej jakości.
+- **Plan:** najpierw bez karty: KLD q4_0 vs f16 KV na Qwen3.8 i Inklingu z istniejących logów albo `llama-perplexity` (5 min karty); porównanie z liczbami Octave.
+- **Warunek:** zgoda JARO (3 bity to poniżej podłogi q4 z zasad).
+
 ### K-274 · Qwen4-35B-A3B na XTX: upstream llama.cpp b12973, UD-IQ4_XS + tabela n-gramów Q8_0 w RAM
 - **Po co:** nowy Qwen (2026-12-04), według Qwena lepszy od naszego Qwen3.8-27B przy 3B aktywnych; notatka [[qwen4-35b-a3b]].
 - **Plan (każdy krok do 10 min, `GGML_HIP_PM4` nie dotyczy upstreamu):** `test-backend-ops` (GATED_DELTA_NET, SSM_CONV, FA, GET_ROWS), smoke `llama-cli` 64 tokeny, `llama-bench` tg128/pp2048 bez i z `--spec-type draft-mtp --spec-draft-n-max 2`, maksymalny kontekst z KV q4_0 (start 524288, potem 1048576) i szczyt VRAM, wall z `srv.sh`.
